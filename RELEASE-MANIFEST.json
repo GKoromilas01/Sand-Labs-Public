@@ -719,8 +719,8 @@
     },
     {
       "path": "apps/pitchlab/sql-setup/schema.sql.txt",
-      "sha256": "3787035b1a6ba8dd29c9d116c6a7da03062de2da1c5a693b4a462340c302375a",
-      "bytes": 116811
+      "sha256": "3d6feb923faff44a479e79fe85b992a137d23a704069b1b94f478730c9b20e75",
+      "bytes": 117183
     },
     {
       "path": "apps/pitchlab/sql-ui.js",
