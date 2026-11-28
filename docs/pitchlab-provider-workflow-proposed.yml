@@ -1,4 +1,4 @@
-# PROPOSAL ONLY. NOT ACTIVE. Owner approval needed before placing under .github/workflows.
+# Activated at .github/workflows/pitchlab-provider.yml after explicit owner approval on 28 November 2026.
 name: Collect Pitch Lab provider data
 on:
   workflow_dispatch:

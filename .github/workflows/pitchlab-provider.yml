@@ -1,0 +1,29 @@
+# Latest owner instruction: manual execution only; no recurring schedule.
+name: Collect Pitch Lab provider data
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pitchlab-provider-data
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect official provider observations
+        run: node scripts/pitchlab-provider-cache.cjs
+      - name: Record provider snapshot only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/pitchlab/provider-cache.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh Pitch Lab provider observations'
+          git pull --rebase origin main
+          git push origin HEAD:main

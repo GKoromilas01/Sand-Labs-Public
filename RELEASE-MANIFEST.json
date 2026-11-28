@@ -3,9 +3,14 @@
   "date": "2026-11-28",
   "files": [
     {
+      "path": ".github/workflows/pitchlab-provider.yml",
+      "sha256": "c23405975fea1cb0103d4977fd568abd633cfefc69b6af3760ca710ec61b86a5",
+      "bytes": 989
+    },
+    {
       "path": "AI-CONTINUATION.md",
-      "sha256": "fefc7293dfd6f3b292e8a69fb79852c1a7711a56f217d9cb64996f4201c73915",
-      "bytes": 23711
+      "sha256": "21783a8bb0e9a3b964c2c384a125ffeba2182d2272ddfecac59d598fc2be7109",
+      "bytes": 25079
     },
     {
       "path": "apps/bios/app.js",
@@ -879,8 +884,8 @@
     },
     {
       "path": "docs/pitchlab-provider-workflow-proposed.yml",
-      "sha256": "2ff59384af4c4a35d62d3d28f86bf7011bb0d12749ccd793f56b46f7ad4eed3b",
-      "bytes": 1043
+      "sha256": "09096fef42087ebc4dc1760cc1360b11b570635dce14eefd4b4fbd7a07c001b7",
+      "bytes": 1058
     },
     {
       "path": "downloads/shattered-crowns-0.70-play.zip",
