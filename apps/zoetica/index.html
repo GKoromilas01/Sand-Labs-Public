@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="../shared/profile-core.js?v=1"></script><script src="../shared/profile-config.js?v=1"></script><script src="../shared/profile-bootstrap.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Zoetica — v0.9</title>
@@ -138,7 +138,7 @@ canvas#c{display:block;cursor:crosshair;touch-action:none}
 .mouths button.cur{border-color:#ffd36b;background:rgba(255,211,107,.12);opacity:1}
 #edClose{margin-top:18px;width:100%}
 </style>
-<style>#title{background:linear-gradient(90deg,#03172adb,#03172a55),url("media/landing.jpg") center/cover no-repeat}#title .card{background:#071d2ff2}</style><style>#goalGuide{margin:8px 0 12px;padding:9px;background:#092433dd;border:1px solid #35635e;border-radius:8px;font:11px/1.5 system-ui}#goalGuide b{color:#a7e6c2}#goalHint{margin:4px 0 0;color:#dbedf0}@media(max-width:560px){#hud{width:calc(50vw - 24px)}#eco{min-width:0;width:calc(50vw - 24px);font-size:11px;padding:8px}#ecoTip{font-size:10px}#goalGuide{font-size:10px;padding:7px}}</style><style>#adaptationPaths{padding:16px;border:1px solid #527c78;border-radius:12px;margin:15px 0;background:#0c2633}#adaptationPaths h3{font:600 20px Georgia,serif;margin:0 0 8px}#adaptationPaths>p{font-size:12px;line-height:1.6}.adaptation-card{display:grid;grid-template-columns:90px 1fr;gap:5px 12px;border-top:1px solid #365961;padding:12px 0}.adaptation-card h4{margin:3px 0;color:#b7e5cc}.adaptation-card p{margin:0;font-size:12px;line-height:1.6}.adaptation-card button{grid-column:2;min-height:44px;padding:9px;border:1px solid #6a968c;border-radius:7px;background:#234f4c;color:#eef7ed;cursor:pointer}.adaptation-card button:disabled{opacity:.6;cursor:default}.adaptation-card button:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}#adaptationStatus{color:#c8ebdb}@media(max-width:500px){.adaptation-card{grid-template-columns:1fr}.adaptation-card button{grid-column:1}}</style><script>window.SandOnlineMatchPolling=false;</script><script defer src="../shared/online-config.js?v=auth-2"></script><script defer src="../shared/board-online.js?v=auth-2"></script></head>
+<style>#title{background:linear-gradient(90deg,#03172adb,#03172a55),url("media/landing.jpg") center/cover no-repeat}#title .card{background:#071d2ff2}</style><style>#goalGuide{margin:8px 0 12px;padding:9px;background:#092433dd;border:1px solid #35635e;border-radius:8px;font:11px/1.5 system-ui}#goalGuide b{color:#a7e6c2}#goalHint{margin:4px 0 0;color:#dbedf0}@media(max-width:560px){#hud{width:calc(50vw - 24px)}#eco{min-width:0;width:calc(50vw - 24px);font-size:11px;padding:8px}#ecoTip{font-size:10px}#goalGuide{font-size:10px;padding:7px}}</style><style>#adaptationPaths{padding:16px;border:1px solid #527c78;border-radius:12px;margin:15px 0;background:#0c2633}#adaptationPaths h3{font:600 20px Georgia,serif;margin:0 0 8px}#adaptationPaths>p{font-size:12px;line-height:1.6}.adaptation-card{display:grid;grid-template-columns:90px 1fr;gap:5px 12px;border-top:1px solid #365961;padding:12px 0}.adaptation-card h4{margin:3px 0;color:#b7e5cc}.adaptation-card p{margin:0;font-size:12px;line-height:1.6}.adaptation-card button{grid-column:2;min-height:44px;padding:9px;border:1px solid #6a968c;border-radius:7px;background:#234f4c;color:#eef7ed;cursor:pointer}.adaptation-card button:disabled{opacity:.6;cursor:default}.adaptation-card button:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}#adaptationStatus{color:#c8ebdb}@media(max-width:500px){.adaptation-card{grid-template-columns:1fr}.adaptation-card button{grid-column:1}}</style><script>window.SandOnlineMatchPolling=false;</script><script defer src="../shared/online-config.js?v=auth-2"></script><script defer src="../shared/board-online.js?v=auth-3&account=1"></script></head>
 <body>
 <canvas id="c"></canvas>
 
@@ -229,7 +229,7 @@ canvas#c{display:block;cursor:crosshair;touch-action:none}
 <div id="toast"></div>
 <div id="actions" class="hidden"><button id="filmsBtn">Films (F)</button><button id="dashBtn">Dash (Space)</button><button id="evoBtn">Evolve (E)</button><button id="leaveBtn" class="hidden ready">Leave the water</button></div>
 <div id="hint" class="hidden">Move: mouse, touch or WASD · Dash: Space · Evolve: E · Tree: T · Films: F</div>
-<div id="saveDesk" style="position:fixed;bottom:100px;left:12px;z-index:25;max-width:calc(100vw - 24px);background:#102836;padding:8px;border-radius:10px;font-size:12px"><button id="saveBtn">Save now</button> <button id="backupBtn">Download backup</button> <button id="restoreBtn">Restore file</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><div id="saveStatus" role="status">Autosaves every 8 seconds while playing. Backups use save format 1.</div><div id="restoreConfirm" hidden><span id="restoreName"></span> replaces your current life. <button id="restoreApply">Replace with backup</button> <button id="restoreCancel">Cancel</button></div></div>
+<button type="button" id="zoeticaAccountEntry" style="position:fixed;right:12px;bottom:32px;z-index:9">My account / Save</button><div id="saveDesk" style="position:fixed;bottom:100px;left:12px;z-index:25;max-width:calc(100vw - 24px);background:#102836;padding:8px;border-radius:10px;font-size:12px"><button id="saveBtn">Save now</button> <button id="backupBtn">Download backup</button> <button id="restoreBtn">Restore file</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><div id="saveStatus" role="status">Autosaves every 8 seconds while playing. Backups use save format 1.</div><div id="restoreConfirm" hidden><span id="restoreName"></span> replaces your current life. <button id="restoreApply">Replace with backup</button> <button id="restoreCancel">Cancel</button></div></div>
 <div id="ver">Zoetica v0.9</div>
 
 <div id="title" class="overlay">
@@ -387,8 +387,8 @@ function mutName(n){const base=n.replace(/(ix|ara|on|ella|yx|ode|ina|us|eth|ari|
 
 // ---------- sound: live generative music + effects (all synthesized, original) ----------
 const AU={ctx:null,muted:false,techno:true,track:'tide',trackMode:'shuffle',trackSteps:0,nextTrack:null,mv:0.6,sv:0.7,danger:0,last:{},streak:0,lastEat:-9,chord:[0,7,10,15]};
-try{const s=JSON.parse(localStorage.getItem('lifeai-sound')||'null');if(s){AU.muted=!!s.m;AU.techno=s.tk??true;AU.trackMode=s.tm||'shuffle';AU.mv=s.mv??0.6;AU.sv=s.sv??0.7;}}catch(e){}
-function saveSound(){try{localStorage.setItem('lifeai-sound',JSON.stringify({m:AU.muted,tk:AU.techno,tm:AU.trackMode,mv:AU.mv,sv:AU.sv}));}catch(e){}}
+try{const s=JSON.parse((globalThis.SandProfileStorage||localStorage).getItem('lifeai-sound')||'null');if(s){AU.muted=!!s.m;AU.techno=s.tk??true;AU.trackMode=s.tm||'shuffle';AU.mv=s.mv??0.6;AU.sv=s.sv??0.7;}}catch(e){}
+function saveSound(){try{(globalThis.SandProfileStorage||localStorage).setItem('lifeai-sound',JSON.stringify({m:AU.muted,tk:AU.techno,tm:AU.trackMode,mv:AU.mv,sv:AU.sv}));}catch(e){}}
 let BPM=94,STEP=60/BPM/4;
 // five generative tracks: same engine, different instruments, keys, tempos and grooves
 const TRACKS={
@@ -1094,11 +1094,11 @@ function saveGame(){
       player:{g:P.g,dna:P.dna,growth:P.growth,x:P.x,y:P.y,kills:P.kills,deaths:P.deaths,plantDNA:P.plantDNA,meatDNA:P.meatDNA,sporesEaten:P.sporesEaten,apexKills:P.apexKills,forms:P.forms},
       all:Object.values(allSp).map(s=>({id:s.id,name:s.name,hue:s.hue,role:s.role,genome:s.genome,gen:s.gen,w:s.w,parentId:s.parentId,gained:s.gained,reason:s.reason,drift:s.drift,died:s.died,stage:s.stage,born:s.born,parent:s.parent})),
       live:species.map(s=>s.id),stage,land:landSerialize()};
-    localStorage.setItem(SAVE_KEY,JSON.stringify(d));return true;
+    (globalThis.SandProfileStorage||localStorage).setItem(SAVE_KEY,JSON.stringify(d));return true;
   }catch(e){return false;}
 }
-function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null');}catch(e){return null;}}
-function clearSave(){try{localStorage.removeItem(SAVE_KEY);}catch(e){}}
+function readSave(){try{return JSON.parse((globalThis.SandProfileStorage||localStorage).getItem(SAVE_KEY)||'null');}catch(e){return null;}}
+function clearSave(){try{(globalThis.SandProfileStorage||localStorage).removeItem(SAVE_KEY);}catch(e){}}
 function loadGame(d){
   try{
     ZoeticaBackup.validateBackup(d);
@@ -1152,7 +1152,7 @@ $('restoreApply').onclick=()=>{
  if(!pendingBackup)return;
  if(panel||learnOpen){saveStatus('Close the current game panel before replacing this life.');return;}
  // Write first: storage failure must not replace the current world.
- try{localStorage.setItem(SAVE_KEY,JSON.stringify(pendingBackup));}catch(e){saveStatus('Storage unavailable. Current life unchanged.');return;}
+ try{(globalThis.SandProfileStorage||localStorage).setItem(SAVE_KEY,JSON.stringify(pendingBackup));}catch(e){saveStatus('Storage unavailable. Current life unchanged.');return;}
  if(loadGame(pendingBackup)){pendingBackup=null;$('restoreConfirm').hidden=true;paused=false;panel=null;showGame();saveStatus('Backup restored and saved in this browser.');}
 };
 
@@ -1481,10 +1481,10 @@ const FILMS=[
 ];
 
 let filmsUnl=[false,false,false,false,false];
-try{const v=JSON.parse(localStorage.getItem('lifeai-films')||'null');if(Array.isArray(v))filmsUnl=filmsUnl.map((b,i)=>!!v[i]);}catch(e){}
+try{const v=JSON.parse((globalThis.SandProfileStorage||localStorage).getItem('lifeai-films')||'null');if(Array.isArray(v))filmsUnl=filmsUnl.map((b,i)=>!!v[i]);}catch(e){}
 function unlockFilm(i){
   if(filmsUnl[i])return;filmsUnl[i]=true;
-  try{localStorage.setItem('lifeai-films',JSON.stringify(filmsUnl));}catch(e){}
+  try{(globalThis.SandProfileStorage||localStorage).setItem('lifeai-films',JSON.stringify(filmsUnl));}catch(e){}
   evolutionFilms.push(i);
   if(!panel&&!paused&&running)playFilm(evolutionFilms.shift(),true);
   $('filmsBtn').classList.add('ready');
@@ -1501,7 +1501,7 @@ function closeFilms(quiet){paused=false;panel=null;$('filmsP').classList.add('hi
 
 // ---- player ----
 let film=null,voiceOn=true,filmVoice=null;
-try{voiceOn=localStorage.getItem('lifeai-voice')!=='off';}catch(e){}
+try{voiceOn=(globalThis.SandProfileStorage||localStorage).getItem('lifeai-voice')!=='off';}catch(e){}
 function pickVoice(){
   if(!window.speechSynthesis)return null;const vs=speechSynthesis.getVoices();if(!vs.length)return null;
   const en=vs.filter(v=>/^en(-|_|$)/i.test(v.lang));
@@ -1568,7 +1568,7 @@ function drawFilm(){
 $('fPause').onclick=()=>toggleFilmPause();
 $('fNext').onclick=()=>{if(film){if(window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){}nextScene();}};
 $('fClose').onclick=()=>endFilm();
-$('fVoice').onclick=()=>{voiceOn=!voiceOn;try{localStorage.setItem('lifeai-voice',voiceOn?'on':'off');}catch(e){}$('fVoice').textContent=voiceOn?'Voice: on':'Voice: off';
+$('fVoice').onclick=()=>{voiceOn=!voiceOn;try{(globalThis.SandProfileStorage||localStorage).setItem('lifeai-voice',voiceOn?'on':'off');}catch(e){}$('fVoice').textContent=voiceOn?'Voice: on':'Voice: off';
   if(!voiceOn&&window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){} if(film){film.speaking=false;if(voiceOn)speak(film.scenes[film.si].say);}};
 $('filmsBtn').onclick=()=>{if(panel==='films')closeFilms();else openFilms();};
 $('filmsClose').onclick=()=>closeFilms();
@@ -1594,13 +1594,13 @@ function introTick(){
 }
 function endIntro(){
   if(!introOn)return;introOn=false;try{$('introV').pause();}catch(e){}if(window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){}
-  AU.filmMode=false;try{localStorage.setItem('lifeai-intro','seen');}catch(e){}
+  AU.filmMode=false;try{(globalThis.SandProfileStorage||localStorage).setItem('lifeai-intro','seen');}catch(e){}
   $('intro').classList.add('hidden');$('title').classList.remove('hidden');
 }
 $('introSkip').onclick=()=>endIntro();
 $('splash').onclick=()=>startIntro();
 $('watchIntro').onclick=()=>startIntro();
-(function(){let seen=false;try{seen=localStorage.getItem('lifeai-intro')==='seen';}catch(e){}if(!seen){$('splash').classList.remove('hidden');$('title').classList.add('hidden');}})();
+(function(){let seen=false;try{seen=(globalThis.SandProfileStorage||localStorage).getItem('lifeai-intro')==='seen';}catch(e){}if(!seen){$('splash').classList.remove('hidden');$('title').classList.add('hidden');}})();
 
 // ======================= CREATURE STAGE (land) =======================
 let stage='cell',lp=null,LE=[],landSpecies=[],trees=[],lmeat=[],nest={x:620,y:1400},ldir={t:170,kills:{},dealt:{},escapes:0},lApex=false,lSave=0,lPop=0,lEco=0,lFruitAcc=0;
@@ -1931,8 +1931,9 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+window.ZoeticaAccount={capture:()=>{if(player&&running&&!saveGame())throw Error("Device save failed; export a backup.");return readSave()}};
 window.__life={get adaptationFocus(){return adaptationFocus},setTrack,get mStep(){return mStep},set mStep(v){mStep=v},get lp(){return lp},get LE(){return LE},get landSpecies(){return landSpecies},get stage(){return stage},ldir,landEvolve,nest,AU,get items(){return specialItems},get itemStats(){return itemStats},get player(){return player},get cells(){return cells},get species(){return species},dir,evolveStep,openEditor};
 })();
 </script>
-<script defer src="../shared/account-ui.js?v=auth-2"></script></body>
+<script defer src="../shared/account-ui.js?v=auth-3&account=1"></script><script defer src="../shared/profile-adapters.js?v=1"></script><script defer src="../shared/profile-ui.js?v=1"></script></body>
 </html>

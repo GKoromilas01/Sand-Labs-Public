@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.32",
-  "updated": "2026-11-28",
+  "pageVersion": "4.33",
+  "updated": "2026-11-29",
   "projects": [
     {
       "id": "dd",
@@ -14,7 +14,7 @@
       "stl": "Working prototype",
       "main": {
         "t": "Agora 0.6",
-        "u": "apps/isegoria/index.html?v=0.6",
+        "u": "apps/isegoria/index.html?v=0.6&account=1",
         "d": "28 Nov 2026",
         "label": "Open Agora"
       },
@@ -35,7 +35,7 @@
       "stl": "Working prototype",
       "main": {
         "t": "Bios 0.6",
-        "u": "apps/bios/index.html?v=0.6",
+        "u": "apps/bios/index.html?v=0.6&account=1",
         "d": "28 Nov 2026",
         "label": "Open Bios"
       },
@@ -57,7 +57,7 @@
       "version": "0.2.1",
       "main": {
         "t": "Chess 0.2.1",
-        "u": "apps/chess/index.html?v=0.2.1",
+        "u": "apps/chess/index.html?v=0.2.1&account=1",
         "d": "28 Nov 2026",
         "label": "Play Chess"
       },
@@ -99,7 +99,7 @@
       "version": "0.2.1",
       "main": {
         "t": "Go 0.2.1",
-        "u": "apps/go/index.html?v=0.2.1",
+        "u": "apps/go/index.html?v=0.2.1&account=1",
         "d": "28 Nov 2026",
         "label": "Play Go"
       },
@@ -119,7 +119,7 @@
       "stl": "Working prototype",
       "main": {
         "t": "IT Consultant 0.5",
-        "u": "apps/softone-advisor/index.html?v=0.5",
+        "u": "apps/softone-advisor/index.html?v=0.5&account=1",
         "d": "28 Nov 2026",
         "label": "Open IT Consultant"
       },
@@ -141,7 +141,7 @@
       "version": "0.2",
       "main": {
         "t": "Lens 0.2",
-        "u": "apps/lens/index.html?v=0.2",
+        "u": "apps/lens/index.html?v=0.2&account=1",
         "d": "28 Nov 2026",
         "label": "Open Lens"
       },
@@ -162,7 +162,7 @@
       "version": "0.1.1",
       "main": {
         "t": "Ninth Door 0.1.1",
-        "u": "apps/ninth-door/index.html?v=0.1.1",
+        "u": "apps/ninth-door/index.html?v=0.1.1&account=1",
         "d": "28 Nov 2026",
         "label": "Open Ninth Door"
       },
@@ -182,7 +182,7 @@
       "stl": "Playable beta",
       "main": {
         "t": "Pavlos 0.4",
-        "u": "apps/pavlos/index.html?v=0.4",
+        "u": "apps/pavlos/index.html?v=0.4&account=1",
         "d": "28 Nov 2026",
         "label": "Play Pavlos"
       },
@@ -204,7 +204,7 @@
       "version": "0.13.2",
       "main": {
         "t": "Pitch Lab 0.13.2",
-        "u": "apps/pitchlab/index.html?v=0.13.2",
+        "u": "apps/pitchlab/index.html?v=0.13.2&account=1",
         "d": "28 Nov 2026",
         "label": "Open Pitch Lab"
       },
@@ -224,7 +224,7 @@
       "stl": "Playable",
       "main": {
         "t": "Shattered Crowns0.70",
-        "u": "apps/shattered-crowns/index.html",
+        "u": "apps/shattered-crowns/index.html?account=1",
         "d": "28 Nov 2026",
         "label": "Play Shattered Crowns"
       },
@@ -245,7 +245,7 @@
       "stl": "Playable beta",
       "main": {
         "t": "Zoetica 0.9",
-        "u": "apps/zoetica/index.html?v=0.9",
+        "u": "apps/zoetica/index.html?v=0.9&account=1",
         "d": "28 Nov 2026",
         "label": "Play Zoetica"
       },

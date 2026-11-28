@@ -1,3 +1,11 @@
+# Private account saving release — 29 November 2026
+
+Source: Sand-Labs-Applications commit5d750a3, docs/account-saves-progress.md and HANDOFF.md. Optional Remember me, per-user native browser namespaces, CAS cloud snapshots/private photo and checkpoint assets, central saved-app list. Games remain usable as guests.
+
+OWNER ACTION REQUIRED: open account-setup.html, copy setup, run once in existing Supabase SQL Editor. New cloud storage is not active until that migration succeeds. No new key or Edge Function. Tests use mocked transport, not live SQL/RLS. Verify two real accounts/new browser after setup. CoinIntel native account system remains separate and unchanged. Pitch shared canonical history and hourly non-AI collector untouched. Shattered0.70 game/media unchanged; only hosted wrapper binds private storage.
+
+Verification:28 focused account/auth Node checks;35 native model/rules/save checks; actual Chromium private draft/photo/game Continue, stale revision, account switch, pending edit, deletion, and hub navigation scenarios. See source regression tests. Do not claim production SQL verified until owner migration and real two-account check.
+
 ## FINAL owner decision — hourly collection ON, manual app Refresh
 Owner explicitly approved hourly collection after clarification that this plain Node program has NO AI calls/credits. Latest confirmation: hourly provider data plus manual app Refresh using the latest snapshot is acceptable. Workflow .github/workflows/pitchlab-provider.yml runs at minute17each hour and manual dispatch; standard public GitHub runner, public ESPN data, no paid AI/data API keys. App Refresh reads latest snapshot and saves canonical results; it does NOT dispatch a fresh collection per click. No extra owner secret/function/SQL changes needed: owner already deployed relay and verified20matches/16finals. Historical manual-only sections below are superseded. Do not add AI jobs, recurring chat messages, or a paid service. Give direct links/exact buttons for any owner action.
 
