@@ -1,3 +1,6 @@
+## Sand Labs 4.31 — accounts and Pitch refresh repair
+Plain Sign in / Sign up / My account across hub and local active apps. Same-origin remembered session; explicit email return URLs and resend, verified callback identity, used-link recovery. Shattered game bytes stay unchanged in an account host frame. Pitch0.13.1 fixes lastAuditStatus getter invocation; failed sync retains local data. No live SQL row counts or production email delivery verified. Owner must allow root hub URL and apps/** in Supabase Authentication redirects. CoinIntel has separate native accounts and deployment. Full private handoff: docs/account-confirmation-handoff.md. Never claim all local app data is synced because someone signed in. One latest launch each,12 alphabetical projects, version-free button labels; experimental builds ZIP only.
+
 ## Standing owner rule — latest version, one button only (28 November2026)
 Every Sand Labs app card has exactly one Play/Open button, with no version number in its label. It launches that app’s latest version; Shattered Crowns now launches0.70 directly. No extra preview/test/old-version/ZIP buttons on the hub. Future experimental builds are delivered to owner as ZIPs only; do not add public testing buttons or unsolicited trials. Keep12projects alphabetical. Preserve historical source in Git, not as visible alternate launches.
 

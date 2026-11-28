@@ -18,16 +18,16 @@ function render(data){current=data;const days=PitchLedger.summary(data.entries),
 async function load(){if(busy)return;busy=true;el('refreshArchive').disabled=true;try{
  let cached=null;try{cached=await PitchLive.read()}catch(e){}
  let shared=null;try{const r=await fetch('daily.json',{cache:'no-store'});if(!r.ok)throw Error();shared=PitchLedger.validate(await r.json())}catch(e){if(!cached&&!current)throw Error('Published record unavailable');shared=cached||current}
- let data=PitchLive.merge(shared,current||cached);render(data);el('archiveStatus').textContent='Checking sources and shared SQL…';let sqlRead=false,sqlSaved=false,sqlError='';
+ let data=PitchLive.merge(shared,current||cached);render(data);el('archiveStatus').textContent='Checking sources and shared history…';let sqlRead=false,sqlSaved=false,sqlError='';
  if(window.PitchCloud?.available())try{const remote=await PitchCloud.read();data=PitchLive.merge(remote,data);sqlRead=true}catch(e){sqlError=e.message}
  let fresh;
  if(window.PitchCloud?.available()&&window.SandOnline?.getUser())try{fresh=await PitchCloud.sync(data);sqlSaved=true;sqlRead=true;sqlError=''}catch(e){sqlError=e.message}
  if(!fresh)fresh=PitchPaper.ensureDaily(await PitchLive.refresh(data),{now:new Date()});
  let stored=true;try{await PitchLive.save(fresh)}catch(e){stored=false}render(fresh);
  const errors=fresh.liveRefresh?.errors||[];el('archiveStatus').textContent='Checked '+new Date(fresh.updatedAt||Date.now()).toLocaleString('en-GB',{timeZone:'Europe/Athens'})+' Athens · '+fresh.entries.length+' recorded matches / '+fresh.entries.filter(p=>p.settled).length+' finals · '+(errors.length?'Some source checks need attention.':'')+' No background schedule.';
- el('sqlStatus').textContent=sqlSaved?'Saved to shared SQL. Canonical forecasts and experiments remain frozen.':sqlRead?'Shared SQL history loaded. Sign in to save refreshed observations; new device trials await SQL verification.':'Shared SQL not saved. '+(sqlError||'Complete the owner setup and sign in.')+' Your device record is retained.';
- const audit=window.PitchCloud?.lastAuditStatus?.();if(audit?.status==='skipped')el('sqlStatus').textContent+=' '+audit.message;
- el('storageStatus').textContent=(stored?'Device database saved.':'Device storage unavailable; export before closing.')+(sqlSaved?' Shared SQL saved.':' Shared SQL save pending.')+(errors.length?' Source checks: '+errors.join(' | '):'');
+ el('sqlStatus').textContent=sqlSaved?'Saved to shared history. Canonical forecasts and experiments remain frozen.':sqlRead?'Shared history loaded. Sign in to save refreshed observations; new device trials await history verification.':'Shared history not saved. '+(sqlError||'Complete the owner setup and sign in.')+' Your device record is retained.';
+ const audit=window.PitchCloud?.lastAuditStatus;if(audit?.status==='skipped')el('sqlStatus').textContent+=' '+audit.reason;
+ el('storageStatus').textContent=(stored?'Device database saved.':'Device storage unavailable; export before closing.')+(sqlSaved?' Shared history saved.':' Shared history save pending.')+(errors.length?' Source checks: '+errors.join(' | '):'');
  }catch(e){el('archiveStatus').textContent='Refresh unavailable: '+e.message+'. Existing records remain available.'}finally{busy=false;el('refreshArchive').disabled=false}}
 el('paperRecord').addEventListener('change',e=>{if(e.target.id==='paperDay'){paperFilter=e.target.value;el('paperRecord').innerHTML=paper(current)}});
 window.addEventListener('pitchlab-sql-ready',()=>load());
