@@ -1,3 +1,6 @@
+## Latest owner instruction — automatic schedule DISABLED
+Owner subsequently requested no hourly execution or recurring messages/AI charges. Active workflow is workflow_dispatch ONLY, no schedule or push trigger. Earlier approval and hourly text below are historical and superseded. Run only explicitly authorized manual collection. This is a plain Node program, not an AI agent. Provider snapshots expire after two hours; without scheduling they must be refreshed manually when new data is required. Do not claim background updates are active. Existing Supabase function still requires owner Code update once.
+
 ## Hourly provider collection explicitly approved —28 November2026
 Owner explicitly approved automatic hourly data updates. Active workflow .github/workflows/pitchlab-provider.yml uses standard runner, updates only apps/pitchlab/provider-cache.json, no SQL/forecast/code writes and no AI/API credentials. Runs at minute17hourly plus manual dispatch; GitHub scheduling may be delayed. Earlier INACTIVE sections below are historical and superseded. Owner must still replace Code of existing Supabase pitchlab-data with updated copy from apps/pitchlab/sql-setup.html and Deploy, keeping name/secrets/JWT setting. No new SQL. Check first actual workflow result before claiming successful collection and owner Refresh before claiming live Supabase repair.
 

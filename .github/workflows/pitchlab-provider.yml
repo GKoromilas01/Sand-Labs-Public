@@ -1,9 +1,7 @@
-# Owner explicitly approved hourly snapshot updates on 28 November 2026.
+# Latest owner instruction: manual execution only; no recurring schedule.
 name: Collect Pitch Lab provider data
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 * * * *'
 permissions:
   contents: write
 concurrency:

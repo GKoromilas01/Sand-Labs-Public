@@ -4,13 +4,13 @@
   "files": [
     {
       "path": ".github/workflows/pitchlab-provider.yml",
-      "sha256": "a5d97315eaaf8c8d25b08f2bc066500b190ba205913eeb2a726174c1f2d6878e",
-      "bytes": 1025
+      "sha256": "c23405975fea1cb0103d4977fd568abd633cfefc69b6af3760ca710ec61b86a5",
+      "bytes": 989
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "3394ebc7f44a734b92d74eb8679d3c6e4a6b375d6c23ae3b5ff6d6f2c3e315d6",
-      "bytes": 24465
+      "sha256": "21783a8bb0e9a3b964c2c384a125ffeba2182d2272ddfecac59d598fc2be7109",
+      "bytes": 25079
     },
     {
       "path": "apps/bios/app.js",
