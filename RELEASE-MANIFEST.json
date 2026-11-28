@@ -1,22 +1,7 @@
 {
-  "version": "4.27",
+  "version": "4.28",
   "date": "2026-11-28",
   "files": [
-    {
-      "path": "index.html",
-      "sha256": "a89bcd7876e7c6127d0b944f061eff81c936e060aad70447e108eb8575978c13",
-      "bytes": 24873
-    },
-    {
-      "path": "dashboard.css",
-      "sha256": "ced3939caa51c7346e8a4fd2a653bb851ffbce7f7100b1bab0785635e3e57893",
-      "bytes": 13008
-    },
-    {
-      "path": "projects.json",
-      "sha256": "a3a633feec127161fc9ee06b52cba4883cc2d44b273254e873c6d51b2ba329db",
-      "bytes": 13251
-    },
     {
       "path": "apps/bios/app.js",
       "sha256": "e395f3aab5d5a050db92e077bd34dc6ef1d16649c84cd2f97166e8285c189d57",
@@ -28,14 +13,14 @@
       "bytes": 14509
     },
     {
+      "path": "apps/bios/media/landing.jpg",
+      "sha256": "313b953d80f1c681b286ddb1c408066a69502ad47f11df9fb8ac10b6673d2bf9",
+      "bytes": 304261
+    },
+    {
       "path": "apps/bios/model.js",
       "sha256": "91cc879bcd9074f25a3e93fc6c3ae872df10de3cc4e1703973c8948585a34fa2",
       "bytes": 6943
-    },
-    {
-      "path": "apps/bios/style.css",
-      "sha256": "48aa01c47ac1556d1e32599535ad7eee75ac3952df00eae8dbf461875cd09f92",
-      "bytes": 6677
     },
     {
       "path": "apps/bios/reflection-ui.js",
@@ -48,6 +33,126 @@
       "bytes": 1710
     },
     {
+      "path": "apps/bios/style.css",
+      "sha256": "48aa01c47ac1556d1e32599535ad7eee75ac3952df00eae8dbf461875cd09f92",
+      "bytes": 6677
+    },
+    {
+      "path": "apps/chess/app.js",
+      "sha256": "da4ce66246875c4c8adab5a25abf5d6d6ee5314b5699d44ca3a07471848c96ba",
+      "bytes": 15426
+    },
+    {
+      "path": "apps/chess/computer-worker.js",
+      "sha256": "83ee4e9380568749f9669ebaee870ed5e0af8ccf6051d5722ca93c6cf360c886",
+      "bytes": 221
+    },
+    {
+      "path": "apps/chess/engine.mjs",
+      "sha256": "f70ccfbec40e285e495e1dc710c6058bf85800ee6265e0de5d132f9f5376e11d",
+      "bytes": 1192
+    },
+    {
+      "path": "apps/chess/index.html",
+      "sha256": "01bc7c1cfd63a3f6f1a5748341de3c8ba23b19b8fdc26579d4c0bd477b23614b",
+      "bytes": 4511
+    },
+    {
+      "path": "apps/chess/media/landing.jpg",
+      "sha256": "af825b56d133c60c10f95ed115348efb6133798e7e5776ac549e1f12570584d0",
+      "bytes": 156084
+    },
+    {
+      "path": "apps/chess/media/landing.svg",
+      "sha256": "24a43a778425bbe6dc0612dc69a4616a0ba48986a6c1b494c5de1cd01183cbef",
+      "bytes": 1073
+    },
+    {
+      "path": "apps/chess/media/logo.jpg",
+      "sha256": "9866d3893db61812910113bd07acb292510cf4dce14c8de24226cdfd97ab043f",
+      "bytes": 95147
+    },
+    {
+      "path": "apps/chess/media/logo.svg",
+      "sha256": "33a59937a6df9fa95b2d44b772a3479844f278de4c69f54853cf55fa8f7d76d7",
+      "bytes": 417
+    },
+    {
+      "path": "apps/chess/style.css",
+      "sha256": "9184a81c57b2a16d49d4c9ac4336c560cde2b1c5b4e4a49a9e0be9e765063341",
+      "bytes": 5420
+    },
+    {
+      "path": "apps/chess/vendor/LICENSE-chess.txt",
+      "sha256": "0b3a3c2b4432a26bb18f9d06f5bba4de015bcc980306b7db28b06025495e2186",
+      "bytes": 1315
+    },
+    {
+      "path": "apps/chess/vendor/NOTICE.md",
+      "sha256": "6605e61fe6c7e3328c3ab975b86bdf25730e8b74f511385a4845a077372dfef3",
+      "bytes": 346
+    },
+    {
+      "path": "apps/chess/vendor/chess.mjs",
+      "sha256": "76c7c34f0e2e9ab076521a5d6fe786a9cce537bb1b6f29d32a9c9970b5b232d2",
+      "bytes": 107052
+    },
+    {
+      "path": "apps/go/app.js",
+      "sha256": "94285128c88823d6b1cd14161d1095b303b1fe58948c5a6754696f81f9d507b6",
+      "bytes": 13204
+    },
+    {
+      "path": "apps/go/engine.js",
+      "sha256": "691743017e07aa4ce5af033996c284caae84b2dc432599a3c3f98fd2e3e369ea",
+      "bytes": 4485
+    },
+    {
+      "path": "apps/go/index.html",
+      "sha256": "fa8a17431bdb0b625cdbad14f82156f7be158cb2845e98628c51944fe6ec7ec1",
+      "bytes": 5015
+    },
+    {
+      "path": "apps/go/learning.js",
+      "sha256": "ffe916e1c1b09b372cc9c2864d8c7946d08fd196249ecda2d2f249a6e99d81d0",
+      "bytes": 887
+    },
+    {
+      "path": "apps/go/media/landing.jpg",
+      "sha256": "0a3464d7b296604079ef6a721d0e335b73521c53db635b0efdc82f324a1abcf8",
+      "bytes": 291681
+    },
+    {
+      "path": "apps/go/media/landing.svg",
+      "sha256": "38a99131aac17c96ba0888910b7c9698dbdef66e5b834b9ef458637e0d937c9b",
+      "bytes": 1116
+    },
+    {
+      "path": "apps/go/media/logo.jpg",
+      "sha256": "12ef27550cf0ff93494ab831598c124d650f245ace5371e0627a78873763f01e",
+      "bytes": 84946
+    },
+    {
+      "path": "apps/go/media/logo.svg",
+      "sha256": "20550a4d4abbe6364b999f9d42c2b292436eb3e4724e59df5acb4445c79d4c79",
+      "bytes": 460
+    },
+    {
+      "path": "apps/go/opponent.js",
+      "sha256": "6783b2b9b15793f8c827e41bd48544f6e8d50da3c2df0088d77318f1ec6f0274",
+      "bytes": 1392
+    },
+    {
+      "path": "apps/go/style.css",
+      "sha256": "ac500a393609892e64aedcb6080d7ca80c24ad598cea86620e87513ed40bb442",
+      "bytes": 5307
+    },
+    {
+      "path": "apps/go/worker.js",
+      "sha256": "6f0d7468731c72c7feedf04f46edf0999db425401e4bc31d55333d1b8209f0cd",
+      "bytes": 226
+    },
+    {
       "path": "apps/isegoria/app.js",
       "sha256": "e8d54b11b16bbf88b49e8681cb8fb00e1b76fad968c59176835e860114961613",
       "bytes": 3314
@@ -58,14 +163,19 @@
       "bytes": 11938
     },
     {
+      "path": "apps/isegoria/media/landing.jpg",
+      "sha256": "0574e45d8c0ba6243b866fefe39f3562c2c6001c95775f21ecdd7abb07386e97",
+      "bytes": 304162
+    },
+    {
       "path": "apps/isegoria/model.js",
       "sha256": "b39f1ca653f38e261250f34b84df01e0ff27c006184b89549fb9511015857b02",
       "bytes": 5351
     },
     {
-      "path": "apps/isegoria/style.css",
-      "sha256": "eaf37c625b9fad150441446f2127b5f83c0e86476de1c5398e8ba7f9e492b767",
-      "bytes": 15742
+      "path": "apps/isegoria/news.js",
+      "sha256": "d3f75cbd3073e5532c38a5b0b2756a342e97bc13249b07f7629a9af6ab932165",
+      "bytes": 20066
     },
     {
       "path": "apps/isegoria/news.json",
@@ -73,9 +183,104 @@
       "bytes": 2228
     },
     {
-      "path": "apps/isegoria/news.js",
-      "sha256": "d3f75cbd3073e5532c38a5b0b2756a342e97bc13249b07f7629a9af6ab932165",
-      "bytes": 20066
+      "path": "apps/isegoria/style.css",
+      "sha256": "eaf37c625b9fad150441446f2127b5f83c0e86476de1c5398e8ba7f9e492b767",
+      "bytes": 15742
+    },
+    {
+      "path": "apps/lens/app.js",
+      "sha256": "b1496c607cef3faa1a1e333c8d1370e23633601fee6dc36c44d1c6b6c1eca36d",
+      "bytes": 19013
+    },
+    {
+      "path": "apps/lens/index.html",
+      "sha256": "67b5802f07c9fc86c1f4af11dddcd1aafe0a038c2aca6474c199c7b5b5bb4007",
+      "bytes": 10909
+    },
+    {
+      "path": "apps/lens/media/exhibition-2.jpg",
+      "sha256": "3942e76a242a5c49e615463d57822f93bdbccd68c4be693053e39c7ffccba7f8",
+      "bytes": 223880
+    },
+    {
+      "path": "apps/lens/media/exhibition.jpg",
+      "sha256": "4171e357fc2b232ea4085e6511ac5051cf1f742a904979814d80a68f179f1399",
+      "bytes": 184699
+    },
+    {
+      "path": "apps/lens/media/hero-vibrant.jpg",
+      "sha256": "72f0e35fc1d5e0a4f3d97aa59209158e7db940d8925af8a83fb0fd0d6d07a433",
+      "bytes": 259201
+    },
+    {
+      "path": "apps/lens/media/lens-logo.jpg",
+      "sha256": "52a7b43cd2e2b3c6c0864d1c62f383dbcb2bc883977f41603e2a05d675acf7f2",
+      "bytes": 64519
+    },
+    {
+      "path": "apps/lens/media/studio.jpg",
+      "sha256": "d7457b7f79b055b363b063a96f72d8a97b45cb572ab5ce86ef332c2a738e4604",
+      "bytes": 179941
+    },
+    {
+      "path": "apps/lens/model.js",
+      "sha256": "4e2a969ff669523bc803d3582a6c242b4ca9db46a97604b31325aa77e07d7ead",
+      "bytes": 4720
+    },
+    {
+      "path": "apps/lens/store.js",
+      "sha256": "59dd6c591ca42aeef66fe0c6c986abd69c197fa4052609312ea23aab85ed7409",
+      "bytes": 776
+    },
+    {
+      "path": "apps/lens/style.css",
+      "sha256": "40ddd5edad49838a1bfd5c5cba3676ab80f6febdcaf8705a419babb4c17bc6b0",
+      "bytes": 8240
+    },
+    {
+      "path": "apps/ninth-door/app.js",
+      "sha256": "f0e1bfc38ef37e7fed847998a563154bbcda5600d0204367adfc7b2da418b44a",
+      "bytes": 7632
+    },
+    {
+      "path": "apps/ninth-door/engine.js",
+      "sha256": "dabe84359b76ea12a749ceff90314a321bf1e348e5de66b2700b6a287c27a58b",
+      "bytes": 4280
+    },
+    {
+      "path": "apps/ninth-door/index.html",
+      "sha256": "fca5c98c29b6c1dd3c0e2db2bb52b92c0ed3a47c7e1e044c9c2c71f10b3cf9af",
+      "bytes": 3374
+    },
+    {
+      "path": "apps/ninth-door/media/landing.jpg",
+      "sha256": "821f7460776c91e9954b445caf65eccc266f1e00e4f657837a0591724dfd76ba",
+      "bytes": 138120
+    },
+    {
+      "path": "apps/ninth-door/media/landing.svg",
+      "sha256": "da16e7837c5a4e3f54d349b8f9a4e2c56f36de68543e52a5874815d5550c865f",
+      "bytes": 1223
+    },
+    {
+      "path": "apps/ninth-door/media/logo.jpg",
+      "sha256": "fb5177709e0fdd99456a4a148af72b59e5cf291bec69e2217131b9d55dacdef1",
+      "bytes": 69732
+    },
+    {
+      "path": "apps/ninth-door/media/logo.svg",
+      "sha256": "72808d2fe8454301f11f1edb24535bdd8e515907e36db82146aab97dded35c6e",
+      "bytes": 567
+    },
+    {
+      "path": "apps/ninth-door/style.css",
+      "sha256": "1be7a37083e9d316e6eb58ee3153b5e703b84dcbad3c055e692f3fd1b7dfb865",
+      "bytes": 4343
+    },
+    {
+      "path": "apps/pavlos/bouzouki.js",
+      "sha256": "9731334123a0c1eb579463cff4a91babd989de6f9886460ead8650a2fe37aaf7",
+      "bytes": 996
     },
     {
       "path": "apps/pavlos/engine.js",
@@ -93,29 +298,319 @@
       "bytes": 24109
     },
     {
-      "path": "apps/pavlos/style.css",
-      "sha256": "c420fc29a062006ccf79b3edf89e3f22f5f17d6062c6ae2a57707718ca45e458",
-      "bytes": 24016
-    },
-    {
       "path": "apps/pavlos/language.js",
       "sha256": "35c1943ec7a65e7619e18da3fd94a940d810a0df1145721bcaa7f7adc5dd8f41",
       "bytes": 42489
     },
     {
-      "path": "apps/pavlos/world.js",
-      "sha256": "6f3083ed18d29ad23787ba186d7092d66722dc964d555cfeb71ed1ebb829a1f8",
-      "bytes": 12498
+      "path": "apps/pavlos/media/island-harbour.jpg",
+      "sha256": "702f0284f221a57fd4b5b1878ac8033a310197083e085020c24fd4393a181669",
+      "bytes": 304376
     },
     {
-      "path": "apps/pavlos/voice.js",
-      "sha256": "ac7520958e710d1f96830101b7e49c068273841acdbde29891a42764ceb1f24a",
-      "bytes": 2936
+      "path": "apps/pavlos/media/voice/README.txt",
+      "sha256": "f0319d032eba896302fc2c3fab6c3166ecf7d8bcc9614b2afa0f4fd650be56ec",
+      "bytes": 325
     },
     {
-      "path": "apps/pavlos/bouzouki.js",
-      "sha256": "9731334123a0c1eb579463cff4a91babd989de6f9886460ead8650a2fe37aaf7",
-      "bytes": 996
+      "path": "apps/pavlos/media/voice/el-0dde612824d9.mp3",
+      "sha256": "570f5aa2fc229bf9ae341465e3878b333e4274bcd6683dd23df8ef80593843e4",
+      "bytes": 42414
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-155c0edfc502.mp3",
+      "sha256": "af8829d7f5ac89d5d41a3d27b057d8ddc8170f2be4c58571670e3388c765178a",
+      "bytes": 39410
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-16d2b1bc5c46.mp3",
+      "sha256": "d7fd4399d3aaa66a1a02fdc3ae5a1591fd3a5a971f511fa48de2eb253d603a83",
+      "bytes": 22561
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-19a5c6e044df.mp3",
+      "sha256": "64f8abc2eae89e4e8508fbba6b02c1fb64f53deafaf741336a8aaf724b704a4f",
+      "bytes": 33401
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-26660d5d6bbb.mp3",
+      "sha256": "e1636028752baae6eb960da1ccad5dd8908d6fab2f50438197c46e576f87a656",
+      "bytes": 45548
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-2d36a2124470.mp3",
+      "sha256": "280316c433e3cb07da86fedd984e95b7a5f44524c53046a4477fa5b368e46204",
+      "bytes": 20340
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-3c42d4822e44.mp3",
+      "sha256": "6fbbba88b267cccc8c64f452df28c92fa15e4a9f728056d0a332d727821a9f3e",
+      "bytes": 16683
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-3cedc3dfba88.mp3",
+      "sha256": "7f77df89502209b49d91a74a27cd6d4ec20153fef16009a0ef67c214e607f64e",
+      "bytes": 31573
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-441c01aa5556.mp3",
+      "sha256": "b5fe83ab96342f5bddcc84f7187dee9c5e91d46571a759537657a1a48e465098",
+      "bytes": 25042
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-48089e608983.mp3",
+      "sha256": "498692561173dad15de7caa43a7e3ea6ebdf38c98ec639d3d79c266a8da5bd1b",
+      "bytes": 30659
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-51ddb42bc9a8.mp3",
+      "sha256": "ccb96d8d8baaf2a6c67c74a88ad901379899f36a8728150d9c3b5278e9b655ad",
+      "bytes": 29222
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-55046f1d52fe.mp3",
+      "sha256": "db817d69f4791be6411eefb56ab2944384ac503b1b21c7494f6840b313a4c8a3",
+      "bytes": 28177
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-6a01a355fad6.mp3",
+      "sha256": "9007cd4a4896f9e81a4f8a67a5f3dafa71d374429337963298dcdf76e70f5dfd",
+      "bytes": 27001
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-7065d70d0cb7.mp3",
+      "sha256": "babd8a53d0e11dd32b8d05cc6056a214106794c3fc2d147c63b94971a033d9f7",
+      "bytes": 24259
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-7b97d4da1f46.mp3",
+      "sha256": "90a1e97162342fbde9dabf545f8dce62e0047784d0688b601563d27afd85f6db",
+      "bytes": 22561
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-83c5be883bca.mp3",
+      "sha256": "0ed0af132029b331cc8e94de4c700481e071888e9258ed72d01742461d53174d",
+      "bytes": 21516
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-8729d04c332b.mp3",
+      "sha256": "bfb18a2e09057a52b344bd0cadc05d37b5674ce498ab992c6427f8adeb2e69e0",
+      "bytes": 17597
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-99890b158bcf.mp3",
+      "sha256": "cd2195c2607195eb229e8927e097c3f06442cf127dad5496bea8c22827160b27",
+      "bytes": 15899
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-a83dd93cca0a.mp3",
+      "sha256": "725f4795ac9ad9fec91eae3aa9da4a4702c70612c7474228503789acf1dfcf29",
+      "bytes": 24128
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-ab1e22aee0b3.mp3",
+      "sha256": "66773f68043f278d85cc41504a7a7d6f741e959b35e197601bb748f0f2fc8b1e",
+      "bytes": 31834
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-b02c3888a3da.mp3",
+      "sha256": "285feb1035139d990aa8c8054306984b9cfe552435be0bf6e68ff2783191a8a1",
+      "bytes": 19818
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-b8851a91e30e.mp3",
+      "sha256": "86248f1f5437002a8e1491f5ed3fa83ec6cdd2f03dfd4ce5e7038f9d2d2ec9f8",
+      "bytes": 21908
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-c6e1106e8a88.mp3",
+      "sha256": "3a0fb949bfa14d06848dbc9060960414a13e45be028028ea136d30bab5d23df7",
+      "bytes": 24259
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-c9fb96ad1078.mp3",
+      "sha256": "556a33a5bb6e09d3647e148eb651f4e4fb172ed53260ef68d844122a8a5a55da",
+      "bytes": 17989
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-d29cf8a24556.mp3",
+      "sha256": "2e68ca30a4da7fa413946fc2c2b6c2f431d4039579acc10162da8bdec4846828",
+      "bytes": 28177
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-e225fb355fef.mp3",
+      "sha256": "ec405ce98f22c68a68b4082ed87bab1532dc6d4cf6afb0baf3aed1c2b05d6d8a",
+      "bytes": 17205
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-e6891a29ee35.mp3",
+      "sha256": "c13dcbd0a0c9d545e4067d135a3bafb9f7e2befd6e751eea69478fdddea25bb1",
+      "bytes": 25173
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-e977286d0c9e.mp3",
+      "sha256": "c442984ffee6edc50717cc88022f19875a73b79ce0fa7fa06dc1006586e467c5",
+      "bytes": 26740
+    },
+    {
+      "path": "apps/pavlos/media/voice/el-f312c92a6d34.mp3",
+      "sha256": "4312819d24031201b1ef82fc26a084b1df8964ff81f7966bb1a656550cc79821",
+      "bytes": 22561
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-18a4cc9016e0.mp3",
+      "sha256": "5947c7626da0647993a3f9e0cf4bd6275856a143714d21e5a5deff8e4e3cd2da",
+      "bytes": 23344
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-198e7611d236.mp3",
+      "sha256": "d06d6209e7536c79a9ce4cea361641acdd3eceb899e41d855c0d17da1be7ae0b",
+      "bytes": 31442
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-1b69c2b93e5c.mp3",
+      "sha256": "bcea5bd4b8877330b924a16c29eba6d3b1242a6faf2c60c2dfa26b1f6d85ace5",
+      "bytes": 11197
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-1e321fc4d3f5.mp3",
+      "sha256": "ad1aebd150a3d2045bfdff2215fcab9051da2043aa0404fab81e922b4867da64",
+      "bytes": 25042
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-3ad242e6ca80.mp3",
+      "sha256": "6bbc91dc90f03cf6146dfe739b9a04260a04d4e17d05103ac1baed0ce51d5c91",
+      "bytes": 23214
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-3b48e8fd50e3.mp3",
+      "sha256": "47a7626aa9b44ea62e3e327d4913a6d8e7dd7e8ccd55e4d43cf808f1a3017de3",
+      "bytes": 24128
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-3f88b555c0ad.mp3",
+      "sha256": "48ba5bc8bcdf7d8bda941b05e0a63154051ac429ea8e1963ff91fbdb655d3395",
+      "bytes": 15899
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-68ded7b7d61b.mp3",
+      "sha256": "31510b25cd9a080a55a675c8cd5f7f86fa155aee8817df8d4965bb851288f06a",
+      "bytes": 20863
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-75ac030d2470.mp3",
+      "sha256": "92001c7ad899222114ad156e77f34073277a45754b8c58ac821800332973a4d8",
+      "bytes": 29352
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-78a8e693fbf8.mp3",
+      "sha256": "1b7a14cafbdbc78ca8dfb2632ac1da291ba69c8040296e4be2716e777c95f193",
+      "bytes": 16161
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-7c645fece5be.mp3",
+      "sha256": "9e81e9dd6ee29090c37e3699cb53c9f238de58967ba75f5604c3d4439220355e",
+      "bytes": 18120
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-7e5385f92796.mp3",
+      "sha256": "521265c60b19f5f9502dfa5f594cb5aa62ed554e9bf2893dc0532b61055ea28b",
+      "bytes": 21124
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-862634f3f513.mp3",
+      "sha256": "8d09e2c9b60765c72c52d7f6fae25cd0d18fa31fde0aa6bd65b80777425b66cc",
+      "bytes": 16161
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-8a7b923eb4ba.mp3",
+      "sha256": "e4ca2017d15926dba4bef49cb983dc9c033cb6ebff37ba433c48f11e56bfbd32",
+      "bytes": 21777
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-932d9084650b.mp3",
+      "sha256": "2da328426ef2aa28778ec0f70749c619a2642689720a8037263fcc540ef2f3fe",
+      "bytes": 22561
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-9b939fa70efb.mp3",
+      "sha256": "ca870779f3e8da5acae1760c7c28497c335a66e149b99f455c8bae5be3bf8121",
+      "bytes": 49467
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-9f9990a07d19.mp3",
+      "sha256": "e5f7d31d6640e2f74e312810ad1dd46301d3b7d6060c7f7fbbef8f58e24fb449",
+      "bytes": 22038
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-a04ebb911743.mp3",
+      "sha256": "892ffb744c224b76d831ac563cf6a92d50fda274102fbb6765c0b798c86ab8cd",
+      "bytes": 43197
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-a25ae4afad50.mp3",
+      "sha256": "fb84e50b62aa9d53d1181e2170f5609cfe98d3bce140b6bc64807852088ce533",
+      "bytes": 27132
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-ab675a8e64b5.mp3",
+      "sha256": "62a3cbf84c6862e1b68ed7f19861a95deeb6aa63b9e028cd4ffb0e72c7283427",
+      "bytes": 29222
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-b620dc584c0f.mp3",
+      "sha256": "418012b88dc1c3cac71422ec63f055787d6fb9cca6a50e020d7f7fbf131732d0",
+      "bytes": 36144
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-bd53ecadaa59.mp3",
+      "sha256": "4aa19fea207a8b9a89d519cce5f7856df114e19652c4a6c3867d9bab922fb3e2",
+      "bytes": 23997
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-d019b6e52a77.mp3",
+      "sha256": "495d6e1d4263eda1204788e5ae0257cafdc6557509a82009f5dc9e3f882fe0c3",
+      "bytes": 23736
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-d4e69d5c8c70.mp3",
+      "sha256": "25cecfd82cceefc0fd9135a495e80e071609d84c7a0699366d71eb608237dccd",
+      "bytes": 29091
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-d864b2b70c96.mp3",
+      "sha256": "12395ad23a4c0dc842f775124217636042a0ccc4281d1a8f45957628074a80b0",
+      "bytes": 26087
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-dfbfad84ce6a.mp3",
+      "sha256": "e739b1b5977b5a5c0302ff49fb476b4751d14fb7d70f93062ffc28ebe854b667",
+      "bytes": 30789
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-e10d328d03ba.mp3",
+      "sha256": "97b81a031eb07a1703bfb80c0da99b23a1950b107675f51f2f0a0f58b0e18512",
+      "bytes": 21908
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-e4d1fb793360.mp3",
+      "sha256": "693e480f517c9febd923bc02e7f451e555c5b22c1138aee521bd709401196154",
+      "bytes": 32356
+    },
+    {
+      "path": "apps/pavlos/media/voice/en-ff85ab2d019c.mp3",
+      "sha256": "7d14f3920e358748eebf7f9a0ac077b171fb6de163af5e7064e2f7987007950e",
+      "bytes": 31573
+    },
+    {
+      "path": "apps/pavlos/save.js",
+      "sha256": "45d238f2bd14b5b73c098d0425834c5b0ec595fa325d1751454cbd0e25fc962c",
+      "bytes": 2543
+    },
+    {
+      "path": "apps/pavlos/style.css",
+      "sha256": "c420fc29a062006ccf79b3edf89e3f22f5f17d6062c6ae2a57707718ca45e458",
+      "bytes": 24016
     },
     {
       "path": "apps/pavlos/videos.js",
@@ -128,9 +623,29 @@
       "bytes": 8611
     },
     {
+      "path": "apps/pavlos/voice.js",
+      "sha256": "ac7520958e710d1f96830101b7e49c068273841acdbde29891a42764ceb1f24a",
+      "bytes": 2936
+    },
+    {
+      "path": "apps/pavlos/world.js",
+      "sha256": "6f3083ed18d29ad23787ba186d7092d66722dc964d555cfeb71ed1ebb829a1f8",
+      "bytes": 12498
+    },
+    {
       "path": "apps/pitchlab/app.js",
       "sha256": "a95ef59bf925baa80c0bf6f5f862c39b3c3445d2747c39365e0b6a39f3d651bc",
       "bytes": 3597
+    },
+    {
+      "path": "apps/pitchlab/charts.js",
+      "sha256": "4f16de42bf8fbf57fd37b4f4cb820fbde2d47b29ec561f9d9c5fb5d92258739c",
+      "bytes": 4753
+    },
+    {
+      "path": "apps/pitchlab/cloud.js",
+      "sha256": "c5aced0a56a7a5c2c7666f1ab179b8d6e0d477268be95e775ca1871fa2585b78",
+      "bytes": 2861
     },
     {
       "path": "apps/pitchlab/daily.js",
@@ -153,19 +668,24 @@
       "bytes": 3626
     },
     {
+      "path": "apps/pitchlab/legacy.js",
+      "sha256": "8012f65bcfd0210f86f587b1dc7f7e5be2eed9ea266dbd44695be6ee0337927d",
+      "bytes": 953
+    },
+    {
+      "path": "apps/pitchlab/live.js",
+      "sha256": "3701bf2b21562b681f3b1e3d4ecfdc7ceb43715629559f1c594f23f76e589548",
+      "bytes": 13819
+    },
+    {
+      "path": "apps/pitchlab/media/landing.jpg",
+      "sha256": "9d1d7c4f20ce0f674a4d54267537e76c93e16fa6cada947d90b7bb42974e54b9",
+      "bytes": 274281
+    },
+    {
       "path": "apps/pitchlab/model.js",
       "sha256": "204e03add0b92e572fe65cd44619046e1d9349affaa77771be347f8498a567ca",
       "bytes": 3093
-    },
-    {
-      "path": "apps/pitchlab/style.css",
-      "sha256": "86d45e09a9e8880054b2844df854ceeb95207619bce0840c6b781da06e82de80",
-      "bytes": 9885
-    },
-    {
-      "path": "apps/pitchlab/poisson.js",
-      "sha256": "784af01b079aa3aa91e35902c90040757462253a32eb0fb4f0e3dc9325bc20f0",
-      "bytes": 1426
     },
     {
       "path": "apps/pitchlab/paper.js",
@@ -173,19 +693,9 @@
       "bytes": 5345
     },
     {
-      "path": "apps/pitchlab/ui.js",
-      "sha256": "671f78f129cfc7593e14140c82b1b9ddb0639ef52dbabef5428b7d0284bd8e85",
-      "bytes": 748
-    },
-    {
-      "path": "apps/pitchlab/charts.js",
-      "sha256": "4f16de42bf8fbf57fd37b4f4cb820fbde2d47b29ec561f9d9c5fb5d92258739c",
-      "bytes": 4753
-    },
-    {
-      "path": "apps/pitchlab/legacy.js",
-      "sha256": "8012f65bcfd0210f86f587b1dc7f7e5be2eed9ea266dbd44695be6ee0337927d",
-      "bytes": 953
+      "path": "apps/pitchlab/poisson.js",
+      "sha256": "784af01b079aa3aa91e35902c90040757462253a32eb0fb4f0e3dc9325bc20f0",
+      "bytes": 1426
     },
     {
       "path": "apps/pitchlab/sources.js",
@@ -193,9 +703,64 @@
       "bytes": 2624
     },
     {
-      "path": "apps/pitchlab/live.js",
-      "sha256": "3701bf2b21562b681f3b1e3d4ecfdc7ceb43715629559f1c594f23f76e589548",
-      "bytes": 13819
+      "path": "apps/pitchlab/sql-setup.html",
+      "sha256": "e42fdaf63518f55a2fe00e658890f0f57edd3a534bfaae902cc711e0aa62d26e",
+      "bytes": 3983
+    },
+    {
+      "path": "apps/pitchlab/sql-setup/function.ts.txt",
+      "sha256": "48682809ac8faec413ddf7e6525579a89ee3c3028b703d0210f59aebdf30db14",
+      "bytes": 29043
+    },
+    {
+      "path": "apps/pitchlab/sql-setup/schema.sql.txt",
+      "sha256": "3787035b1a6ba8dd29c9d116c6a7da03062de2da1c5a693b4a462340c302375a",
+      "bytes": 116811
+    },
+    {
+      "path": "apps/pitchlab/sql-ui.js",
+      "sha256": "6f3abb84d203c52d6103c957c5616a4760d3f41066702a37cc96cfd35c8f3947",
+      "bytes": 2315
+    },
+    {
+      "path": "apps/pitchlab/style.css",
+      "sha256": "86d45e09a9e8880054b2844df854ceeb95207619bce0840c6b781da06e82de80",
+      "bytes": 9885
+    },
+    {
+      "path": "apps/pitchlab/ui.js",
+      "sha256": "671f78f129cfc7593e14140c82b1b9ddb0639ef52dbabef5428b7d0284bd8e85",
+      "bytes": 748
+    },
+    {
+      "path": "apps/shared/board-experience.js",
+      "sha256": "fe7d6c4b074b6da4b989a7fde5d325152ff92cf6e820cb64701cd8c8e9b42000",
+      "bytes": 8413
+    },
+    {
+      "path": "apps/shared/board-online.js",
+      "sha256": "411daf885bfa42a0212beb2e083324bbbe1277527533f858144d36035f133ecc",
+      "bytes": 6524
+    },
+    {
+      "path": "apps/shared/online-config.js",
+      "sha256": "a35f45f6c6d14dbb76476f97f543a91e122f9f2c0a874487f7222f0a38451097",
+      "bytes": 468
+    },
+    {
+      "path": "apps/shared/online-setup.html",
+      "sha256": "fe01a8cc0271c103505e4f2e8c18e295787e09ada485eb36b3050ff3517ee3fa",
+      "bytes": 4211
+    },
+    {
+      "path": "apps/shared/setup/function.ts.txt",
+      "sha256": "391837edc3d392ed86db4527421b1dec15b88d82b12fda7aeafa14d3b89f3b7e",
+      "bytes": 9582
+    },
+    {
+      "path": "apps/shared/setup/schema.sql.txt",
+      "sha256": "dc1a1c7671975830017185c9227266a8bd09304f95879a0f6f0d33a5cd58a8f0",
+      "bytes": 3256
     },
     {
       "path": "apps/softone-advisor/guide.js",
@@ -208,9 +773,14 @@
       "bytes": 6543
     },
     {
-      "path": "apps/softone-advisor/workspace.css",
-      "sha256": "932be2c58eda57f71464f25d83e870c66652beaa2ded819f6bb990da6418e29f",
-      "bytes": 7778
+      "path": "apps/softone-advisor/library.html",
+      "sha256": "fc880e6c8eddb1c046fae7e09082732829744e0f5c1a2868f00c310dc95f012e",
+      "bytes": 10418
+    },
+    {
+      "path": "apps/softone-advisor/media/landing.jpg",
+      "sha256": "e7f4c741e6a550d0c1c2a70f7d9e0f9e92b3ba26848c7006b24133dcfeaa4379",
+      "bytes": 222900
     },
     {
       "path": "apps/softone-advisor/workspace-ui.js",
@@ -218,19 +788,29 @@
       "bytes": 8828
     },
     {
+      "path": "apps/softone-advisor/workspace.css",
+      "sha256": "932be2c58eda57f71464f25d83e870c66652beaa2ded819f6bb990da6418e29f",
+      "bytes": 7778
+    },
+    {
       "path": "apps/softone-advisor/workspace.js",
       "sha256": "c6a841b66cd831f5c5d8bec2bdc03408050a6ca130dfccc9da8d740cf809870c",
       "bytes": 6308
     },
     {
-      "path": "apps/softone-advisor/library.html",
-      "sha256": "fc880e6c8eddb1c046fae7e09082732829744e0f5c1a2868f00c310dc95f012e",
-      "bytes": 10418
+      "path": "apps/zoetica/adaptations.js",
+      "sha256": "35e0a77e29b15d2b70704b030678dcdc5cc2e6fad56b1990a88599c38d943c9f",
+      "bytes": 1541
     },
     {
       "path": "apps/zoetica/backup.js",
       "sha256": "25125476fc52a8f6c7cb46b03b509b1b3af692bdbaeae48d0d4cdc4ccd294232",
       "bytes": 3661
+    },
+    {
+      "path": "apps/zoetica/goals.js",
+      "sha256": "0a85f5d187b6ec487a3362b6254e50e2fb69069a38434bd83878fe0d953499cf",
+      "bytes": 915
     },
     {
       "path": "apps/zoetica/index.html",
@@ -243,339 +823,24 @@
       "bytes": 3963740
     },
     {
-      "path": "apps/zoetica/goals.js",
-      "sha256": "0a85f5d187b6ec487a3362b6254e50e2fb69069a38434bd83878fe0d953499cf",
-      "bytes": 915
-    },
-    {
       "path": "apps/zoetica/items.js",
       "sha256": "aa2976d92279cedd2d9c499fea35110897d53e2ef4bd89e234e06f0677c9d54d",
       "bytes": 823
     },
     {
-      "path": "apps/bios/media/landing.jpg",
-      "sha256": "313b953d80f1c681b286ddb1c408066a69502ad47f11df9fb8ac10b6673d2bf9",
-      "bytes": 304261
-    },
-    {
-      "path": "apps/isegoria/media/landing.jpg",
-      "sha256": "0574e45d8c0ba6243b866fefe39f3562c2c6001c95775f21ecdd7abb07386e97",
-      "bytes": 304162
-    },
-    {
-      "path": "apps/pavlos/media/island-harbour.jpg",
-      "sha256": "702f0284f221a57fd4b5b1878ac8033a310197083e085020c24fd4393a181669",
-      "bytes": 304376
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-3b48e8fd50e3.mp3",
-      "sha256": "47a7626aa9b44ea62e3e327d4913a6d8e7dd7e8ccd55e4d43cf808f1a3017de3",
-      "bytes": 24128
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-c9fb96ad1078.mp3",
-      "sha256": "556a33a5bb6e09d3647e148eb651f4e4fb172ed53260ef68d844122a8a5a55da",
-      "bytes": 17989
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-d019b6e52a77.mp3",
-      "sha256": "495d6e1d4263eda1204788e5ae0257cafdc6557509a82009f5dc9e3f882fe0c3",
-      "bytes": 23736
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-0dde612824d9.mp3",
-      "sha256": "570f5aa2fc229bf9ae341465e3878b333e4274bcd6683dd23df8ef80593843e4",
-      "bytes": 42414
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-ab1e22aee0b3.mp3",
-      "sha256": "66773f68043f278d85cc41504a7a7d6f741e959b35e197601bb748f0f2fc8b1e",
-      "bytes": 31834
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-6a01a355fad6.mp3",
-      "sha256": "9007cd4a4896f9e81a4f8a67a5f3dafa71d374429337963298dcdf76e70f5dfd",
-      "bytes": 27001
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-a04ebb911743.mp3",
-      "sha256": "892ffb744c224b76d831ac563cf6a92d50fda274102fbb6765c0b798c86ab8cd",
-      "bytes": 43197
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-8a7b923eb4ba.mp3",
-      "sha256": "e4ca2017d15926dba4bef49cb983dc9c033cb6ebff37ba433c48f11e56bfbd32",
-      "bytes": 21777
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-155c0edfc502.mp3",
-      "sha256": "af8829d7f5ac89d5d41a3d27b057d8ddc8170f2be4c58571670e3388c765178a",
-      "bytes": 39410
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-1b69c2b93e5c.mp3",
-      "sha256": "bcea5bd4b8877330b924a16c29eba6d3b1242a6faf2c60c2dfa26b1f6d85ace5",
-      "bytes": 11197
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-932d9084650b.mp3",
-      "sha256": "2da328426ef2aa28778ec0f70749c619a2642689720a8037263fcc540ef2f3fe",
-      "bytes": 22561
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-8729d04c332b.mp3",
-      "sha256": "bfb18a2e09057a52b344bd0cadc05d37b5674ce498ab992c6427f8adeb2e69e0",
-      "bytes": 17597
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-d29cf8a24556.mp3",
-      "sha256": "2e68ca30a4da7fa413946fc2c2b6c2f431d4039579acc10162da8bdec4846828",
-      "bytes": 28177
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-ab675a8e64b5.mp3",
-      "sha256": "62a3cbf84c6862e1b68ed7f19861a95deeb6aa63b9e028cd4ffb0e72c7283427",
-      "bytes": 29222
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-78a8e693fbf8.mp3",
-      "sha256": "1b7a14cafbdbc78ca8dfb2632ac1da291ba69c8040296e4be2716e777c95f193",
-      "bytes": 16161
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-e10d328d03ba.mp3",
-      "sha256": "97b81a031eb07a1703bfb80c0da99b23a1950b107675f51f2f0a0f58b0e18512",
-      "bytes": 21908
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-a25ae4afad50.mp3",
-      "sha256": "fb84e50b62aa9d53d1181e2170f5609cfe98d3bce140b6bc64807852088ce533",
-      "bytes": 27132
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-198e7611d236.mp3",
-      "sha256": "d06d6209e7536c79a9ce4cea361641acdd3eceb899e41d855c0d17da1be7ae0b",
-      "bytes": 31442
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-16d2b1bc5c46.mp3",
-      "sha256": "d7fd4399d3aaa66a1a02fdc3ae5a1591fd3a5a971f511fa48de2eb253d603a83",
-      "bytes": 22561
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-7b97d4da1f46.mp3",
-      "sha256": "90a1e97162342fbde9dabf545f8dce62e0047784d0688b601563d27afd85f6db",
-      "bytes": 22561
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-c6e1106e8a88.mp3",
-      "sha256": "3a0fb949bfa14d06848dbc9060960414a13e45be028028ea136d30bab5d23df7",
-      "bytes": 24259
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-48089e608983.mp3",
-      "sha256": "498692561173dad15de7caa43a7e3ea6ebdf38c98ec639d3d79c266a8da5bd1b",
-      "bytes": 30659
-    },
-    {
-      "path": "apps/pavlos/media/voice/README.txt",
-      "sha256": "f0319d032eba896302fc2c3fab6c3166ecf7d8bcc9614b2afa0f4fd650be56ec",
-      "bytes": 325
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-3cedc3dfba88.mp3",
-      "sha256": "7f77df89502209b49d91a74a27cd6d4ec20153fef16009a0ef67c214e607f64e",
-      "bytes": 31573
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-d4e69d5c8c70.mp3",
-      "sha256": "25cecfd82cceefc0fd9135a495e80e071609d84c7a0699366d71eb608237dccd",
-      "bytes": 29091
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-862634f3f513.mp3",
-      "sha256": "8d09e2c9b60765c72c52d7f6fae25cd0d18fa31fde0aa6bd65b80777425b66cc",
-      "bytes": 16161
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-7c645fece5be.mp3",
-      "sha256": "9e81e9dd6ee29090c37e3699cb53c9f238de58967ba75f5604c3d4439220355e",
-      "bytes": 18120
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-19a5c6e044df.mp3",
-      "sha256": "64f8abc2eae89e4e8508fbba6b02c1fb64f53deafaf741336a8aaf724b704a4f",
-      "bytes": 33401
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-3f88b555c0ad.mp3",
-      "sha256": "48ba5bc8bcdf7d8bda941b05e0a63154051ac429ea8e1963ff91fbdb655d3395",
-      "bytes": 15899
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-68ded7b7d61b.mp3",
-      "sha256": "31510b25cd9a080a55a675c8cd5f7f86fa155aee8817df8d4965bb851288f06a",
-      "bytes": 20863
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-99890b158bcf.mp3",
-      "sha256": "cd2195c2607195eb229e8927e097c3f06442cf127dad5496bea8c22827160b27",
-      "bytes": 15899
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-9f9990a07d19.mp3",
-      "sha256": "e5f7d31d6640e2f74e312810ad1dd46301d3b7d6060c7f7fbbef8f58e24fb449",
-      "bytes": 22038
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-e4d1fb793360.mp3",
-      "sha256": "693e480f517c9febd923bc02e7f451e555c5b22c1138aee521bd709401196154",
-      "bytes": 32356
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-e225fb355fef.mp3",
-      "sha256": "ec405ce98f22c68a68b4082ed87bab1532dc6d4cf6afb0baf3aed1c2b05d6d8a",
-      "bytes": 17205
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-b02c3888a3da.mp3",
-      "sha256": "285feb1035139d990aa8c8054306984b9cfe552435be0bf6e68ff2783191a8a1",
-      "bytes": 19818
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-3c42d4822e44.mp3",
-      "sha256": "6fbbba88b267cccc8c64f452df28c92fa15e4a9f728056d0a332d727821a9f3e",
-      "bytes": 16683
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-26660d5d6bbb.mp3",
-      "sha256": "e1636028752baae6eb960da1ccad5dd8908d6fab2f50438197c46e576f87a656",
-      "bytes": 45548
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-55046f1d52fe.mp3",
-      "sha256": "db817d69f4791be6411eefb56ab2944384ac503b1b21c7494f6840b313a4c8a3",
-      "bytes": 28177
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-3ad242e6ca80.mp3",
-      "sha256": "6bbc91dc90f03cf6146dfe739b9a04260a04d4e17d05103ac1baed0ce51d5c91",
-      "bytes": 23214
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-e6891a29ee35.mp3",
-      "sha256": "c13dcbd0a0c9d545e4067d135a3bafb9f7e2befd6e751eea69478fdddea25bb1",
-      "bytes": 25173
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-bd53ecadaa59.mp3",
-      "sha256": "4aa19fea207a8b9a89d519cce5f7856df114e19652c4a6c3867d9bab922fb3e2",
-      "bytes": 23997
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-f312c92a6d34.mp3",
-      "sha256": "4312819d24031201b1ef82fc26a084b1df8964ff81f7966bb1a656550cc79821",
-      "bytes": 22561
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-ff85ab2d019c.mp3",
-      "sha256": "7d14f3920e358748eebf7f9a0ac077b171fb6de163af5e7064e2f7987007950e",
-      "bytes": 31573
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-18a4cc9016e0.mp3",
-      "sha256": "5947c7626da0647993a3f9e0cf4bd6275856a143714d21e5a5deff8e4e3cd2da",
-      "bytes": 23344
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-2d36a2124470.mp3",
-      "sha256": "280316c433e3cb07da86fedd984e95b7a5f44524c53046a4477fa5b368e46204",
-      "bytes": 20340
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-dfbfad84ce6a.mp3",
-      "sha256": "e739b1b5977b5a5c0302ff49fb476b4751d14fb7d70f93062ffc28ebe854b667",
-      "bytes": 30789
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-83c5be883bca.mp3",
-      "sha256": "0ed0af132029b331cc8e94de4c700481e071888e9258ed72d01742461d53174d",
-      "bytes": 21516
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-a83dd93cca0a.mp3",
-      "sha256": "725f4795ac9ad9fec91eae3aa9da4a4702c70612c7474228503789acf1dfcf29",
-      "bytes": 24128
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-b8851a91e30e.mp3",
-      "sha256": "86248f1f5437002a8e1491f5ed3fa83ec6cdd2f03dfd4ce5e7038f9d2d2ec9f8",
-      "bytes": 21908
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-1e321fc4d3f5.mp3",
-      "sha256": "ad1aebd150a3d2045bfdff2215fcab9051da2043aa0404fab81e922b4867da64",
-      "bytes": 25042
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-7e5385f92796.mp3",
-      "sha256": "521265c60b19f5f9502dfa5f594cb5aa62ed554e9bf2893dc0532b61055ea28b",
-      "bytes": 21124
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-e977286d0c9e.mp3",
-      "sha256": "c442984ffee6edc50717cc88022f19875a73b79ce0fa7fa06dc1006586e467c5",
-      "bytes": 26740
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-9b939fa70efb.mp3",
-      "sha256": "ca870779f3e8da5acae1760c7c28497c335a66e149b99f455c8bae5be3bf8121",
-      "bytes": 49467
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-75ac030d2470.mp3",
-      "sha256": "92001c7ad899222114ad156e77f34073277a45754b8c58ac821800332973a4d8",
-      "bytes": 29352
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-b620dc584c0f.mp3",
-      "sha256": "418012b88dc1c3cac71422ec63f055787d6fb9cca6a50e020d7f7fbf131732d0",
-      "bytes": 36144
-    },
-    {
-      "path": "apps/pavlos/media/voice/en-d864b2b70c96.mp3",
-      "sha256": "12395ad23a4c0dc842f775124217636042a0ccc4281d1a8f45957628074a80b0",
-      "bytes": 26087
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-51ddb42bc9a8.mp3",
-      "sha256": "ccb96d8d8baaf2a6c67c74a88ad901379899f36a8728150d9c3b5278e9b655ad",
-      "bytes": 29222
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-441c01aa5556.mp3",
-      "sha256": "b5fe83ab96342f5bddcc84f7187dee9c5e91d46571a759537657a1a48e465098",
-      "bytes": 25042
-    },
-    {
-      "path": "apps/pavlos/media/voice/el-7065d70d0cb7.mp3",
-      "sha256": "babd8a53d0e11dd32b8d05cc6056a214106794c3fc2d147c63b94971a033d9f7",
-      "bytes": 24259
-    },
-    {
-      "path": "apps/pitchlab/media/landing.jpg",
-      "sha256": "9d1d7c4f20ce0f674a4d54267537e76c93e16fa6cada947d90b7bb42974e54b9",
-      "bytes": 274281
-    },
-    {
-      "path": "apps/softone-advisor/media/landing.jpg",
-      "sha256": "e7f4c741e6a550d0c1c2a70f7d9e0f9e92b3ba26848c7006b24133dcfeaa4379",
-      "bytes": 222900
-    },
-    {
       "path": "apps/zoetica/media/landing.jpg",
       "sha256": "2ccc99d089d490dc5e6de652721e43a9938c9a706141340dd452abc80b0fa813",
       "bytes": 275841
+    },
+    {
+      "path": "assets/coin-intel-desk.jpg",
+      "sha256": "14132771729b6a5ee6fcba7ec7543c311d7586be271efe28336a3a01af992cd0",
+      "bytes": 358070
+    },
+    {
+      "path": "assets/sand-labs-hourglass.png",
+      "sha256": "fd20b71577c4cf2061866205e91e80ad1093575aff644bdac935f29e93f8ddca",
+      "bytes": 1125718
     },
     {
       "path": "assets/sand-labs-studio.jpg",
@@ -588,204 +853,14 @@
       "bytes": 406118
     },
     {
-      "path": "assets/sand-labs-hourglass.png",
-      "sha256": "fd20b71577c4cf2061866205e91e80ad1093575aff644bdac935f29e93f8ddca",
-      "bytes": 1125718
+      "path": "dashboard.css",
+      "sha256": "ced3939caa51c7346e8a4fd2a653bb851ffbce7f7100b1bab0785635e3e57893",
+      "bytes": 13008
     },
     {
-      "path": "assets/coin-intel-desk.jpg",
-      "sha256": "14132771729b6a5ee6fcba7ec7543c311d7586be271efe28336a3a01af992cd0",
-      "bytes": 358070
-    },
-    {
-      "path": "apps/zoetica/adaptations.js",
-      "sha256": "35e0a77e29b15d2b70704b030678dcdc5cc2e6fad56b1990a88599c38d943c9f",
-      "bytes": 1541
-    },
-    {
-      "path": "apps/pavlos/save.js",
-      "sha256": "45d238f2bd14b5b73c098d0425834c5b0ec595fa325d1751454cbd0e25fc962c",
-      "bytes": 2543
-    },
-    {
-      "path": "apps/lens/index.html",
-      "sha256": "67b5802f07c9fc86c1f4af11dddcd1aafe0a038c2aca6474c199c7b5b5bb4007",
-      "bytes": 10909
-    },
-    {
-      "path": "apps/lens/app.js",
-      "sha256": "b1496c607cef3faa1a1e333c8d1370e23633601fee6dc36c44d1c6b6c1eca36d",
-      "bytes": 19013
-    },
-    {
-      "path": "apps/lens/model.js",
-      "sha256": "4e2a969ff669523bc803d3582a6c242b4ca9db46a97604b31325aa77e07d7ead",
-      "bytes": 4720
-    },
-    {
-      "path": "apps/lens/style.css",
-      "sha256": "40ddd5edad49838a1bfd5c5cba3676ab80f6febdcaf8705a419babb4c17bc6b0",
-      "bytes": 8240
-    },
-    {
-      "path": "apps/lens/store.js",
-      "sha256": "59dd6c591ca42aeef66fe0c6c986abd69c197fa4052609312ea23aab85ed7409",
-      "bytes": 776
-    },
-    {
-      "path": "apps/lens/media/exhibition.jpg",
-      "sha256": "4171e357fc2b232ea4085e6511ac5051cf1f742a904979814d80a68f179f1399",
-      "bytes": 184699
-    },
-    {
-      "path": "apps/lens/media/hero-vibrant.jpg",
-      "sha256": "72f0e35fc1d5e0a4f3d97aa59209158e7db940d8925af8a83fb0fd0d6d07a433",
-      "bytes": 259201
-    },
-    {
-      "path": "apps/lens/media/exhibition-2.jpg",
-      "sha256": "3942e76a242a5c49e615463d57822f93bdbccd68c4be693053e39c7ffccba7f8",
-      "bytes": 223880
-    },
-    {
-      "path": "apps/lens/media/studio.jpg",
-      "sha256": "d7457b7f79b055b363b063a96f72d8a97b45cb572ab5ce86ef332c2a738e4604",
-      "bytes": 179941
-    },
-    {
-      "path": "apps/lens/media/lens-logo.jpg",
-      "sha256": "52a7b43cd2e2b3c6c0864d1c62f383dbcb2bc883977f41603e2a05d675acf7f2",
-      "bytes": 64519
-    },
-    {
-      "path": "apps/chess/index.html",
-      "sha256": "01bc7c1cfd63a3f6f1a5748341de3c8ba23b19b8fdc26579d4c0bd477b23614b",
-      "bytes": 4511
-    },
-    {
-      "path": "apps/chess/app.js",
-      "sha256": "da4ce66246875c4c8adab5a25abf5d6d6ee5314b5699d44ca3a07471848c96ba",
-      "bytes": 15426
-    },
-    {
-      "path": "apps/chess/style.css",
-      "sha256": "9184a81c57b2a16d49d4c9ac4336c560cde2b1c5b4e4a49a9e0be9e765063341",
-      "bytes": 5420
-    },
-    {
-      "path": "apps/chess/vendor/LICENSE-chess.txt",
-      "sha256": "0b3a3c2b4432a26bb18f9d06f5bba4de015bcc980306b7db28b06025495e2186",
-      "bytes": 1315
-    },
-    {
-      "path": "apps/chess/vendor/chess.mjs",
-      "sha256": "76c7c34f0e2e9ab076521a5d6fe786a9cce537bb1b6f29d32a9c9970b5b232d2",
-      "bytes": 107052
-    },
-    {
-      "path": "apps/chess/vendor/NOTICE.md",
-      "sha256": "6605e61fe6c7e3328c3ab975b86bdf25730e8b74f511385a4845a077372dfef3",
-      "bytes": 346
-    },
-    {
-      "path": "apps/chess/media/logo.svg",
-      "sha256": "33a59937a6df9fa95b2d44b772a3479844f278de4c69f54853cf55fa8f7d76d7",
-      "bytes": 417
-    },
-    {
-      "path": "apps/chess/media/landing.svg",
-      "sha256": "24a43a778425bbe6dc0612dc69a4616a0ba48986a6c1b494c5de1cd01183cbef",
-      "bytes": 1073
-    },
-    {
-      "path": "apps/go/index.html",
-      "sha256": "fa8a17431bdb0b625cdbad14f82156f7be158cb2845e98628c51944fe6ec7ec1",
-      "bytes": 5015
-    },
-    {
-      "path": "apps/go/app.js",
-      "sha256": "94285128c88823d6b1cd14161d1095b303b1fe58948c5a6754696f81f9d507b6",
-      "bytes": 13204
-    },
-    {
-      "path": "apps/go/engine.js",
-      "sha256": "691743017e07aa4ce5af033996c284caae84b2dc432599a3c3f98fd2e3e369ea",
-      "bytes": 4485
-    },
-    {
-      "path": "apps/go/style.css",
-      "sha256": "ac500a393609892e64aedcb6080d7ca80c24ad598cea86620e87513ed40bb442",
-      "bytes": 5307
-    },
-    {
-      "path": "apps/go/media/logo.svg",
-      "sha256": "20550a4d4abbe6364b999f9d42c2b292436eb3e4724e59df5acb4445c79d4c79",
-      "bytes": 460
-    },
-    {
-      "path": "apps/go/media/landing.svg",
-      "sha256": "38a99131aac17c96ba0888910b7c9698dbdef66e5b834b9ef458637e0d937c9b",
-      "bytes": 1116
-    },
-    {
-      "path": "apps/ninth-door/index.html",
-      "sha256": "fca5c98c29b6c1dd3c0e2db2bb52b92c0ed3a47c7e1e044c9c2c71f10b3cf9af",
-      "bytes": 3374
-    },
-    {
-      "path": "apps/ninth-door/app.js",
-      "sha256": "f0e1bfc38ef37e7fed847998a563154bbcda5600d0204367adfc7b2da418b44a",
-      "bytes": 7632
-    },
-    {
-      "path": "apps/ninth-door/engine.js",
-      "sha256": "dabe84359b76ea12a749ceff90314a321bf1e348e5de66b2700b6a287c27a58b",
-      "bytes": 4280
-    },
-    {
-      "path": "apps/ninth-door/style.css",
-      "sha256": "1be7a37083e9d316e6eb58ee3153b5e703b84dcbad3c055e692f3fd1b7dfb865",
-      "bytes": 4343
-    },
-    {
-      "path": "apps/ninth-door/media/logo.svg",
-      "sha256": "72808d2fe8454301f11f1edb24535bdd8e515907e36db82146aab97dded35c6e",
-      "bytes": 567
-    },
-    {
-      "path": "apps/ninth-door/media/landing.svg",
-      "sha256": "da16e7837c5a4e3f54d349b8f9a4e2c56f36de68543e52a5874815d5550c865f",
-      "bytes": 1223
-    },
-    {
-      "path": "apps/ninth-door/media/logo.jpg",
-      "sha256": "fb5177709e0fdd99456a4a148af72b59e5cf291bec69e2217131b9d55dacdef1",
-      "bytes": 69732
-    },
-    {
-      "path": "apps/ninth-door/media/landing.jpg",
-      "sha256": "821f7460776c91e9954b445caf65eccc266f1e00e4f657837a0591724dfd76ba",
-      "bytes": 138120
-    },
-    {
-      "path": "apps/chess/media/logo.jpg",
-      "sha256": "9866d3893db61812910113bd07acb292510cf4dce14c8de24226cdfd97ab043f",
-      "bytes": 95147
-    },
-    {
-      "path": "apps/chess/media/landing.jpg",
-      "sha256": "af825b56d133c60c10f95ed115348efb6133798e7e5776ac549e1f12570584d0",
-      "bytes": 156084
-    },
-    {
-      "path": "apps/go/media/logo.jpg",
-      "sha256": "12ef27550cf0ff93494ab831598c124d650f245ace5371e0627a78873763f01e",
-      "bytes": 84946
-    },
-    {
-      "path": "apps/go/media/landing.jpg",
-      "sha256": "0a3464d7b296604079ef6a721d0e335b73521c53db635b0efdc82f324a1abcf8",
-      "bytes": 291681
+      "path": "index.html",
+      "sha256": "bf4fd31e9154eee4275e996899668a5c73e25c3ad5085108c8965cc40dc7034f",
+      "bytes": 25112
     },
     {
       "path": "previews/shattered-crowns-0.68/index.html",
@@ -798,84 +873,24 @@
       "bytes": 286
     },
     {
-      "path": "apps/shared/online-setup.html",
-      "sha256": "fe01a8cc0271c103505e4f2e8c18e295787e09ada485eb36b3050ff3517ee3fa",
-      "bytes": 4211
+      "path": "previews/shattered-crowns-0.69/index.html",
+      "sha256": "d60aa3e689451d7fb1bfd43a92a1a1a1cfa9288d3a22d816dbb08731fe9906da",
+      "bytes": 51193077
     },
     {
-      "path": "apps/shared/setup/schema.sql.txt",
-      "sha256": "dc1a1c7671975830017185c9227266a8bd09304f95879a0f6f0d33a5cd58a8f0",
-      "bytes": 3256
+      "path": "previews/shattered-crowns-0.69/release-manifest.json",
+      "sha256": "f78bb28670733fabc25f00fca11a8675fc13ed2dd93418eb865a9f2dcf8c01ea",
+      "bytes": 319
     },
     {
-      "path": "apps/shared/setup/function.ts.txt",
-      "sha256": "391837edc3d392ed86db4527421b1dec15b88d82b12fda7aeafa14d3b89f3b7e",
-      "bytes": 9582
+      "path": "previews/shattered-crowns-0.69/release.json",
+      "sha256": "35be6d90cd6d1007826247643599529fad9e75d43cfc2286dd35ffe4ee5e87a2",
+      "bytes": 152
     },
     {
-      "path": "apps/chess/computer-worker.js",
-      "sha256": "83ee4e9380568749f9669ebaee870ed5e0af8ccf6051d5722ca93c6cf360c886",
-      "bytes": 221
-    },
-    {
-      "path": "apps/chess/engine.mjs",
-      "sha256": "f70ccfbec40e285e495e1dc710c6058bf85800ee6265e0de5d132f9f5376e11d",
-      "bytes": 1192
-    },
-    {
-      "path": "apps/go/learning.js",
-      "sha256": "ffe916e1c1b09b372cc9c2864d8c7946d08fd196249ecda2d2f249a6e99d81d0",
-      "bytes": 887
-    },
-    {
-      "path": "apps/go/worker.js",
-      "sha256": "6f0d7468731c72c7feedf04f46edf0999db425401e4bc31d55333d1b8209f0cd",
-      "bytes": 226
-    },
-    {
-      "path": "apps/go/opponent.js",
-      "sha256": "6783b2b9b15793f8c827e41bd48544f6e8d50da3c2df0088d77318f1ec6f0274",
-      "bytes": 1392
-    },
-    {
-      "path": "apps/shared/board-experience.js",
-      "sha256": "fe7d6c4b074b6da4b989a7fde5d325152ff92cf6e820cb64701cd8c8e9b42000",
-      "bytes": 8413
-    },
-    {
-      "path": "apps/shared/online-config.js",
-      "sha256": "a35f45f6c6d14dbb76476f97f543a91e122f9f2c0a874487f7222f0a38451097",
-      "bytes": 468
-    },
-    {
-      "path": "apps/shared/board-online.js",
-      "sha256": "411daf885bfa42a0212beb2e083324bbbe1277527533f858144d36035f133ecc",
-      "bytes": 6524
-    },
-    {
-      "path": "apps/pitchlab/sql-ui.js",
-      "sha256": "6f3abb84d203c52d6103c957c5616a4760d3f41066702a37cc96cfd35c8f3947",
-      "bytes": 2315
-    },
-    {
-      "path": "apps/pitchlab/cloud.js",
-      "sha256": "c5aced0a56a7a5c2c7666f1ab179b8d6e0d477268be95e775ca1871fa2585b78",
-      "bytes": 2861
-    },
-    {
-      "path": "apps/pitchlab/sql-setup.html",
-      "sha256": "e42fdaf63518f55a2fe00e658890f0f57edd3a534bfaae902cc711e0aa62d26e",
-      "bytes": 3983
-    },
-    {
-      "path": "apps/pitchlab/sql-setup/schema.sql.txt",
-      "sha256": "3787035b1a6ba8dd29c9d116c6a7da03062de2da1c5a693b4a462340c302375a",
-      "bytes": 116811
-    },
-    {
-      "path": "apps/pitchlab/sql-setup/function.ts.txt",
-      "sha256": "48682809ac8faec413ddf7e6525579a89ee3c3028b703d0210f59aebdf30db14",
-      "bytes": 29043
+      "path": "projects.json",
+      "sha256": "5ff3e36c04ac733154ff0a4ecdcf6abdc7d895d5ce9c9d7dd7dc9a370e59e7b5",
+      "bytes": 13558
     }
   ]
 }
