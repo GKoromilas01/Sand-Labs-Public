@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.28",
+  "pageVersion": "4.29",
   "updated": "2026-11-28",
   "projects": [
     {
@@ -301,6 +301,19 @@
       },
       "more": [
         {
+          "t": "Hearths and Homecoming0.70 — playtest",
+          "u": "https://gkoromilas01.github.io/Sand-Labs-Public/previews/shattered-crowns-0.70/index.html?v=0.70.0",
+          "d": "28 Nov 2026",
+          "label": "Try films & new music",
+          "preview": true
+        },
+        {
+          "t": "Download0.70 game + AI handoff ZIP",
+          "u": "https://gkoromilas01.github.io/Sand-Labs-Public/downloads/shattered-crowns-0.70-play.zip",
+          "d": "28 Nov 2026",
+          "label": "Download ZIP"
+        },
+        {
           "t": "Settlement Cinema 0.69 — playtest",
           "u": "https://gkoromilas01.github.io/Sand-Labs-Public/previews/shattered-crowns-0.69/index.html?v=0.69.0",
           "d": "28 Nov 2026",
@@ -340,9 +353,9 @@
           "d": "26 Nov 2026"
         }
       ],
-      "next": "Try the 0.69 playtest: italic subtitles, building-local road preview and settlement needs. New Leonardo clips and anthem pending; source review PR93 and full CI remain open.",
+      "next": "Menu → Films & new music: four supplied films and three recordings. Voiceover and major map/building/gameplay upgrades remain next steps. Development playtest; full source CI pending.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/sc.md",
-      "version": "Live v0.66 · playtest v0.69",
+      "version": "Live v0.66 · playtest v0.70",
       "category": "games"
     },
     {

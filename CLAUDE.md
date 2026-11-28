@@ -1,3 +1,6 @@
+## Sand Labs4.29 — owner media0.70 and direct ZIP
+Source f7a70e0f57bf1d98a782c58d382590a12f1c7387 on feat/owner-cinematics. Four supplied real films and three MP3s integrated, Menu replay/listening, actual durations120/120/170s. Explicit labelled playtest, stable game0.66 unchanged. Exact artifact build/verify and targeted scene/media/road20tests +22pipeline tests passed; full sourceCI and broad exact packaged smoke pending. No new generation/credits. Narration and major graphics/gameplay changes remain future work. ZIP includes START-HERE-CLAUDE.md. Owner requested immediate deliverable due credit limit; do not spend more time on unrelated apps.
+
 ## Sand Labs4.28 — Settlement Cinema0.69 playtest
 Owner approved the Shattered Crowns next-version scope. Dedicated test link for game source f48eec9f701121886aec7afc57dec8cbd1e0a782 / PR93; protected game production remains v0.66, PR92/93 remain unmerged. Uniform italic transparent video captions, inspector road preview/confirm, current Needs and Keep readiness. New three clips and two-minute anthem are prompts only: no generated media or credits. Full source CI remains pending, never label this a production release. All12 projects remain alphabetical; other applications unchanged. Source handoff and Leonardo briefs live in Shattered-Crowns PR93 docs/MILESTONE69.md and docs/LEONARDO_V069.md.
 
