@@ -1,11 +1,11 @@
 {
-  "version": "4.31",
+  "version": "4.32",
   "date": "2026-11-28",
   "files": [
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "3e7b2f4fb4b18c5a8d78b3333db60fcad2d567039f3588842b9daf9b372d9983",
-      "bytes": 21774
+      "sha256": "78cf874c8fae525eb8dddc05257f5f31cefb0b1e69ab9fb4221f2a4bf6528120",
+      "bytes": 22800
     },
     {
       "path": "apps/bios/app.js",
@@ -649,13 +649,13 @@
     },
     {
       "path": "apps/pitchlab/cloud.js",
-      "sha256": "57ae06c368083bfcb99a9737dea428151276ac7cc41ffc7a77e6f5fd5f4fc5b2",
-      "bytes": 2889
+      "sha256": "44687c0138cd284e68164d51d4c30d6c945b44e0eb35b24412c4fc991537df93",
+      "bytes": 3715
     },
     {
       "path": "apps/pitchlab/daily.js",
-      "sha256": "b48010335c235cd333870102f1801d05929701acd6caa0cff9218c9b2bb1bcfc",
-      "bytes": 14384
+      "sha256": "1502dd41deaed5471569093065786579278c9ecdfbd5c21031952c0495ec9328",
+      "bytes": 15850
     },
     {
       "path": "apps/pitchlab/daily.json",
@@ -664,8 +664,8 @@
     },
     {
       "path": "apps/pitchlab/index.html",
-      "sha256": "d1d1ce8165e7287338cc00a440d632c1cdad5b51394426ee9fc934984ccc7476",
-      "bytes": 12320
+      "sha256": "704e9b226cab23223244f811ed54e2e38c3d076f9abd0287704682c969eb47a2",
+      "bytes": 12583
     },
     {
       "path": "apps/pitchlab/ledger.js",
@@ -879,8 +879,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "110cd4055c6cbc1e4017fe3edd05813bdd72df7b123400604f971226275d1fb0",
-      "bytes": 22450
+      "sha256": "ef351940de04882b289bd88e285d7571e5e311232ddbadc282e3fb2bd2d31002",
+      "bytes": 22433
     },
     {
       "path": "previews/shattered-crowns-0.68/index.html",
@@ -924,8 +924,8 @@
     },
     {
       "path": "projects.json",
-      "sha256": "b70dd1165641652cbe43b875151f9a74c81866de0605b02b5f9e0cbd78ada07e",
-      "bytes": 9698
+      "sha256": "013b0d600b0768c2403e0eebe171c3d6b0a742ced95b81b55439a943b82cb68f",
+      "bytes": 9681
     }
   ]
 }

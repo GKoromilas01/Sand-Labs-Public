@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.31",
+  "pageVersion": "4.32",
   "updated": "2026-11-28",
   "projects": [
     {
@@ -201,15 +201,15 @@
       "what": "Daily EUR10 paper trials, dated experiments, match forecasts and measured results.",
       "st": "dev",
       "stl": "Working prototype",
-      "version": "0.13.1",
+      "version": "0.13.2",
       "main": {
-        "t": "Pitch Lab 0.13.1",
-        "u": "apps/pitchlab/index.html?v=0.13.1",
+        "t": "Pitch Lab 0.13.2",
+        "u": "apps/pitchlab/index.html?v=0.13.2",
         "d": "28 Nov 2026",
         "label": "Open Pitch Lab"
       },
       "more": [],
-      "next": "Daily trial and preserved history. Shared database saving requires a successful connection; device backup remains available.",
+      "next": "Shared history with retained device observations, private backup recovery and visible source-check details.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/pitchlab.md",
       "category": "tools"
     },
