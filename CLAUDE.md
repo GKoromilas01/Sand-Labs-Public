@@ -1,3 +1,6 @@
+## Sand Labs4.28 — Settlement Cinema0.69 playtest
+Owner approved the Shattered Crowns next-version scope. Dedicated test link for game source f48eec9f701121886aec7afc57dec8cbd1e0a782 / PR93; protected game production remains v0.66, PR92/93 remain unmerged. Uniform italic transparent video captions, inspector road preview/confirm, current Needs and Keep readiness. New three clips and two-minute anthem are prompts only: no generated media or credits. Full source CI remains pending, never label this a production release. All12 projects remain alphabetical; other applications unchanged. Source handoff and Leonardo briefs live in Shattered-Crowns PR93 docs/MILESTONE69.md and docs/LEONARDO_V069.md.
+
 **Latest4.20:** Chess, Go and Ninth Door first versions. All current/future app cards alphabetical; desktop-first owner instruction. Ninth Door scenario undecided; do not invent approved plot. See AI-CONTINUATION.md.
 
 **Latest publication candidate4.18:** new Lens0.2 private device studio. Read AI-CONTINUATION.md for implemented vs pending social/backend features. Chronoscope stays retired.
