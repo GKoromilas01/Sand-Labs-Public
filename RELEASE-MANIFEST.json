@@ -1,5 +1,5 @@
 {
-  "version": "4.28",
+  "version": "4.29",
   "date": "2026-11-28",
   "files": [
     {
@@ -858,9 +858,14 @@
       "bytes": 13008
     },
     {
+      "path": "downloads/shattered-crowns-0.70-play.zip",
+      "sha256": "6c4e8f2cd4e3df6445efa40071bf30e22aa6d34bbaf217a05fa66fa19739f915",
+      "bytes": 54590100
+    },
+    {
       "path": "index.html",
-      "sha256": "bf4fd31e9154eee4275e996899668a5c73e25c3ad5085108c8965cc40dc7034f",
-      "bytes": 25112
+      "sha256": "a8c5feffc000000ea50573bb7fd0cd96772d897cc5d95e1d6aca8bff6192b9af",
+      "bytes": 25539
     },
     {
       "path": "previews/shattered-crowns-0.68/index.html",
@@ -888,9 +893,24 @@
       "bytes": 152
     },
     {
+      "path": "previews/shattered-crowns-0.70/index.html",
+      "sha256": "84dfab651138a33e9c3d87b8682fd1422bb5b9e635b2a284d6b7c99cf4a362ca",
+      "bytes": 71456921
+    },
+    {
+      "path": "previews/shattered-crowns-0.70/release-manifest.json",
+      "sha256": "a145368fc1f7eee9a11ce8f241bb8b9f1294de9f9be5fb84b6d36645c654c20d",
+      "bytes": 319
+    },
+    {
+      "path": "previews/shattered-crowns-0.70/release.json",
+      "sha256": "e6403a98793bb8b90218b81e1e3d4a2172b78bdbfa797a7eb755623f4edff9f5",
+      "bytes": 157
+    },
+    {
       "path": "projects.json",
-      "sha256": "5ff3e36c04ac733154ff0a4ecdcf6abdc7d895d5ce9c9d7dd7dc9a370e59e7b5",
-      "bytes": 13558
+      "sha256": "0bcb8d5abde2ea94258d6d7ef7d4f7aece1c4611314690a35e316ab79a97a0ca",
+      "bytes": 14111
     }
   ]
 }
