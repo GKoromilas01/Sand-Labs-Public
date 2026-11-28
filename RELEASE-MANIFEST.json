@@ -1,11 +1,11 @@
 {
-  "version": "4.26",
+  "version": "4.27",
   "date": "2026-11-28",
   "files": [
     {
       "path": "index.html",
-      "sha256": "87f1c709bd92ee97ddb557aaff1ea09a33f5534bad2511ca5a27507e84b14edc",
-      "bytes": 24974
+      "sha256": "a89bcd7876e7c6127d0b944f061eff81c936e060aad70447e108eb8575978c13",
+      "bytes": 24873
     },
     {
       "path": "dashboard.css",
@@ -14,8 +14,8 @@
     },
     {
       "path": "projects.json",
-      "sha256": "f10426249d67f39dee61bee6f425ece69a8f67bf30f8a3ee061e71945ea52abc",
-      "bytes": 13352
+      "sha256": "a3a633feec127161fc9ee06b52cba4883cc2d44b273254e873c6d51b2ba329db",
+      "bytes": 13251
     },
     {
       "path": "apps/bios/app.js",
@@ -134,8 +134,8 @@
     },
     {
       "path": "apps/pitchlab/daily.js",
-      "sha256": "b35c70a7b07e19497c6e90d8bd294b00042dd19bf94c2342374165c37a9c22a2",
-      "bytes": 11860
+      "sha256": "8e919bbb56311fe0e80963cbbbd978ee117af66e034904c9ce0f74ebb707ed60",
+      "bytes": 14369
     },
     {
       "path": "apps/pitchlab/daily.json",
@@ -144,8 +144,8 @@
     },
     {
       "path": "apps/pitchlab/index.html",
-      "sha256": "4d67feca59f479eba6802a31c9e423ce7a794f87e5aec25f868970fa8576bfb6",
-      "bytes": 11727
+      "sha256": "9d718159962fb51cad6d5cf608fe3cda175521776fc1b1aaa826ddfc2c8ba64a",
+      "bytes": 12328
     },
     {
       "path": "apps/pitchlab/ledger.js",
@@ -159,8 +159,8 @@
     },
     {
       "path": "apps/pitchlab/style.css",
-      "sha256": "161641fdae7cbfaf34688cc43f66b8a5b26c7074e27418309b35f4e6c7f502f6",
-      "bytes": 9253
+      "sha256": "86d45e09a9e8880054b2844df854ceeb95207619bce0840c6b781da06e82de80",
+      "bytes": 9885
     },
     {
       "path": "apps/pitchlab/poisson.js",
@@ -169,8 +169,8 @@
     },
     {
       "path": "apps/pitchlab/paper.js",
-      "sha256": "ede674ba5823f846b3c0bd4a4f24e3aae824cf161fff6ca94ae111ac1fd2aa3f",
-      "bytes": 1328
+      "sha256": "a0f3e189d7ce58ca6642bb8fcaea06251459ee7e7626023509196a105fba227d",
+      "bytes": 5345
     },
     {
       "path": "apps/pitchlab/ui.js",
@@ -194,8 +194,8 @@
     },
     {
       "path": "apps/pitchlab/live.js",
-      "sha256": "f32f2851939d01bdaa18ccd807777d8353d2e6cc51cc95d9522f0c35c9d7208c",
-      "bytes": 13013
+      "sha256": "3701bf2b21562b681f3b1e3d4ecfdc7ceb43715629559f1c594f23f76e589548",
+      "bytes": 13819
     },
     {
       "path": "apps/softone-advisor/guide.js",
@@ -659,18 +659,18 @@
     },
     {
       "path": "apps/chess/index.html",
-      "sha256": "f576f30e8398497e971382520e9b58435b23afc3d36cbe038a86b919a1f7101a",
-      "bytes": 4383
+      "sha256": "01bc7c1cfd63a3f6f1a5748341de3c8ba23b19b8fdc26579d4c0bd477b23614b",
+      "bytes": 4511
     },
     {
       "path": "apps/chess/app.js",
-      "sha256": "54c3c8bb98139b64766f8ca6d27d6cad5e06e9c88fa61e6dd9dfb2c41e074fbf",
-      "bytes": 14760
+      "sha256": "da4ce66246875c4c8adab5a25abf5d6d6ee5314b5699d44ca3a07471848c96ba",
+      "bytes": 15426
     },
     {
       "path": "apps/chess/style.css",
-      "sha256": "469f8998e2d81d62a70546da22dfe9f9b5487d25311cd861fc05fa702988bc90",
-      "bytes": 4744
+      "sha256": "9184a81c57b2a16d49d4c9ac4336c560cde2b1c5b4e4a49a9e0be9e765063341",
+      "bytes": 5420
     },
     {
       "path": "apps/chess/vendor/LICENSE-chess.txt",
@@ -699,8 +699,8 @@
     },
     {
       "path": "apps/go/index.html",
-      "sha256": "cc717438126f051799679509469d6c9c45b8ae5501da428bfa15ee0f6c7cc7dc",
-      "bytes": 4991
+      "sha256": "fa8a17431bdb0b625cdbad14f82156f7be158cb2845e98628c51944fe6ec7ec1",
+      "bytes": 5015
     },
     {
       "path": "apps/go/app.js",
@@ -839,8 +839,8 @@
     },
     {
       "path": "apps/shared/board-experience.js",
-      "sha256": "21e6685d6541c2287fcc2d8dca083543254257e4781e7c99bafb417df06999d7",
-      "bytes": 8110
+      "sha256": "fe7d6c4b074b6da4b989a7fde5d325152ff92cf6e820cb64701cd8c8e9b42000",
+      "bytes": 8413
     },
     {
       "path": "apps/shared/online-config.js",
@@ -849,8 +849,33 @@
     },
     {
       "path": "apps/shared/board-online.js",
-      "sha256": "6717cd79302e3d05597b86f2f9f244e3f49be73989a1f074357e082045bda5b9",
-      "bytes": 6413
+      "sha256": "411daf885bfa42a0212beb2e083324bbbe1277527533f858144d36035f133ecc",
+      "bytes": 6524
+    },
+    {
+      "path": "apps/pitchlab/sql-ui.js",
+      "sha256": "6f3abb84d203c52d6103c957c5616a4760d3f41066702a37cc96cfd35c8f3947",
+      "bytes": 2315
+    },
+    {
+      "path": "apps/pitchlab/cloud.js",
+      "sha256": "c5aced0a56a7a5c2c7666f1ab179b8d6e0d477268be95e775ca1871fa2585b78",
+      "bytes": 2861
+    },
+    {
+      "path": "apps/pitchlab/sql-setup.html",
+      "sha256": "e42fdaf63518f55a2fe00e658890f0f57edd3a534bfaae902cc711e0aa62d26e",
+      "bytes": 3983
+    },
+    {
+      "path": "apps/pitchlab/sql-setup/schema.sql.txt",
+      "sha256": "3787035b1a6ba8dd29c9d116c6a7da03062de2da1c5a693b4a462340c302375a",
+      "bytes": 116811
+    },
+    {
+      "path": "apps/pitchlab/sql-setup/function.ts.txt",
+      "sha256": "48682809ac8faec413ddf7e6525579a89ee3c3028b703d0210f59aebdf30db14",
+      "bytes": 29043
     }
   ]
 }

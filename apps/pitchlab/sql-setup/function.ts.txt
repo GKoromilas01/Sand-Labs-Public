@@ -1,0 +1,154 @@
+// @ts-nocheck -- generated browser helper bundle; edit sources and run generate.py
+import { createClient } from "npm:@supabase/supabase-js@2.49.8";
+
+// source: apps/pitchlab/poisson.js
+(function(root){
+function distribution(h,a){if(![h,a].every(x=>Number.isFinite(x)&&x>0&&x<=10))throw Error('Invalid expected goals.');const pmf=l=>{const xs=[Math.exp(-l)];for(let i=1;i<=30;i++)xs.push(xs[i-1]*l/i);return xs;},hp=pmf(h),ap=pmf(a);let homeP=0,drawP=0,awayP=0,scoreP=0,score='';for(let i=0;i<hp.length;i++)for(let j=0;j<ap.length;j++){const p=hp[i]*ap[j];if(i>j)homeP+=p;else if(i===j)drawP+=p;else awayP+=p;if(p>scoreP){scoreP=p;score=i+'–'+j}}const z=homeP+drawP+awayP;return {homeP:homeP/z,drawP:drawP/z,awayP:awayP/z,mostLikelyScore:score,scoreP:scoreP/z};}
+function estimate(h,a){for(const s of [h,a])if(!s||!Number.isInteger(s.games)||s.games<1||!['goalsFor','goalsAgainst'].every(k=>Number.isInteger(s[k])&&s[k]>=0))throw Error('Need at least one valid prior match per team.');const priorGames=5,priorGoals=1.3,rate=(s,k)=>(s[k]+priorGames*priorGoals)/(s.games+priorGames);const homeLambda=Math.min(5,Math.max(.2,(rate(h,'goalsFor')+rate(a,'goalsAgainst'))/2*1.08)),awayLambda=Math.min(5,Math.max(.2,(rate(a,'goalsFor')+rate(h,'goalsAgainst'))/2*.92));return {...distribution(homeLambda,awayLambda),homeLambda,awayLambda,method:'Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted',inputs:{home:h,away:a}};}
+const api={distribution,estimate};if(typeof module!=='undefined')module.exports=api;root.PitchPoisson=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+// source: apps/pitchlab/ledger.js
+(function(root){
+const pick=p=>{const xs=[p.homeP,p.drawP,p.awayP];return ['home','draw','away'][xs.indexOf(Math.max(...xs))]};
+function eligible(p){const ps=[p.homeP,p.drawP,p.awayP];return !!p.fixtureConfirmed&&Number.isFinite(Date.parse(p.kickoff))&&Number.isFinite(Date.parse(p.recordedAt))&&Date.parse(p.recordedAt)<Date.parse(p.kickoff)&&ps.every(x=>Number.isFinite(x)&&x>=0&&x<=1)&&Math.abs(ps.reduce((a,b)=>a+b,0)-1)<1e-8&&(!p.settled||[p.hg,p.ag].every(x=>Number.isInteger(x)&&x>=0&&x<=30));}
+function summary(entries){const days={};for(const p of entries){const d=days[p.day]||(days[p.day]={day:p.day,selected:0,completed:0,hits:0,unverified:0,accuracy:null});d.selected++;if(!p.fixtureConfirmed)d.unverified++;if(p.settled&&eligible(p)){d.completed++;if(pick(p)===(p.hg>p.ag?'home':p.hg===p.ag?'draw':'away'))d.hits++;}}return Object.values(days).sort((a,b)=>b.day.localeCompare(a.day)).map(d=>({...d,accuracy:d.completed?d.hits/d.completed:null}));}
+function validate(data){if(!data||data.schema!==1||!Array.isArray(data.entries))throw Error('Invalid daily archive.');const ids=new Set();for(const p of data.entries){if(!p||typeof p.id!=='string'||ids.has(p.id)||!/^\d{4}-\d{2}-\d{2}$/.test(p.day)||typeof p.home!=='string'||typeof p.away!=='string')throw Error('Invalid or duplicate archive entry.');ids.add(p.id);}return data;}
+function researchSummary(entries){let selected=0,completed=0,hits=0;for(const p of entries){const r=p.researchForecast;if(!r||!['home','draw','away'].includes(r.pick))continue;selected++;if(p.settled&&eligible(p)&&Number.isFinite(Date.parse(r.recordedAt))&&Date.parse(r.recordedAt)<Date.parse(p.kickoff)){completed++;if(r.pick===(p.hg>p.ag?'home':p.hg===p.ag?'draw':'away'))hits++;}}return {selected,completed,hits,accuracy:completed?hits/completed:null};}
+function algorithmSummary(entries){let selected=0,completed=0,hits=0,loss=0;for(const p of entries){const r=p.algorithmForecast;if(!r)continue;selected++;if(p.settled&&eligible({...p,...r})&&Number.isFinite(Date.parse(r.recordedAt))&&Date.parse(r.recordedAt)<Date.parse(p.kickoff)){completed++;const actual=p.hg>p.ag?'home':p.hg===p.ag?'draw':'away';if(pick(r)===actual)hits++;loss-=Math.log(Math.max(r[actual+'P'],1e-12));}}return {selected,completed,hits,accuracy:completed?hits/completed:null,logLoss:completed?loss/completed:null};}
+function comparison(p){
+ const research=p.researchForecast,algorithm=p.algorithmForecast;
+ let selection,method,recordedAt,validForecast=eligible({...p,settled:false});
+ if(research){selection=research.pick;method='Research selection';recordedAt=research.recordedAt;}
+ else if(algorithm){selection=pick(algorithm);method='Experimental Poisson';recordedAt=algorithm.recordedAt;validForecast=validForecast&&eligible({...p,...algorithm,settled:false});}
+ else {selection=pick(p);method='Original baseline';recordedAt=p.recordedAt;}
+ validForecast=validForecast&&['home','draw','away'].includes(selection)&&Number.isFinite(Date.parse(recordedAt))&&Date.parse(recordedAt)<Date.parse(p.kickoff);
+ const validResult=!!p.settled&&eligible(p)&&!p.resultReview,actual=validResult?(p.hg>p.ag?'home':p.hg===p.ag?'draw':'away'):null;
+ const status=p.resultReview||(p.settled&&!validResult)?'Needs review':!validForecast?'Unverified forecast':!validResult?'Pending':selection===actual?'Correct':'Incorrect';
+ return {pick:selection,method,recordedAt,validForecast,validResult,actual,status};
+}
+const api={pick,eligible,summary,validate,researchSummary,algorithmSummary,comparison};if(typeof module!=='undefined')module.exports=api;root.PitchLedger=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+// source: apps/pitchlab/live.js
+(function(root){
+const LEAGUES={'eng.1':'Premier League','fra.1':'Ligue 1','ger.1':'Bundesliga','esp.1':'La Liga','ita.1':'Serie A','uefa.champions':'Champions League','uefa.europa':'Europa League','uefa.europa.conf':'Conference League'};
+const EXTRA={'eng.2':'EFL Championship','esp.2':'La Liga 2','ger.2':'2. Bundesliga','ned.1':'Eredivisie'};
+const ALL={...LEAGUES,...EXTRA};
+const ALIASES={'Premier League':['Premier League'],'Ligue 1':['Ligue 1'],'Bundesliga':['Bundesliga'],'La Liga':['LALIGA'],'Serie A':['Serie A'],'Champions League':['UEFA Champions League'],'Europa League':['UEFA Europa League'],'Conference League':['UEFA Conference League']};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const day=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const base=code=>'https://site.api.espn.com/apis/site/v2/sports/soccer/'+code;
+function eventId(p){if(p.providerEventId)return p.providerEventId;for(const s of p.researchSources||[]){try{const id=new URL(s.url).searchParams.get('event');if(id)return id}catch(e){}}return null;}
+function fixtureKey(p){const id=eventId(p);return id?'provider|'+p.league+'|'+id+'|'+p.day:'record|'+p.id;}
+function merge(shared,cached){
+ const data=clone(shared),byId=new Map(data.entries.map(p=>[p.id,p]));
+ for(const p of cached?.entries||[]){const original=byId.get(p.id);const merged=original?{...p,researchEnglish:original.researchEnglish||p.researchEnglish}:p;if(original?.settled){for(const k of ['settled','hg','ag','outcome','resultSource','resultCheckedAt','resultReview'])if(original[k]!==undefined)merged[k]=original[k];if(p.settled&&(p.hg!==original.hg||p.ag!==original.ag))merged.resultReview='Published and cached final scores disagree; review required.';}byId.set(p.id,merged);}
+ const fixtures=new Map(),aliases=new Map();
+ for(const source of byId.values()){
+  const p=clone(source),key=fixtureKey(p),existing=fixtures.get(key);
+  if(!existing){fixtures.set(key,p);continue;}
+  if(existing.home!==p.home||existing.away!==p.away||Date.parse(existing.kickoff)!==Date.parse(p.kickoff)){fixtures.set(key+'|'+p.id,p);continue;}
+  aliases.set(p.id,existing.id);
+  const originalExisting={...existing};delete originalExisting.duplicateRecords;const originalIncoming={...p};delete originalIncoming.duplicateRecords;const originals=[...(existing.duplicateRecords||[]),originalExisting,...(p.duplicateRecords||[]),originalIncoming];
+  const earliest=[existing,p].sort((a,b)=>Date.parse(a.recordedAt)-Date.parse(b.recordedAt))[0];
+  for(const field of ['recordedAt','homeP','drawP','awayP','model','algorithmForecast','researchForecast','researchEnglish','research','researchSources','newsAssessment']){if(earliest[field]!==undefined)existing[field]=clone(earliest[field]);else delete existing[field];}
+  if(p.settled&&existing.settled&&(existing.hg!==p.hg||existing.ag!==p.ag)){existing.resultReview='Duplicate source records disagree on final score; review required.';}
+  else if(p.settled&&!existing.settled){for(const field of ['settled','hg','ag','outcome','resultSource','resultCheckedAt','resultReview'])if(p[field]!==undefined)existing[field]=p[field];}
+  existing.duplicateRecords=originals.filter((r,i,arr)=>arr.findIndex(x=>x.id===r.id)===i);
+ }
+ data.entries=[...fixtures.values()];
+ const ticketIds=new Set([data.paperTicket,...(data.paperExperiments||[])].filter(Boolean).map(t=>t.id));for(const t of [cached?.paperTicket,...(cached?.paperExperiments||[])].filter(Boolean)){if(ticketIds.has(t.id))continue;if(!data.paperTicket&&t===cached?.paperTicket)data.paperTicket=clone(t);else{data.paperExperiments||=[];data.paperExperiments.push(clone(t));}ticketIds.add(t.id);}
+ for(const f of data.sourceForecasts||[])if(aliases.has(f.matchId))f.matchId=aliases.get(f.matchId);
+ for(const t of [data.paperTicket,...(data.paperExperiments||[])].filter(Boolean))for(const b of t.bets||[])if(aliases.has(b.matchId))b.matchId=aliases.get(b.matchId);
+ return data;
+}
+function assessNews(p,s,now){
+ const names=[p.home,p.away].map(n=>n.toLowerCase());
+ const candidates=[...(s.news?.articles||[]),...(s.article?[s.article]:[])],seen=new Set(),articles=[];
+ for(const a of candidates){
+  const text=(a.headline||'')+' '+(a.description||''),published=a.published||a.originallyPosted;
+  const time=Date.parse(published),modified=Date.parse(a.lastModified||published),url=a.links?.web?.href||a.link?.href;
+  if(!Number.isFinite(time)||time>Date.parse(now)||time>=Date.parse(p.kickoff)||modified>=Date.parse(p.kickoff)||modified>Date.parse(now)||Date.parse(now)-time>7*86400000)continue;
+  const lower=text.toLowerCase();if(!names.some(n=>new RegExp('(^|[^a-z])'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)').test(lower)))continue;
+  if(!url||!url.startsWith('https://')||seen.has(url))continue;seen.add(url);
+  articles.push({headline:a.headline||'Team news',description:a.description||'',published,url,caution:/injur|suspend|doubt|ruled out|unavailable|rotation|fitness/i.test(text)});
+ }
+ return {checkedAt:now.toISOString(),articles,caution:articles.some(a=>a.caution),probabilitiesAdjusted:false,method:'Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.',predictionUse:articles.some(a=>a.caution)?'Team-news uncertainty flagged: review before relying on this statistical pick.':'No eligible availability warning found; absence of a warning does not confirm full availability.'};
+}
+function settle(p,e,url,now){const s=e.status?.type||{};if(!(s.state==='post'&&s.completed===true))return false;if(new Date(e.date)>now)throw Error('Final reported before kickoff');const detail=JSON.stringify(e.status||{})+' '+JSON.stringify(e.competitions?.[0]?.status||{});if(/penalt|shootout|extra time|\bAET\b/i.test(detail)||(e.status?.period||0)>2){p.resultReview='Regulation-time score requires review; extra time/penalties possible.';return false}if(new Date(e.date).getTime()!==new Date(p.kickoff).getTime()){p.resultReview='Source kickoff changed; review the fixture before scoring.';return false}const cs=Object.fromEntries(e.competitions[0].competitors.map(c=>[c.homeAway,c]));for(const t of p.research?.teams||[])if(cs[t.side]?.id!==t.teamId)throw Error('Team identity mismatch');const h=Number(cs.home.score),a=Number(cs.away.score);if(!['home','away'].every(k=>cs[k].score!==undefined&&/^\d+$/.test(String(cs[k].score)))||![h,a].every(x=>Number.isInteger(x)&&x>=0&&x<=30))throw Error('Invalid final score');if(p.settled&&(p.hg!==h||p.ag!==a))throw Error('Existing result differs; review required');Object.assign(p,{settled:true,hg:h,ag:a,outcome:h>a?'home':h===a?'draw':'away',resultSource:url,resultCheckedAt:now.toISOString()});return true;}
+function captureMarket(p,s,url,now){const o=(s.pickcenter||s.odds||[])[0],vs=[o?.homeTeamOdds?.moneyLine,o?.drawOdds?.moneyLine,o?.awayTeamOdds?.moneyLine];if(vs.every(v=>Number.isFinite(v)&&Math.abs(v)>=100)){const dec=v=>v>0?1+v/100:1+100/Math.abs(v);p.marketSnapshots||=[];p.marketSnapshots.push({observedAt:now.toISOString(),provider:o.provider?.name||'Unknown',homeOdds:dec(vs[0]),drawOdds:dec(vs[1]),awayOdds:dec(vs[2]),source:url,providerUpdatedAt:null,note:'Observed snapshot only; no executable or closing-price claim.'});}}
+function makeEntry(code,e,s,now){if(e.status?.type?.state!=='pre'||new Date(e.date)-now<30*60000)return null;const teams=Object.fromEntries(e.competitions[0].competitors.map(c=>[c.homeAway,c])),rows=[],counts=[];for(const side of ['home','away']){const c=teams[side],table=(s.standings?.groups||[]).flatMap(g=>g.standings?.entries||[]).find(t=>t.id===c.id),stats=Object.fromEntries((table?.stats||[]).filter(x=>Number.isFinite(x.value)).map(x=>[x.name,x.value])),recent=(s.lastFiveGames||[]).find(t=>t.team.id===c.id),games=[];let n=0,gf=0,ga=0;for(const g of recent?.events||[]){if(new Date(g.gameDate)>=now||!['homeTeamScore','awayTeamScore'].every(k=>/^\d+$/.test(String(g[k]))))continue;games.push({date:g.gameDate,opponent:g.opponent.displayName,homeGoals:g.homeTeamScore,awayGoals:g.awayTeamScore,homeTeamId:g.homeTeamId,awayTeamId:g.awayTeamId,competition:g.competitionName||g.leagueName||''});if(!(ALIASES[ALL[code]]||[]).includes(g.leagueAbbreviation))continue;const h=Number(g.homeTeamScore),a=Number(g.awayTeamScore);gf+=g.homeTeamId===c.id?h:a;ga+=g.homeTeamId===c.id?a:h;n++;}rows.push({side,name:c.team.displayName,teamId:c.id,table:stats,recentMatches:games});counts.push({games:n,goalsFor:gf,goalsAgainst:ga});}const at=now.toISOString(),url=base(code)+'/summary?event='+e.id,p={id:'espn-'+code+'-'+e.id,providerEventId:e.id,day:day(new Date(e.date)),league:ALL[code],home:teams.home.team.displayName,away:teams.away.team.displayName,kickoff:e.date,recordedAt:at,fixtureConfirmed:true,fixtureSource:url,homeP:.4265756860207189,drawP:.28,awayP:.2934243139792811,model:'Elo65-draw28-v1; initial1500 ratings for both teams',settled:false,researchStatus:'On-demand source facts; no human selection or verified injury/lineup news.',researchSources:[{title:'ESPN fixture, standings and recent scores',url,checkedAt:at}],research:{checkedAt:at,teams:rows,limitations:['Single main provider.','Small league-only samples, generic priors, no calibration or verified absences.'],newsCheck:'This refresh retrieves source statistics, not narrative news or a human opinion.'}};p.newsAssessment=assessNews(p,s,now);captureMarket(p,s,url,now);if(counts.every(x=>x.games>=3)){const a=root.PitchPoisson.estimate(counts[0],counts[1]);Object.assign(a,{recordedAt:at,pick:['home','draw','away'].sort((x,y)=>a[y+'P']-a[x+'P'])[0],limitations:'Small league-only sample; unfitted priors; no opponent adjustment or verified absences.'});p.algorithmForecast=a;}return p;}
+async function get(url){const c=new AbortController(),timer=setTimeout(()=>c.abort(),20000);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}}
+async function refresh(input,{now=new Date(),fetchJSON=get}={}){const data=merge(input,null),today=day(now),reverse=Object.fromEntries(Object.entries(ALL).map(([k,v])=>[v,k])),groups=new Map(),errors=[],sources=new Map();for(const code of Object.keys(LEAGUES))groups.set(code+'|'+today,[code,today]);for(const p of data.entries){const age=(Date.parse(today)-Date.parse(p.day))/86400000;if(!p.settled&&age>=0&&age<=7&&reverse[p.league])groups.set(reverse[p.league]+'|'+p.day,[reverse[p.league],p.day]);}const results=await Promise.allSettled(Array.from(groups.entries()).map(async([key,[code,date]])=>{const url=base(code)+'/scoreboard?dates='+date.replaceAll('-',''),s=await fetchJSON(url);sources.set(key,{code,date,url,events:s.events||[]});}));results.forEach((r,i)=>{if(r.status==='rejected')errors.push(Array.from(groups.values())[i].join(' ')+': '+r.reason.message)});const summaryCache=new Map();async function summary(code,id){const key=code+'|'+id;if(!summaryCache.has(key))summaryCache.set(key,fetchJSON(base(code)+'/summary?event='+id));return summaryCache.get(key)}
+for(const p of data.entries){if(p.settled)continue;const source=sources.get(reverse[p.league]+'|'+p.day);const e=source?.events.find(e=>e.id===eventId(p));if(!e){if(source)errors.push(p.home+' – '+p.away+': fixture not found in returned source data');continue;}try{settle(p,e,source.url,now);if(e.status?.type?.state==='pre'&&new Date(e.date)>now){const s=await summary(reverse[p.league],e.id);p.latestNewsAssessment=assessNews(p,s,now);captureMarket(p,s,base(reverse[p.league])+'/summary?event='+e.id,now);}}catch(e){errors.push(p.home+' – '+p.away+': '+e.message)}}
+const known=new Set(data.entries.map(eventId)),pool=[];for(const [priority,code] of Object.keys(LEAGUES).entries())for(const e of sources.get(code+'|'+today)?.events||[]){if(day(new Date(e.date))===today&&e.status?.type?.state==='pre'&&new Date(e.date)-now>=30*60000&&!known.has(e.id))pool.push({priority,code,e});}pool.sort((a,b)=>a.priority-b.priority||a.e.date.localeCompare(b.e.date)||a.e.id.localeCompare(b.e.id));const remaining=Math.max(0,10-data.entries.filter(p=>p.day===today).length);for(const {code,e} of pool.slice(0,remaining)){try{const p=makeEntry(code,e,await summary(code,e.id),now);if(p)data.entries.push(p)}catch(err){errors.push(e.name+': '+err.message)}}data.liveRefresh={checkedAt:now.toISOString(),status:errors.length?'partial':'success',errors,storage:'this device',scope:'Five major leagues plus Champions League, Europa League and Conference League; existing other-league records retained.',mode:'on-open/manual only'};data.notice='On-demand data: refresh occurs only while this app is opened or when you press Refresh. Saved on this device; the shared published record and private SQLite are separate. No scheduled collection, AI news interpretation or real betting. Eligible pre-match headlines are screened for team-news uncertainty; probabilities are not adjusted by keyword matches.';data.updatedAt=now.toISOString();return data;}
+async function storage(action,value){return new Promise((resolve,reject)=>{const req=indexedDB.open('pitchlab-on-demand-v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('records');req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,tx=db.transaction('records',action==='read'?'readonly':'readwrite'),store=tx.objectStore('records'),op=action==='read'?store.get('archive'):store.put(value,'archive');let result;op.onsuccess=()=>result=op.result;tx.oncomplete=()=>{db.close();resolve(result)};tx.onerror=()=>{db.close();reject(tx.error)}}})}
+const api={LEAGUES,ALL,day,merge,settle,makeEntry,refresh,assessNews,fixtureKey,read:()=>storage('read'),save:data=>storage('write',data)};if(typeof module!=='undefined')module.exports=api;root.PitchLive=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+// source: apps/pitchlab/paper.js
+(function(root){
+const decimal=us=>{if(!Number.isFinite(us)||Math.abs(us)<100)throw Error('Invalid American odds');return us>0?1+us/100:1+100/Math.abs(us)};
+function evaluate(ticket,entries){if(!ticket||ticket.currency!=='EUR'||!Array.isArray(ticket.bets))throw Error('Invalid ticket');let stake=0,returned=0,pending=0;for(const b of ticket.bets){if(!Number.isFinite(b.stake)||b.stake<=0||!Number.isFinite(b.decimalOdds)||b.decimalOdds<=1||!['home','draw','away'].includes(b.pick))throw Error('Invalid paper stake or odds');const p=entries.find(p=>p.id===b.matchId);if(!p||!p.fixtureConfirmed||!Number.isFinite(Date.parse(b.recordedAt))||Date.parse(b.recordedAt)>=Date.parse(p.kickoff))throw Error('Paper ticket must precede a confirmed kickoff');stake+=b.stake;if(b.void===true){returned+=b.stake;continue}if(!p.settled){pending++;continue}if(![p.hg,p.ag].every(x=>Number.isInteger(x)&&x>=0))throw Error('Invalid score');const result=p.hg>p.ag?'home':p.hg===p.ag?'draw':'away';if(b.pick===result)returned+=b.stake*b.decimalOdds;}if(Math.abs(stake-ticket.budget)>1e-8)throw Error('Stakes differ from budget');return{stake,returned,pending,profit:pending?null:returned-stake};}
+const athensDay=value=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));
+function dayOfTicket(ticket){const d=ticket?.day;if(typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d)return d;return Number.isFinite(Date.parse(ticket?.recordedAt))?athensDay(ticket.recordedAt):null;}
+const tickets=data=>[data.paperTicket,...(data.paperExperiments||[])].filter(Boolean);
+function ensureDaily(input,{now=new Date()}={}){
+ const data=JSON.parse(JSON.stringify(input)),time=+new Date(now);if(!Number.isFinite(time))throw Error('Invalid paper observation time');const day=athensDay(time),existing=tickets(data).find(t=>{if(dayOfTicket(t)!==day||t.currency!=='EUR'||t.budget!==10)return false;try{evaluate(t,data.entries||[]);return true}catch(e){return false}});data.paperDayStatus={day,status:existing?'recorded':'waiting',reason:existing?'The daily paper experiment is already frozen.':'EUR10 remains unallocated: two eligible upcoming fixtures with fresh prices and positive unvalidated model hypotheses are required.',budget:10};if(existing){data.paperDayStatus.ticketId=existing.id;return data;}
+ const candidates=[];for(const p of data.entries||[]){const kickoff=Date.parse(p.kickoff),f=p.algorithmForecast;if(!p.fixtureConfirmed||p.settled||p.resultReview||!Number.isFinite(kickoff)||kickoff<time+30*60000||athensDay(kickoff)!==day||!f)continue;const ps=['home','draw','away'].map(k=>f[k+'P']),at=Date.parse(f.recordedAt);if(!ps.every(v=>Number.isFinite(v)&&v>=0&&v<=1)||Math.abs(ps.reduce((a,b)=>a+b,0)-1)>1e-6||!Number.isFinite(at)||at>time||at>=kickoff||!['home','away'].every(k=>Number.isInteger(f.inputs?.[k]?.games)&&f.inputs[k].games>=3))continue;
+ const snapshots=(p.marketSnapshots||[]).filter(s=>{const at=Date.parse(s.observedAt);return Number.isFinite(at)&&at<=time&&at>=time-60*60000&&at<kickoff&&typeof s.provider==='string'&&s.provider.trim()&&!/^(unknown|unavailable|n\/a)$/i.test(s.provider.trim())&&(()=>{try{return new URL(s.source).protocol==='https:'}catch(e){return false}})()}).sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt));const snap=snapshots[0];if(!snap)continue;const options=['home','draw','away'].map((pick,i)=>({pick,probability:ps[i],decimalOdds:snap[pick+'Odds']})).filter(o=>Number.isFinite(o.decimalOdds)&&o.decimalOdds>=1.2&&o.decimalOdds<=5).map(o=>({...o,estimatedEdge:o.probability*o.decimalOdds-1})).filter(o=>o.estimatedEdge>0).sort((a,b)=>b.estimatedEdge-a.estimatedEdge||a.pick.localeCompare(b.pick));if(options.length)candidates.push({p,snap,...options[0]});}
+ candidates.sort((a,b)=>b.estimatedEdge-a.estimatedEdge||a.p.id.localeCompare(b.p.id));const unique=candidates.filter((c,i,all)=>all.findIndex(x=>x.p.id===c.p.id)===i);if(unique.length<2)return data;
+ const recordedAt=new Date(time).toISOString(),ticket={id:'paper-auto-'+day,day,label:'Daily EUR10 paper experiment',currency:'EUR',budget:10,recordedAt,mode:'hypothetical only',market:'90-minute home/draw/away; added time included, no extra time or penalties; void returns stake',bets:unique.slice(0,2).map(c=>({matchId:c.p.id,pick:c.pick,stake:5,decimalOdds:c.decimalOdds,recordedAt,observedAt:c.snap.observedAt,provider:c.snap.provider,source:c.snap.source,providerUpdatedAt:c.snap.providerUpdatedAt??null,estimatedProbability:c.probability,estimatedEdge:c.estimatedEdge,priceNote:'Observed source snapshot, not an executable or guaranteed price.'})),notes:'Two singles. Unvalidated small-model price hypothesis ranked by estimated probability × odds − 1; probabilities are not calibrated. No verified team-news adjustment, fees, taxes or real wagers.'};evaluate(ticket,data.entries);data.paperExperiments||=[];data.paperExperiments.push(ticket);data.paperDayStatus={day,status:'recorded',reason:'Daily paper experiment frozen from two eligible price hypotheses.',ticketId:ticket.id,budget:10};return data;
+}
+const api={decimal,evaluate,dayOfTicket,tickets,ensureDaily};if(typeof module!=='undefined')module.exports=api;root.PitchPaper=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+const admin=createClient(Deno.env.get('SUPABASE_URL'),Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'),{auth:{persistSession:false,autoRefreshToken:false}});
+const allowed=(Deno.env.get('SAND_ALLOWED_ORIGINS')||'https://gkoromilas01.github.io').split(',').map(s=>s.trim());
+async function withExperimentNumbers(record){
+ const experimentNumbers={};
+ for(let offset=0;;offset+=1000){
+  const rows=await admin.from('pitchlab_experiments').select('id,experiment_no').order('experiment_no').range(offset,offset+999);
+  if(rows.error)throw Error('Experiment numbers unavailable: '+rows.error.message);
+  for(const row of rows.data||[]){const number=Number(row.experiment_no);if(!Number.isSafeInteger(number)||number<1)throw Error('Invalid SQL experiment number');experimentNumbers[row.id]=number;}
+  if((rows.data||[]).length<1000)break;
+ }
+ // Transport metadata lives outside immutable ticket payloads and is rebuilt from SQL.
+ return {...record,ledger:{...record.ledger,experimentNumbers}};
+}
+Deno.serve(async request=>{
+ const origin=request.headers.get('origin')||'';
+ const headers={'Content-Type':'application/json','Access-Control-Allow-Origin':allowed.includes(origin)?origin:'null','Vary':'Origin','Access-Control-Allow-Headers':'authorization, apikey, content-type','Access-Control-Allow-Methods':'GET, POST, OPTIONS'};
+ const respond=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
+ if(!allowed.includes(origin))return respond({error:'Origin not allowed'},403);
+ if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
+ if(!['GET','POST'].includes(request.method))return respond({error:'Use GET or POST'},405);
+ try{
+ if(request.method==='POST'){
+ const token=request.headers.get('authorization')?.match(/^Bearer (.+)$/i)?.[1];if(!token)return respond({error:'Sign in to synchronize shared history.'},401);
+ const {data,error}=await admin.auth.getUser(token);if(error||!data.user)return respond({error:'Session expired; sign in again.'},401);
+ // Device evidence is archived privately, labelled unverified, and NEVER used by canonical calculations.
+ const raw=await request.text();if(new TextEncoder().encode(raw).length>2000000)return respond({error:'Device archive too large; retain device export.'},413);
+ const body=raw?JSON.parse(raw):{};
+ if(body.deviceArchive){
+ const archive=body.deviceArchive;if(!Array.isArray(archive.entries))return respond({error:'Invalid device archive'},400);
+ const bytes=new TextEncoder().encode(JSON.stringify(archive));const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+ const audit=await admin.from('pitchlab_device_archives').upsert({actor:data.user.id,reported_day:typeof archive.updatedAt==='string'?archive.updatedAt.slice(0,10):null,payload_hash:hash,payload:archive},{onConflict:'actor,payload_hash',ignoreDuplicates:true});
+ if(audit.error)return respond({error:'Device archive not uploaded; retain your device backup. '+audit.error.message},503);
+ }
+ // Canonical predictions, scores, prices and stakes come only from SQL + trusted server fetches.
+ }
+ const stored=await admin.from('pitchlab_state').select('ledger,revision,updated_at').eq('singleton',true).single();
+ if(stored.error||!stored.data)return respond({error:'Shared SQL is not initialized. Owner must run the Pitch Lab SQL setup.'},503);
+ if(request.method==='GET')return respond(await withExperimentNumbers(stored.data));
+ const now=new Date();
+ const refreshed=await globalThis.PitchLive.refresh(stored.data.ledger,{now});
+ const candidate=globalThis.PitchPaper.ensureDaily(refreshed,{now});
+ if(candidate.liveRefresh)candidate.liveRefresh.storage='shared SQL';
+ candidate.notice='Shared SQL archive; on-open/manual collection only. Frozen forecasts and hypothetical EUR10 experiments support historical evaluation, not model training or real betting.';
+ const commit=await admin.rpc('pitchlab_commit',{expected:stored.data.revision,candidate});
+ if(commit.error){if(commit.error.code==='40001'){const winner=await admin.from('pitchlab_state').select('ledger,revision').eq('singleton',true).single();if(!winner.error)return respond({...await withExperimentNumbers(winner.data),concurrentWinner:true});}return respond({error:'Shared SQL commit failed: '+commit.error.message},409);}
+ return respond(await withExperimentNumbers({ledger:candidate,revision:commit.data}));
+ }catch(error){return respond({error:'Shared SQL refresh failed: '+(error instanceof Error?error.message:'unknown error')},503);}
+});
