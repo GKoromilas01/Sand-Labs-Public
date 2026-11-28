@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "78cf874c8fae525eb8dddc05257f5f31cefb0b1e69ab9fb4221f2a4bf6528120",
-      "bytes": 22800
+      "sha256": "fefc7293dfd6f3b292e8a69fb79852c1a7711a56f217d9cb64996f4201c73915",
+      "bytes": 23711
     },
     {
       "path": "apps/bios/app.js",
@@ -679,8 +679,8 @@
     },
     {
       "path": "apps/pitchlab/live.js",
-      "sha256": "3701bf2b21562b681f3b1e3d4ecfdc7ceb43715629559f1c594f23f76e589548",
-      "bytes": 13819
+      "sha256": "e46ce80f78251668a392e82d84913823f4943e48893f1df3ac57042cb047a62f",
+      "bytes": 13840
     },
     {
       "path": "apps/pitchlab/media/landing.jpg",
@@ -703,19 +703,24 @@
       "bytes": 1426
     },
     {
+      "path": "apps/pitchlab/provider-cache.js",
+      "sha256": "41c3fd589b57eddfb410548b9c5e94851d984fa314756a0412203b4c3eaf4451",
+      "bytes": 2070
+    },
+    {
       "path": "apps/pitchlab/sources.js",
       "sha256": "da2bbeea454568825adfd1f17a39202132e4f74d2b2b2d892203e3cb0d0ea89f",
       "bytes": 2624
     },
     {
       "path": "apps/pitchlab/sql-setup.html",
-      "sha256": "346b3ba99fdbb062a68e648d475c0a83fc0aa75ca76684adfe8ad08c95dd232c",
-      "bytes": 4064
+      "sha256": "4fa1c796c76c776550b88160c7e01a3940607b03e618d33db007b1355f168216",
+      "bytes": 4083
     },
     {
       "path": "apps/pitchlab/sql-setup/function.ts.txt",
-      "sha256": "48682809ac8faec413ddf7e6525579a89ee3c3028b703d0210f59aebdf30db14",
-      "bytes": 29043
+      "sha256": "ffe98be996e522b9253106f3c71c9a03b200404bf8cd197afead72e2ff0f7071",
+      "bytes": 31736
     },
     {
       "path": "apps/pitchlab/sql-setup/schema.sql.txt",
@@ -873,6 +878,11 @@
       "bytes": 13008
     },
     {
+      "path": "docs/pitchlab-provider-workflow-proposed.yml",
+      "sha256": "2ff59384af4c4a35d62d3d28f86bf7011bb0d12749ccd793f56b46f7ad4eed3b",
+      "bytes": 1043
+    },
+    {
       "path": "downloads/shattered-crowns-0.70-play.zip",
       "sha256": "6c4e8f2cd4e3df6445efa40071bf30e22aa6d34bbaf217a05fa66fa19739f915",
       "bytes": 54590100
@@ -926,6 +936,11 @@
       "path": "projects.json",
       "sha256": "013b0d600b0768c2403e0eebe171c3d6b0a742ced95b81b55439a943b82cb68f",
       "bytes": 9681
+    },
+    {
+      "path": "scripts/pitchlab-provider-cache.cjs",
+      "sha256": "2c3dd19d4b1f2a402f4f7508a7d1cd60e2251b87564f0b6ec495f4eb41968b42",
+      "bytes": 2342
     }
   ]
 }
