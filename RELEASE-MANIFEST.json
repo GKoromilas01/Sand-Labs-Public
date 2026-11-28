@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "02babb6efa0c9cf5b6e912b30908286a352da395d8768b7218f6bba4a3c13b86",
-      "bytes": 21174
+      "sha256": "3e7b2f4fb4b18c5a8d78b3333db60fcad2d567039f3588842b9daf9b372d9983",
+      "bytes": 21774
     },
     {
       "path": "apps/bios/app.js",
@@ -739,8 +739,8 @@
     },
     {
       "path": "apps/shared/account-ui.js",
-      "sha256": "a26705caaed0daafe58fe07b1c3fa7d7f48c92a5dc2eb83ada0cd097ce36b86f",
-      "bytes": 4294
+      "sha256": "82f1ba7d10e7c45e2d6b267e97a6478c7f9b778eabb105f809e42a93c176c1e0",
+      "bytes": 4386
     },
     {
       "path": "apps/shared/board-experience.js",
@@ -829,8 +829,8 @@
     },
     {
       "path": "apps/zoetica/index.html",
-      "sha256": "8d204d8b74a4051113b0a9b1fcdaa4ed9237fa27c61fa652fbd1d1b78de5e399",
-      "bytes": 174376
+      "sha256": "506ca609fabd7dd462afde7faa9dcb5fd25db0f2123012dfd89defb3e7579941",
+      "bytes": 174416
     },
     {
       "path": "apps/zoetica/intro.mp4",
