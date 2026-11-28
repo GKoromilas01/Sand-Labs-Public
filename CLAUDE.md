@@ -1,3 +1,6 @@
+## Standing owner rule — latest version, one button only (28 November2026)
+Every Sand Labs app card has exactly one Play/Open button, with no version number in its label. It launches that app’s latest version; Shattered Crowns now launches0.70 directly. No extra preview/test/old-version/ZIP buttons on the hub. Future experimental builds are delivered to owner as ZIPs only; do not add public testing buttons or unsolicited trials. Keep12projects alphabetical. Preserve historical source in Git, not as visible alternate launches.
+
 ## Sand Labs4.29 — owner media0.70 and direct ZIP
 Source f7a70e0f57bf1d98a782c58d382590a12f1c7387 on feat/owner-cinematics. Four supplied real films and three MP3s integrated, Menu replay/listening, actual durations120/120/170s. Explicit labelled playtest, stable game0.66 unchanged. Exact artifact build/verify and targeted scene/media/road20tests +22pipeline tests passed; full sourceCI and broad exact packaged smoke pending. No new generation/credits. Narration and major graphics/gameplay changes remain future work. ZIP includes START-HERE-CLAUDE.md. Owner requested immediate deliverable due credit limit; do not spend more time on unrelated apps.
 

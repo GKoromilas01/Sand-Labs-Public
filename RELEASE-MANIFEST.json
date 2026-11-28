@@ -1,5 +1,5 @@
 {
-  "version": "4.29",
+  "version": "4.30",
   "date": "2026-11-28",
   "files": [
     {
@@ -864,8 +864,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "a8c5feffc000000ea50573bb7fd0cd96772d897cc5d95e1d6aca8bff6192b9af",
-      "bytes": 25539
+      "sha256": "e97b8dce4097acfcfded7fb29db05f5690886dac7cb193b126f9e62d2eeb0042",
+      "bytes": 22260
     },
     {
       "path": "previews/shattered-crowns-0.68/index.html",
@@ -909,8 +909,8 @@
     },
     {
       "path": "projects.json",
-      "sha256": "0bcb8d5abde2ea94258d6d7ef7d4f7aece1c4611314690a35e316ab79a97a0ca",
-      "bytes": 14111
+      "sha256": "974800c17ba7671449d1ac57575947a9a94d2fc8779d45078c1edb317c31a023",
+      "bytes": 9758
     }
   ]
 }
