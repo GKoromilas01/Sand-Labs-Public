@@ -1,3 +1,6 @@
+# Google sign-in addition — source247d7cd
+Shared Google entry is published; Google OAuth provider setup is still required by owner. See https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/google-signin-setup.md . Public settings preflight reports disabled provider honestly, no password needed for Google flow, PKCE exact-app return and Remember me retained. No SQL changes. CoinIntel backend separate and unchanged.24 focused auth tests and Chromium button/disabled-provider/redirect test passed with mocked transport; live Google OAuth not verified.
+
 # Private account saving release — 29 November 2026
 
 Source: Sand-Labs-Applications commit5d750a3, docs/account-saves-progress.md and HANDOFF.md. Optional Remember me, per-user native browser namespaces, CAS cloud snapshots/private photo and checkpoint assets, central saved-app list. Games remain usable as guests.
