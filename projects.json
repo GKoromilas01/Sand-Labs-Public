@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.26",
+  "pageVersion": "4.27",
   "updated": "2026-11-28",
   "projects": [
     {
@@ -98,15 +98,15 @@
       "what": "Play built-in computer opponents at three levels, solve original puzzles and explore game replays.",
       "st": "dev",
       "stl": "Playable computer and local modes",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "main": {
-        "t": "Chess 0.2.0",
-        "u": "apps/chess/index.html?v=0.2.0",
+        "t": "Chess 0.2.1",
+        "u": "apps/chess/index.html?v=0.2.1",
         "d": "28 Nov 2026",
         "label": "Play Chess"
       },
       "more": [],
-      "next": "Built-in computer and local play, lessons, optional music and 3D view. Email/online connection configured for first live testing; Google setup pending.",
+      "next": "Guest profiles, optional music and 3D view. Online accounts and matches need the shared Supabase connection.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/chess.md",
       "category": "games"
     },
@@ -156,15 +156,15 @@
       "what": "Play 9×9 Go against a built-in computer, practise captures and review an original teaching game.",
       "st": "dev",
       "stl": "Playable computer and local modes",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "main": {
-        "t": "Go 0.2.0",
-        "u": "apps/go/index.html?v=0.2.0",
+        "t": "Go 0.2.1",
+        "u": "apps/go/index.html?v=0.2.1",
         "d": "28 Nov 2026",
         "label": "Play Go"
       },
       "more": [],
-      "next": "Built-in computer and local play, lessons, optional music and 3D view. Email/online connection configured for first live testing; Google setup pending.",
+      "next": "Guest profiles, optional music and 3D view. Online accounts and matches need the shared Supabase connection.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/go.md",
       "category": "games"
     },
@@ -269,18 +269,18 @@
       "mark": "PL",
       "tint": "#9DB7E8",
       "alias": "",
-      "what": "Explore football predictions, follow final results and see how the analysis performs.",
+      "what": "Daily EUR10 paper trials, dated experiments, match forecasts and measured results.",
       "st": "dev",
       "stl": "Working prototype",
-      "version": "0.12.0",
+      "version": "0.13.0",
       "main": {
-        "t": "Pitch Lab 0.12.0",
-        "u": "apps/pitchlab/index.html?v=0.12.0",
+        "t": "Pitch Lab 0.13.0",
+        "u": "apps/pitchlab/index.html?v=0.13.0",
         "d": "28 Nov 2026",
         "label": "Open Pitch Lab"
       },
       "more": [],
-      "next": "Refresh fixtures, pre-match news warnings and results. Matching duplicate records count once, with original predictions preserved.",
+      "next": "Open or Refresh for a frozen daily trial. Shared SQL save requires the owner setup and sign-in; device backup remains.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/pitchlab.md",
       "category": "tools"
     },
