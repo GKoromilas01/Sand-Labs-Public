@@ -1,10 +1,11 @@
 'use strict';
 const $=id=>document.getElementById(id);
 let store;
-try{store=Isegoria.createStore(localStorage)}catch(error){$('form-status').textContent='Browser storage is unavailable. Saving, submitting and voting require browser storage.';document.querySelectorAll('#participatePanel button').forEach(b=>b.disabled=true)}
+try{store=Isegoria.createStore((globalThis.SandProfileStorage||localStorage))}catch(error){$('form-status').textContent='Browser storage is unavailable. Saving, submitting and voting require browser storage.';document.querySelectorAll('#participatePanel button').forEach(b=>b.disabled=true)}
 if(store){
 const labels={problem:'Problem',people:'Affected people / missing voices',solution:'Proposed change',costs:'Costs and uncertainties',drawbacks:'Drawbacks and alternative views',discussion:'Open discussion question'};
 const input=()=>Object.fromEntries(Isegoria.fields.map(f=>[f,$(f).value]));
+window.AgoraAccount={capture:()=>({...store.read(),draft:input()})};
 function renderProposals(){const list=$('proposal-list');list.replaceChildren();const proposals=store.read().proposals;if(!proposals.length){const p=document.createElement('p');p.textContent='No proposals saved here yet.';list.append(p)}for(const p of proposals){const article=document.createElement('article');article.className='rcard proposal';const h=document.createElement('h3');h.textContent=p.title;article.append(h);for(const [field,label] of Object.entries(labels)){const para=document.createElement('p'),b=document.createElement('b');b.textContent=label+': ';para.append(b,document.createTextNode(String(p[field]||'')));article.append(para)}list.append(article)}}
 function renderPoll(){const vote=store.read().vote;$('poll-options').replaceChildren();for(const option of Isegoria.options){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=option;b.disabled=Boolean(vote);b.addEventListener('click',()=>{try{store.vote(option);renderPoll()}catch(e){renderPoll();$('poll-status').textContent='Choice not saved: '+e.message}});$('poll-options').append(b)}$('poll-status').textContent=vote?'Your local choice: '+vote+'. No public results are collected.':'No choice saved in this browser yet.'}
 const draft=store.read().draft;if(draft){for(const f of Isegoria.fields)$(f).value=typeof draft[f]==='string'?draft[f]:'';$('form-status').textContent='Your saved local draft has been restored.'}

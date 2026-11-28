@@ -1,4 +1,5 @@
 (()=>{'use strict';const M=LensModel,$=id=>document.getElementById(id),node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};let doc=M.empty(),ready=false,current=null,pending=null,generation=0,importGeneration=0,protectedRaw=null,queue=Promise.resolve(),revision=0;
+window.LensAccount={capture:()=>ready?M.parse(JSON.stringify(doc)):null,prepareRestore:async()=>{generation++;importGeneration++;ready=false;await queue.catch(()=>{})}};
 const month=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit'}).formatToParts(new Date()).filter(p=>p.type==='year'||p.type==='month').sort((a,b)=>a.type==='year'?-1:1).map(p=>p.value).join('-');
 const tell=t=>$('status').textContent=t;
 function download(name,type,raw){const url=URL.createObjectURL(new Blob([raw],{type})),a=node('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}

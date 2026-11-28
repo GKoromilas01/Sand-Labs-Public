@@ -1,0 +1,43 @@
+-- Additive owner setup. No changes to Pitch canonical history or board matches.
+create table if not exists public.sand_app_saves (
+ user_id uuid not null references auth.users(id) on delete cascade,
+ app text not null check(app in ('bios','agora','it-consultant','lens','pavlos','ninth-door','zoetica','chess','go','shattered-crowns')),
+ revision bigint not null check(revision>0), payload jsonb not null,
+ updated_at timestamptz not null default now(), primary key(user_id,app),
+ check(octet_length(payload::text)<=2097152)
+);
+alter table public.sand_app_saves enable row level security;
+revoke all on public.sand_app_saves from public;
+revoke all on public.sand_app_saves from anon, authenticated;
+grant select on public.sand_app_saves to authenticated;
+drop policy if exists sand_private_read on public.sand_app_saves;
+create policy sand_private_read on public.sand_app_saves for select to authenticated using(user_id=auth.uid());
+create or replace function public.sand_app_save(app_id text,expected_revision bigint,document jsonb)
+returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+declare actor uuid:=auth.uid(); saved public.sand_app_saves;
+begin
+ if actor is null then raise exception 'Sign in required' using errcode='PT401'; end if;
+ if expected_revision is null or expected_revision<0 or document is null or jsonb_typeof(document)<>'object' or document->>'app' is distinct from app_id or document->>'format' is distinct from '1' or jsonb_typeof(document->'values') is distinct from 'object' then raise exception 'Invalid account save' using errcode='PT400'; end if;
+ if expected_revision=0 then
+  insert into public.sand_app_saves(user_id,app,revision,payload) values(actor,app_id,1,document) on conflict(user_id,app) do nothing returning * into saved;
+ else
+  update public.sand_app_saves set payload=document,revision=revision+1,updated_at=now() where user_id=actor and app=app_id and revision = expected_revision returning * into saved;
+ end if;
+ if saved.user_id is null then raise exception 'Account save conflict' using errcode='PT409'; end if;
+ return jsonb_build_object('revision',saved.revision,'updated_at',saved.updated_at);
+end $$;
+revoke all on function public.sand_app_save(text,bigint,jsonb) from public,anon;
+grant execute on function public.sand_app_save(text,bigint,jsonb) to authenticated;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('sand-account-files','sand-account-files',false,2097152,array['image/jpeg','image/png','image/webp','text/plain']) on conflict(id) do update set public=false,file_size_limit=2097152,allowed_mime_types=array['image/jpeg','image/png','image/webp','text/plain'];
+drop policy if exists sand_files_read on storage.objects;
+drop policy if exists sand_files_insert on storage.objects;
+drop policy if exists sand_files_update on storage.objects;
+drop policy if exists sand_files_delete on storage.objects;
+create policy sand_files_read on storage.objects for select to authenticated using(bucket_id='sand-account-files' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy sand_files_insert on storage.objects for insert to authenticated with check(bucket_id='sand-account-files' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy sand_files_update on storage.objects for update to authenticated using(bucket_id='sand-account-files' and (storage.foldername(name))[1] = auth.uid()::text) with check(bucket_id='sand-account-files' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy sand_files_delete on storage.objects for delete to authenticated using(bucket_id='sand-account-files' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Other existing bucket policies cannot make account files public or cross-user.
+drop policy if exists sand_files_private_guard on storage.objects;
+create policy sand_files_private_guard on storage.objects as restrictive for all to anon,authenticated using(bucket_id<>'sand-account-files' or (storage.foldername(name))[1] = auth.uid()::text) with check(bucket_id<>'sand-account-files' or (storage.foldername(name))[1] = auth.uid()::text);
