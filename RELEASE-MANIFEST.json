@@ -1,5 +1,5 @@
 {
-  "version": "4.34",
+  "version": "4.35",
   "date": "2026-11-29",
   "files": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "b8c541d30480b533b9f9d6ea99f526ff1bf47d3238937e689cf2ceb949bbf225",
-      "bytes": 29904
+      "sha256": "6a24206ed955d5da4dfdc54ec2c1d05d2010652829390d12760e9c3fe53d337d",
+      "bytes": 30599
     },
     {
       "path": "account-setup.html",
@@ -839,13 +839,13 @@
     },
     {
       "path": "apps/shattered-crowns/index.html",
-      "sha256": "8e5036030596cf2d5bf64b1199700a46f1de7b5bbc624306dcac0a399e1bc7f8",
+      "sha256": "b14ed10bda654e43b3c307eb38e243cbfc289fca6750c21c345131fbbf38e4f3",
       "bytes": 1617
     },
     {
       "path": "apps/shattered-crowns/presentation-ui.js",
-      "sha256": "8734f95144c7503af948127a3c3a8fde34aeb27ffeb4c6ed18f468c043b16ff1",
-      "bytes": 3448
+      "sha256": "385574095ab9ace0dae39b54ab85aa2f47d4dfe283413b213c387d3717e10b4c",
+      "bytes": 6154
     },
     {
       "path": "apps/softone-advisor/guide.js",
@@ -954,7 +954,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "47681f01f719d7ed34791bdfbc47b0326c84dd15259e25f13b1768c5f777b381",
+      "sha256": "645b8bcbe8601e526880ac453dd0b8c82d24d2acffab5072cace425f138d48bb",
       "bytes": 22760
     },
     {
@@ -999,7 +999,7 @@
     },
     {
       "path": "projects.json",
-      "sha256": "a55690d6e119b68743b99bd714fe535ea71d8262afed991bc4d158513016c9cf",
+      "sha256": "dad5d5d5a488144a0bd48f0b76211c74eb84f9f61ee76fb7bd1bf9ce8ea5b33c",
       "bytes": 9887
     },
     {
