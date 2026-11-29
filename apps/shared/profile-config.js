@@ -1,5 +1,5 @@
 (function(root){'use strict';const configs={
- bios:{id:'bios',keys:['sandlabs-bios-v1']},
+ bios:{id:'bios',manual:true,keys:['sandlabs-bios-v1']},
  isegoria:{id:'agora',keys:['isegoria-0.2','agora-reader-v1']},
  'softone-advisor':{id:'it-consultant',keys:['sandlabs-it-consultant-v1','sandlabs-it-draft-v1']},
  lens:{id:'lens',keys:[],document:true},
