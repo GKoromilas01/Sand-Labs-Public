@@ -1,3 +1,8 @@
+# Bios keep/discard and save-resume update —source a0086c3
+User explicitly chose saving only when choosing to keep changes. Signed-in Bios edits remain in memory until Finish writing / Save → Save and keep. Discard reloads previous kept device copy without cloud changes. Signout asks to keep/discard; confirmed work returns on next sign-in. Photos use existing private asset transport. Guest mode unchanged. No new SQL/OAuth setup, no microphone feature (user clarified simple writing test). Other shared automatic-mode apps checkpoint current work before upload/navigation and resume pending local uploads when cloud has not advanced.
+
+See source docs/bios-keep-and-resume.md for evidence/limits. Explicit keep/reopen/discard/signout-No/signin/photo-new-device test passes; transport mocked.31 focused Node tests plus private isolation/IT/Lens/game Continue and shared autosave/offline/pending-write regressions passed. Old missing owner notebook is not recovered and deletion is not established. Do not claim production recovery or zero possible data loss.
+
 # Google sign-in addition — source247d7cd
 Shared Google entry is published; Google OAuth provider setup is still required by owner. See https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/google-signin-setup.md . Public settings preflight reports disabled provider honestly, no password needed for Google flow, PKCE exact-app return and Remember me retained. No SQL changes. CoinIntel backend separate and unchanged.24 focused auth tests and Chromium button/disabled-provider/redirect test passed with mocked transport; live Google OAuth not verified.
 
