@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.34",
+  "pageVersion": "4.35",
   "updated": "2026-11-29",
   "projects": [
     {
@@ -224,7 +224,7 @@
       "stl": "Playable",
       "main": {
         "t": "Shattered Crowns0.70",
-        "u": "apps/shattered-crowns/index.html?account=1&focus=1",
+        "u": "apps/shattered-crowns/index.html?account=1&focus=2",
         "d": "28 Nov 2026",
         "label": "Play Shattered Crowns"
       },
