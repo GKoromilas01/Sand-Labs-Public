@@ -1,6 +1,6 @@
 {
-  "version": "4.34",
-  "date": "2026-11-29",
+  "version": "4.35",
+  "date": "2026-11-30",
   "files": [
     {
       "path": ".github/workflows/pitchlab-provider.yml",
@@ -9,8 +9,8 @@
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "b8c541d30480b533b9f9d6ea99f526ff1bf47d3238937e689cf2ceb949bbf225",
-      "bytes": 29904
+      "sha256": "300ea2affc11d94f1c1a7f0fabb0d922b4fd4a8bf21237cc72bb358986269057",
+      "bytes": 30660
     },
     {
       "path": "account-setup.html",
@@ -24,7 +24,7 @@
     },
     {
       "path": "apps/bios/index.html",
-      "sha256": "d2103bda305a2660eb4e10c37a3c20f9e58e405a92322b4e43c79b4844817098",
+      "sha256": "6cbb5289eb3507ffb442f6c643fe4517239854e5171b32610edd00c5b002bed2",
       "bytes": 15289
     },
     {
@@ -49,8 +49,8 @@
     },
     {
       "path": "apps/bios/simple-ui.js",
-      "sha256": "89158cdd307b23223079030cdd395176c7c7cd5c414c354f08cd0f9075277898",
-      "bytes": 4926
+      "sha256": "0b1fc25236411d36888f76cf6ceb047c4e4e56ede5147695cf1b5c844cb77d7c",
+      "bytes": 11495
     },
     {
       "path": "apps/bios/style.css",
@@ -74,7 +74,7 @@
     },
     {
       "path": "apps/chess/index.html",
-      "sha256": "1b027070c312715267389f4b46f75f28a0873306c7077f76331c85561509bf15",
+      "sha256": "3e3296363daed5142ed8e957c185285d783ad099a02384015c2f7afa74da28d2",
       "bytes": 5011
     },
     {
@@ -134,7 +134,7 @@
     },
     {
       "path": "apps/go/index.html",
-      "sha256": "634f696413dac93fe5a0031b7da247cefab537500db164b93bfdf211fd81eb0f",
+      "sha256": "1e4e7bb2c87c0dba7f91fed0d27ade5e67c64291190ef7ec5bf739f9034917c4",
       "bytes": 5469
     },
     {
@@ -184,7 +184,7 @@
     },
     {
       "path": "apps/isegoria/index.html",
-      "sha256": "3e59428848e9cf6ad8985e0659198500945d57064c0524dbc3dce8cfb776d91f",
+      "sha256": "8ef2594592e0a755770f530b82141392197135e8d5d2d73b3fd17ad80c05359c",
       "bytes": 12618
     },
     {
@@ -219,7 +219,7 @@
     },
     {
       "path": "apps/lens/index.html",
-      "sha256": "0b87dc42b81b3d804684a046c879b653ec06af18c62faf688bdd9905d80687e2",
+      "sha256": "2dca506ac7d8ea9d86fa868fe604bf7a3e80aabc28f1eed8fb6b01adc49f95a7",
       "bytes": 11597
     },
     {
@@ -274,7 +274,7 @@
     },
     {
       "path": "apps/ninth-door/index.html",
-      "sha256": "89c3f247f2fc837bf58ef4562a2c853eeb15c02bd64f91a2b76e32df686d532d",
+      "sha256": "c21288f4a119e72048911e3d642823c7331584917b37946ba1569e2d8025af86",
       "bytes": 3989
     },
     {
@@ -319,7 +319,7 @@
     },
     {
       "path": "apps/pavlos/index.html",
-      "sha256": "9da9f67fb863c714f80ff719032c263933e2034f38435c19f2f01a3a35b12229",
+      "sha256": "e12bef37679590e61adfc4c461a45cfa6be5cb4634b060e60ae0640f044cfd53",
       "bytes": 24844
     },
     {
@@ -684,7 +684,7 @@
     },
     {
       "path": "apps/pitchlab/index.html",
-      "sha256": "0762f02a5c660a6f17942d16c024a567666b21d1283c022790670bdd8fe2454a",
+      "sha256": "ebd59c34eba67fe910eb0a95169623ce0530fe702234d3af6a2c462c7c3986f6",
       "bytes": 12658
     },
     {
@@ -769,8 +769,8 @@
     },
     {
       "path": "apps/shared/account-ui.js",
-      "sha256": "1ac86c97dabba80b025764007ebf8fc2989df90dc4f3a0745d8e8eab89e59fbd",
-      "bytes": 4987
+      "sha256": "1e827ea4080de828813d5f1a23d4b760365c42335f28cb54f50d897a1bbbe640",
+      "bytes": 5077
     },
     {
       "path": "apps/shared/board-experience.js",
@@ -839,7 +839,7 @@
     },
     {
       "path": "apps/shattered-crowns/index.html",
-      "sha256": "8e5036030596cf2d5bf64b1199700a46f1de7b5bbc624306dcac0a399e1bc7f8",
+      "sha256": "068a5b2d3114bbb33f6dd25bc27db6baeacda8d6cbf13c3cd4dbfbcc56d233e6",
       "bytes": 1617
     },
     {
@@ -854,7 +854,7 @@
     },
     {
       "path": "apps/softone-advisor/index.html",
-      "sha256": "07847c56d93be2ae46db1db4f4fff099a1b55f1738ea31467322c22d13787f61",
+      "sha256": "dacaa001ee12b743ddb6efe9bdab93a817d23e5fce2e8c83c18186482a519474",
       "bytes": 7158
     },
     {
@@ -899,7 +899,7 @@
     },
     {
       "path": "apps/zoetica/index.html",
-      "sha256": "0e1a458184e7e430ee716aaa3d434d742b172b1173b7745715008766d9852dce",
+      "sha256": "f2c5489475d67a1ebbedf8e512620ade18744e5aa2f76af0fb25a3e10e9a4fe7",
       "bytes": 175443
     },
     {
@@ -954,8 +954,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "47681f01f719d7ed34791bdfbc47b0326c84dd15259e25f13b1768c5f777b381",
-      "bytes": 22760
+      "sha256": "25cb57a52aff1118133333b5c6e795ea6cfc598ec5c90c9aafecfdccb65e43a5",
+      "bytes": 22781
     },
     {
       "path": "previews/shattered-crowns-0.68/index.html",
@@ -999,8 +999,8 @@
     },
     {
       "path": "projects.json",
-      "sha256": "a55690d6e119b68743b99bd714fe535ea71d8262afed991bc4d158513016c9cf",
-      "bytes": 9887
+      "sha256": "4d010b898aff6e104e81d1772c6bef538e37babeb8463d8827ba10bcbac106ef",
+      "bytes": 9908
     },
     {
       "path": "scripts/pitchlab-provider-cache.cjs",
