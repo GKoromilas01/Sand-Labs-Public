@@ -32,15 +32,32 @@ function guard(before, after) {
   for (const t of tickets(before)) if (!newTickets.has(t.id) || !same(t.bets, newTickets.get(t.id).bets)) throw new Error('Refusing to alter paper ticket ' + t.id);
 }
 
-(async () => {
+// Daily selection happens at 12:00 Athens time. Hourly runs in between only check results for matches already recorded.
+const athens = d => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(x => [x.type, x.value])); return { day: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour) }; };
+function phaseFor(before, now, forced) {
+  if (forced) return forced;
+  const t = athens(now);
+  return t.hour >= 12 && before.automation?.lastSelectDay !== t.day ? 'select' : 'results';
+}
+
+async function main() {
   const before = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
   const snapshot = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
   // --now lets an offline test replay an older checkpoint; production uses the real clock.
   const now = arg('--now') ? new Date(arg('--now')) : new Date();
   const provider = Cache.open(snapshot, now);
+  const phase = phaseFor(before, now, arg('--phase'));
+  const day = athens(now).day;
   let data = await Live.refresh(before, { now, fetchJSON: provider.fetchJSON });
-  data = Paper.ensureDaily(data, { now });
-  data.automation = { enabled: true, mode: 'daily GitHub Actions run, plain program, no AI', lastRunAt: now.toISOString(), note: 'Page still refreshes on open/Refresh; the daily run keeps the shared ledger and database current when nobody opens the page.' };
+  if (phase === 'select') data = Paper.ensureDaily(data, { now });
+  else { // results-only: keep what was already recorded, add nothing new
+    const known = new Set(before.entries.map(e => e.id));
+    data.entries = data.entries.filter(e => known.has(e.id));
+    data.paperTicket = before.paperTicket; data.paperExperiments = before.paperExperiments; data.paperDayStatus = before.paperDayStatus;
+  }
+  data.automation = { enabled: true, mode: 'GitHub Actions, plain program, no AI', selectTime: '12:00 Europe/Athens', lastRunAt: now.toISOString(), lastPhase: phase,
+    lastSelectDay: phase === 'select' ? day : before.automation?.lastSelectDay || null,
+    note: 'At 12:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results.' };
   guard(before, data);
   Ledger.validate(JSON.parse(JSON.stringify(data)));
   const changed = !same(strip(before), strip(data)) || before.automation?.enabled !== true;
@@ -48,5 +65,7 @@ function guard(before, after) {
   data.updatedAt = now.toISOString();
   fs.writeFileSync(outPath, JSON.stringify(data, null, 1) + '\n');
   const settled = data.entries.filter(e => e.settled).length;
-  console.log(`Ledger written: ${data.entries.length} matches (${data.entries.length - before.entries.length} new), ${settled} settled.`);
-})().catch(error => { console.error('Daily run failed:', error.message); process.exit(1); });
+  console.log(`Phase ${phase}. Ledger written: ${data.entries.length} matches (${data.entries.length - before.entries.length} new), ${settled} settled.`);
+}
+module.exports = { guard, phaseFor, athens };
+if (require.main === module) main().catch(error => { console.error('Daily run failed:', error.message); process.exit(1); });
