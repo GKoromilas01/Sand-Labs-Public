@@ -1,5 +1,5 @@
 {
-  "version": "4.42",
+  "version": "4.43",
   "date": "2026-11-30",
   "files": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "6dbbc323f2ad5058b196ff684e5f8337f52883c35ddc77bfab80cd9320fd0d5e",
-      "bytes": 1566
+      "sha256": "4e580fe348babbf46493692c29bd6bf49ff876dbeb0f69fa186d26e1238f6560",
+      "bytes": 2002
     },
     {
       "path": "account-setup.html",
@@ -24,8 +24,8 @@
     },
     {
       "path": "apps/bios/index.html",
-      "sha256": "82a761262d2c20b32bdd10c43e9e5c95770edae66ebbfe50f55047ea89bf0b42",
-      "bytes": 15874
+      "sha256": "2034905d8fef8196ad8b5778e6d29eaabcff83f728c2e875925345130123c83f",
+      "bytes": 15876
     },
     {
       "path": "apps/bios/media/landing.jpg",
@@ -49,13 +49,13 @@
     },
     {
       "path": "apps/bios/simple-ui.js",
-      "sha256": "0b1fc25236411d36888f76cf6ceb047c4e4e56ede5147695cf1b5c844cb77d7c",
-      "bytes": 11495
+      "sha256": "ae107b7c8a2b7dec01fe09530d97a749b5e5cdc4f0f66d77e0b5b0cbd15dc734",
+      "bytes": 11537
     },
     {
       "path": "apps/bios/style.css",
-      "sha256": "48aa01c47ac1556d1e32599535ad7eee75ac3952df00eae8dbf461875cd09f92",
-      "bytes": 6677
+      "sha256": "e19b184e6efc2a9d440889f32c1068c25a53730b554f4955b089223674d8e380",
+      "bytes": 7932
     },
     {
       "path": "apps/chess/app.js",
@@ -959,7 +959,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "c0b369aa17a1a2884521f4b412786f5bf70183c8289cb13ac09bf92449411210",
+      "sha256": "7b6791181ec76692a41bcc7ed37f1b9eef95a48d3cd0c79930027f6353a67274",
       "bytes": 23047
     },
     {
@@ -1004,7 +1004,7 @@
     },
     {
       "path": "projects.json",
-      "sha256": "ce3c2917ff9cb4b5bd9fd09d0339b403edb1d44789a0f65f6165e5c2870690ba",
+      "sha256": "bd0a1875a94567194c5a597864ea7dc6560fbfb7d7095bde000067086915be22",
       "bytes": 9997
     },
     {

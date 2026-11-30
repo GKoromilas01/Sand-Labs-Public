@@ -1,3 +1,6 @@
+# Sand Labs 4.43 — Bios first screen like the other apps
+The Bios artwork is now the background of the first-screen card (like Chess/Go), with a headline, one-line description, three feature points (Write, Remember, Make a book), and the Sign in / Sign up / Continue as guest buttons. On phones the artwork is a banner above the text. Files: apps/bios/index.html, style.css, simple-ui.js. Tests: tests/bios-start-browser.py updated.
+
 # Sand Labs 4.42 — Pitch Lab opens faster
 The Pitch Lab first screen is now revealed right after the saved/shared record renders instead of waiting for the shared-history and source checks (which can take several seconds); daily.json is fetched from the first moment of page load (window.__plDaily). Live updates still continue in the background.
 
