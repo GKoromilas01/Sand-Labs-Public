@@ -1,5 +1,5 @@
 {
-  "version": "4.39",
+  "version": "4.40",
   "date": "2026-11-30",
   "files": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "8bc598462618b338abf11c2a024cfe3c5dffd7182702aa080475582f4fe34c94",
-      "bytes": 409
+      "sha256": "ccc92cac53a3aa7b9a2a81aac8019e663f2a769821dbdde6536c71ef544cf0c2",
+      "bytes": 854
     },
     {
       "path": "account-setup.html",
@@ -24,8 +24,8 @@
     },
     {
       "path": "apps/bios/index.html",
-      "sha256": "73f5472be607218245de7f366c82a23e90366b2ed007017ae5a3557d6b8671d6",
-      "bytes": 15311
+      "sha256": "7a53dcf9d83c071659f13a1f1a9332d7150cf49aa5b3aa4c23af83fdae107bfb",
+      "bytes": 15569
     },
     {
       "path": "apps/bios/media/landing.jpg",
@@ -74,8 +74,8 @@
     },
     {
       "path": "apps/chess/index.html",
-      "sha256": "a02f0ad76e91c469e71c307097001b9bf05e5264f78dab052aca3e5dd0225e4f",
-      "bytes": 5011
+      "sha256": "01579ac948fd16bf823cff46d64b2e97a9a334567fd1b079bca067bb8926a928",
+      "bytes": 5244
     },
     {
       "path": "apps/chess/media/landing.jpg",
@@ -134,8 +134,8 @@
     },
     {
       "path": "apps/go/index.html",
-      "sha256": "0e0e414965f7bad3fe4c0df4bb07e57ec03d1ce45382e1babb19705ad9a2c8a6",
-      "bytes": 5469
+      "sha256": "72701ca481ddf33148276233b8e958bd2f322e1d23b766bd490b7c5bca402b85",
+      "bytes": 5702
     },
     {
       "path": "apps/go/learning.js",
@@ -184,8 +184,8 @@
     },
     {
       "path": "apps/isegoria/index.html",
-      "sha256": "04704a14b2df8e967200fb0d35a0983081ae9ef8428470f8351b8fe05b95b5c2",
-      "bytes": 12618
+      "sha256": "64729370739badb0e14aa6a52d2a87b616fecd95f49639b1d0e00ed91421ee50",
+      "bytes": 12851
     },
     {
       "path": "apps/isegoria/media/landing.jpg",
@@ -219,8 +219,8 @@
     },
     {
       "path": "apps/lens/index.html",
-      "sha256": "1438fc32c0f4188844d4b8db6d3ac9138faf9e72024a10d4ebac6ea4b9cd2064",
-      "bytes": 11597
+      "sha256": "5ce5ae318ad9d686508aba6316e7f4c706ad2caffe1e9290f1291d257e27553a",
+      "bytes": 11830
     },
     {
       "path": "apps/lens/media/exhibition-2.jpg",
@@ -274,8 +274,8 @@
     },
     {
       "path": "apps/ninth-door/index.html",
-      "sha256": "7f13f7e794c6d81529c3331c4ac8b153dc04b5152dce810ebcfcd3ca2288d4ac",
-      "bytes": 3989
+      "sha256": "8c827ba79d53cebe2cdbae722dae9c991e7c94f77a84dd6cbe7f4f322a313575",
+      "bytes": 4222
     },
     {
       "path": "apps/ninth-door/media/landing.jpg",
@@ -679,18 +679,18 @@
     },
     {
       "path": "apps/pitchlab/daily.json",
-      "sha256": "d2f359fe4e2c3d9cfe2d1d10ca4ec322bc12ce5b091dfeab715731d0cbbd5a29",
-      "bytes": 171200
+      "sha256": "1dfb735c1f8838e242b2729ff8270a5b1e2226f017764ca6e64266b876faf0fa",
+      "bytes": 169257
     },
     {
       "path": "apps/pitchlab/history/pitchlab.sqlite",
-      "sha256": "7e0e3e1d9a66184bce318bf521db50914856e38724c6ceca0792e9a52ea8c7b0",
+      "sha256": "97e18390c591a9f764a283ab33705920646ee9a5b00899e031da4e5421d3c8d0",
       "bytes": 98304
     },
     {
       "path": "apps/pitchlab/index.html",
-      "sha256": "217dc0b5622f973ef14cde647995941464a7e48728064dd89df46c65dfec70c8",
-      "bytes": 13498
+      "sha256": "a58874d78f848927426af290c0716c38f1fd5c088077a9bada98c94624e7ff6b",
+      "bytes": 13731
     },
     {
       "path": "apps/pitchlab/ledger.js",
@@ -789,8 +789,8 @@
     },
     {
       "path": "apps/shared/focus-ui.js",
-      "sha256": "cd9ccfe70f2d3a905434ad380324c050bb9ba4ba8ea15b2d6414bc12e98d5fba",
-      "bytes": 3971
+      "sha256": "35a89f09d71046c6e50ca378e2eab9a1fd151d4a33b43a8d3dc60164acc648b8",
+      "bytes": 4076
     },
     {
       "path": "apps/shared/online-config.js",
@@ -859,8 +859,8 @@
     },
     {
       "path": "apps/softone-advisor/index.html",
-      "sha256": "3dbfcad2f9339696e4fedfc5863c88d8b003011ad7cb6cb76aeebdd25dd7a39c",
-      "bytes": 7158
+      "sha256": "9c70d183867d4884ed96befc521e5a98ea40a742bf04e765c6229e5bb56208e3",
+      "bytes": 7391
     },
     {
       "path": "apps/softone-advisor/library.html",
