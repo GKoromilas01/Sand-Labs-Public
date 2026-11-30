@@ -1,16 +1,16 @@
 {
-  "version": "4.35",
+  "version": "4.36",
   "date": "2026-11-30",
   "files": [
     {
       "path": ".github/workflows/pitchlab-provider.yml",
-      "sha256": "efe5b325ad4ecbdca7fed2343948a2f14fab842d054d9572968870ebd711f1ad",
-      "bytes": 1057
+      "sha256": "5a7c870a5df2271692a625c2ae52b62f402e31e4e90e382412bfb80a59980936",
+      "bytes": 1523
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "300ea2affc11d94f1c1a7f0fabb0d922b4fd4a8bf21237cc72bb358986269057",
-      "bytes": 30660
+      "sha256": "0e2d8c68cd78b4593016cecb37fc2c6672d3e1dd8cb7271ee2d61ce052a0edd1",
+      "bytes": 31540
     },
     {
       "path": "account-setup.html",
@@ -674,8 +674,8 @@
     },
     {
       "path": "apps/pitchlab/daily.js",
-      "sha256": "1502dd41deaed5471569093065786579278c9ecdfbd5c21031952c0495ec9328",
-      "bytes": 15850
+      "sha256": "6da70435469efa593434ea90355e4186920431880d2f7269b37f0239bf42dbba",
+      "bytes": 15908
     },
     {
       "path": "apps/pitchlab/daily.json",
@@ -683,9 +683,14 @@
       "bytes": 171200
     },
     {
+      "path": "apps/pitchlab/history/pitchlab.sqlite",
+      "sha256": "7e0e3e1d9a66184bce318bf521db50914856e38724c6ceca0792e9a52ea8c7b0",
+      "bytes": 98304
+    },
+    {
       "path": "apps/pitchlab/index.html",
-      "sha256": "ebd59c34eba67fe910eb0a95169623ce0530fe702234d3af6a2c462c7c3986f6",
-      "bytes": 12658
+      "sha256": "d6d50e0197ab5b9784f8e13df9b9d6fc2f4875c7b076528bff5e2e70c71b53ff",
+      "bytes": 13423
     },
     {
       "path": "apps/pitchlab/ledger.js",
@@ -954,8 +959,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "25cb57a52aff1118133333b5c6e795ea6cfc598ec5c90c9aafecfdccb65e43a5",
-      "bytes": 22781
+      "sha256": "7b0a4e9b1c81101f6b7cc1e8719bf20184597537e5a09d5779726bcb15624ae8",
+      "bytes": 23047
     },
     {
       "path": "previews/shattered-crowns-0.68/index.html",
@@ -999,8 +1004,18 @@
     },
     {
       "path": "projects.json",
-      "sha256": "4d010b898aff6e104e81d1772c6bef538e37babeb8463d8827ba10bcbac106ef",
-      "bytes": 9908
+      "sha256": "5d3984963d33b47b09396cfbbab5988bec09e3562504a230d8ad389841e8b715",
+      "bytes": 9997
+    },
+    {
+      "path": "scripts/pitchlab-daily.cjs",
+      "sha256": "e758159d4afb4a06ccafe3047e07dbe2d46506d6088117d0a1948606024494f1",
+      "bytes": 3732
+    },
+    {
+      "path": "scripts/pitchlab-history-db.py",
+      "sha256": "c2e869bc79936997cb388a1fa56a43e8206d605b993ee239376127f8423c64bf",
+      "bytes": 8658
     },
     {
       "path": "scripts/pitchlab-provider-cache.cjs",

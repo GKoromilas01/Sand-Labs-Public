@@ -1,4 +1,5 @@
-# Owner approved hourly plain-program collection, no AI calls; manual app Refresh reads latest snapshot.
+# Owner approved plain-program collection, no AI calls. Since Pitch Lab 0.14 the same run also updates the shared
+# ledger (daily.json) and rebuilds the history database, so records accumulate even when nobody opens the page.
 name: Collect Pitch Lab provider data
 on:
   workflow_dispatch:
@@ -20,12 +21,16 @@ jobs:
           node-version: '22'
       - name: Collect official provider observations
         run: node scripts/pitchlab-provider-cache.cjs
-      - name: Record provider snapshot only
+      - name: Update shared ledger (picks, forecasts, news, results, paper ticket) - no AI
+        run: node scripts/pitchlab-daily.cjs
+      - name: Rebuild history database from the ledger
+        run: python3 scripts/pitchlab-history-db.py
+      - name: Record snapshot, ledger and database
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add apps/pitchlab/provider-cache.json
+          git add apps/pitchlab/provider-cache.json apps/pitchlab/daily.json apps/pitchlab/history/pitchlab.sqlite
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Refresh Pitch Lab provider observations'
+          git commit -m 'Pitch Lab daily run: provider observations, ledger and history database'
           git pull --rebase origin main
           git push origin HEAD:main
