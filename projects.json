@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.34",
-  "updated": "2026-11-29",
+  "pageVersion": "4.35",
+  "updated": "2026-11-30",
   "projects": [
     {
       "id": "dd",
@@ -34,15 +34,15 @@
       "st": "dev",
       "stl": "Working prototype",
       "main": {
-        "t": "Bios 0.6",
-        "u": "apps/bios/index.html?v=0.6&account=1&focus=1",
-        "d": "28 Nov 2026",
+        "t": "Bios 0.7",
+        "u": "apps/bios/index.html?v=0.7&account=1&focus=1",
+        "d": "30 Nov 2026",
         "label": "Open Bios"
       },
       "more": [],
-      "next": "Continue your story, arrange chapters and photo captions, then export a private backup.",
+      "next": "Sign in or continue as guest, then write memories, add photos, answer guided questions and arrange chapters.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/bio.md",
-      "version": "0.6",
+      "version": "0.7",
       "category": "tools"
     },
     {
