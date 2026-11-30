@@ -1,5 +1,5 @@
 {
-  "version": "4.40",
+  "version": "4.41",
   "date": "2026-11-30",
   "files": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "ccc92cac53a3aa7b9a2a81aac8019e663f2a769821dbdde6536c71ef544cf0c2",
-      "bytes": 854
+      "sha256": "fef004c04917574daae3af76fa7bf2d1a04789bf74a90dc791418a0e82d0d8ac",
+      "bytes": 1216
     },
     {
       "path": "account-setup.html",
@@ -24,8 +24,8 @@
     },
     {
       "path": "apps/bios/index.html",
-      "sha256": "7a53dcf9d83c071659f13a1f1a9332d7150cf49aa5b3aa4c23af83fdae107bfb",
-      "bytes": 15569
+      "sha256": "82a761262d2c20b32bdd10c43e9e5c95770edae66ebbfe50f55047ea89bf0b42",
+      "bytes": 15874
     },
     {
       "path": "apps/bios/media/landing.jpg",
@@ -319,8 +319,8 @@
     },
     {
       "path": "apps/pavlos/index.html",
-      "sha256": "7033e32d9f6402c1e18b0ee4cb0c01cec9c27332d3d4d8cf947340a6550d40fc",
-      "bytes": 24844
+      "sha256": "f0fec65272f7f608fb2c1e3e15ef95ecfa9014630911da385cf69e35e4ee5ccc",
+      "bytes": 25149
     },
     {
       "path": "apps/pavlos/language.js",
@@ -959,7 +959,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "0f09b116dea81b01fbfc7dc30f036ed66cd08efc5c4d5f9ce48fa69ef5a7e78f",
+      "sha256": "e57f24de61a7d22e5d8dc62a39e9428f3763fa66667e93e824c8014f189d721a",
       "bytes": 23047
     },
     {
@@ -1004,7 +1004,7 @@
     },
     {
       "path": "projects.json",
-      "sha256": "1a42f31587b592feae44bee5fcff33144d7a655de552e9b821e3fb705a2f8002",
+      "sha256": "24141047cf3f06342c72c223a2bd9d6884d3246d77f55a18e2e42b1873b61a58",
       "bytes": 9997
     },
     {
