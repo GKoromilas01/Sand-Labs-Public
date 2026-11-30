@@ -1,5 +1,5 @@
 {
-  "version": "4.36",
+  "version": "4.37",
   "date": "2026-11-30",
   "files": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "0e2d8c68cd78b4593016cecb37fc2c6672d3e1dd8cb7271ee2d61ce052a0edd1",
-      "bytes": 31540
+      "sha256": "f44db953ac7f8d2ea947dc339bc8a7cb6be20c5a6798433f6888e3a8212cd885",
+      "bytes": 31888
     },
     {
       "path": "account-setup.html",
@@ -689,8 +689,8 @@
     },
     {
       "path": "apps/pitchlab/index.html",
-      "sha256": "d6d50e0197ab5b9784f8e13df9b9d6fc2f4875c7b076528bff5e2e70c71b53ff",
-      "bytes": 13423
+      "sha256": "c1485c4ef23c37a32f822a5d9015be49e134b6a5bf8f50d429844972a8609c5a",
+      "bytes": 13466
     },
     {
       "path": "apps/pitchlab/ledger.js",
@@ -959,7 +959,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "7b0a4e9b1c81101f6b7cc1e8719bf20184597537e5a09d5779726bcb15624ae8",
+      "sha256": "9190462eff0c5547a6e8f859e99d19f5e423ccdba34cb1ad0374a25ca2691275",
       "bytes": 23047
     },
     {
@@ -1004,7 +1004,7 @@
     },
     {
       "path": "projects.json",
-      "sha256": "5d3984963d33b47b09396cfbbab5988bec09e3562504a230d8ad389841e8b715",
+      "sha256": "2be600a737be9ad6aae2f4e816e51db5f2d017b9bf4eadbd393c94fce0dc5354",
       "bytes": 9997
     },
     {

@@ -1,3 +1,6 @@
+# Sand Labs 4.37 / Pitch Lab 0.14.1 — no header flash when opened from the hub
+While loading, Pitch Lab now hides its header, banner, content and footer and shows only 'Loading your record…', also with the hub parameters (?account=1&focus=1). Everything else as in 4.36. Source: Sand-Labs-Applications, branch fix/pitchlab-0.14.1-boot-header.
+
 # Sand Labs 4.36 / Pitch Lab 0.14.0 — daily 12:00 GMT+2 run and history database
 A plain GitHub Actions job (no AI, no credits) in .github/workflows/pitchlab-provider.yml now also updates the shared ledger apps/pitchlab/daily.json and rebuilds apps/pitchlab/history/pitchlab.sqlite. At 12:00 GMT+2 (Greek local time) once per day it selects the day's matches, freezes forecasts and records the EUR10 paper ticket; hourly runs only settle finished results. The Refresh button is hidden; the page shows an English notice and reads the record when opened. The page no longer shows placeholder content before the first load finishes. Hub cards show a small "Version x" tag. Limits: BBC/tipster picks are manual captures; the first live scheduled run must be checked in GitHub Actions. Source: Sand-Labs-Applications PR 88 and the GMT wording follow-up; start with AGENTS.md there.
 
