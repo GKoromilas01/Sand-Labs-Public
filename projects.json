@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.43",
+  "pageVersion": "4.44",
   "updated": "2026-11-30",
   "projects": [
     {
@@ -223,15 +223,15 @@
       "st": "live",
       "stl": "Playable",
       "main": {
-        "t": "Shattered Crowns0.70",
+        "t": "Shattered Crowns0.73",
         "u": "apps/shattered-crowns/index.html?account=1&focus=1",
-        "d": "28 Nov 2026",
+        "d": "30 Nov 2026",
         "label": "Play Shattered Crowns"
       },
       "more": [],
-      "next": "Menu → Films & new music includes four films and three new recordings. Narration and further graphics/gameplay upgrades remain planned.",
+      "next": "First real-3D version: the city, trees, rocks, gold, soldiers and workers are now 3D models. Menu has a 3D view switch. More buildings are being modelled.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/sc.md",
-      "version": "0.70.0",
+      "version": "0.73.0",
       "category": "games"
     },
     {
