@@ -1,3 +1,6 @@
+# Sand Labs 4.41 — Bios and Pavlos no longer flash
+Bios and Pavlos pages stay hidden (html.pv-pre, visibility only, no layout change) until load, so the early art-only Bios frame and Pavlos' Greek title no longer show. Regression test: tests/no-flash-browser.py (private repo). CoinIntel has the same fix in its own repo (coinintel-beta PR 11, class ci-pre).
+
 # Sand Labs 4.40 — no more screen flash on open
 Fixed in every app with the gear menu: the normal header (and Bios start card) no longer flashes for a fraction of a second before moving into the gear menu. Cause: apps/shared/focus-ui.js is deferred and moved the header after first paint; pages now hide it from the first frame (html.sf-pre) until focus-ui runs (4 s fallback). Regression test: tests/no-flash-browser.py in the private repo.
 
