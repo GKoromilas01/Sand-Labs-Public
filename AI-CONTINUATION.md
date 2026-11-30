@@ -1,3 +1,6 @@
+# Sand Labs 4.42 — Pitch Lab opens faster
+The Pitch Lab first screen is now revealed right after the saved/shared record renders instead of waiting for the shared-history and source checks (which can take several seconds); daily.json is fetched from the first moment of page load (window.__plDaily). Live updates still continue in the background.
+
 # Sand Labs 4.41 — Bios and Pavlos no longer flash
 Bios and Pavlos pages stay hidden (html.pv-pre, visibility only, no layout change) until load, so the early art-only Bios frame and Pavlos' Greek title no longer show. Regression test: tests/no-flash-browser.py (private repo). CoinIntel has the same fix in its own repo (coinintel-beta PR 11, class ci-pre).
 
