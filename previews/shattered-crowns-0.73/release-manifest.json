@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "version": "0.73.0",
+  "sourceSha": "16f5a95db53e877449052c45c1d1b91913f9159e",
+  "verificationRunId": "0",
+  "files": {
+    "index.html": "1638eb004c27cf64972fa5bac335cb4f607f85e39d6696c1121fb26814358cce",
+    "release.json": "8af47bc325c568aee6474ceee6a72987519b8ee6fc3dcdb362819576b8fc47bc"
+  }
+}
