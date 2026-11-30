@@ -13,3 +13,6 @@ Fixed in every app with the gear menu: the normal header (and Bios start card) n
 # Sand Labs 4.39 / Pitch Lab 0.14.2 — account dialog looks the same in every app
 The account dialog styling now lives in apps/shared/account-ui.js (cache key auth-7), so Zoetica, Pavlos and the other apps match Go: centred dark panel, serif title, styled buttons. Pitch Lab 0.14.2: the retired Refresh button no longer shows inside Options. Source: Sand-Labs-Applications, branch fix/account-dialog-style.
 
+
+## Sand Labs 4.45 — Shattered Crowns 0.73.1 (30 Nov 2026)
+Game source 50a33d87c08bee575d50af95b5a9bfbc27b90595 (branch work/v073-3d, draft PR 96, not merged). Owner Meshy models for keep, longhouse and market join the real-3D layer. Opening/film captions share one italic serif style without a dark box; music pauses when the tab is hidden and continues from the same second. Pending: more building models, 6 new songs, v0.74 worlds and cultures.
