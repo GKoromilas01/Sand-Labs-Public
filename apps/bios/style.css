@@ -11,3 +11,16 @@
 
 /* Chapter workspace and remembered-story overview */
 .resume-overview{margin:18px 0;padding:18px;border-radius:12px;background:#edf2e9;font-size:14px}.resume-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}.resume-actions a{color:var(--green);padding:10px}.chapter-card{padding:20px;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:linear-gradient(120deg,#fffdf7,#f1f3e9)}.chapter-card h3{font:23px Georgia,serif;margin:0 0 12px}.chapter-memory{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;border-top:1px solid var(--line);padding-top:12px}.chapter-memory span{flex:1 1 180px;overflow-wrap:anywhere}.photo-gallery details{font-size:12px}.photo-gallery summary{cursor:pointer;padding:10px 0;min-height:44px}.photo-gallery form{padding:10px;border:1px solid var(--line);border-radius:8px}.photo-gallery form input{font-size:12px}.photo-gallery button{margin-top:10px}#chapterWorkspace{scroll-margin-top:20px}#bookReader h2{font-size:32px}#deeperStatus{font-size:13px;color:var(--green)}@media(max-width:650px){.chapter-card{padding:14px}.chapter-memory button{flex:1 1 auto}.photo-gallery{grid-template-columns:1fr 1fr}}
+
+/* First screen: the artwork is the background of the start card, like the other apps. */
+#biosStart{position:relative;max-width:1100px!important;min-height:420px;padding:44px 48px;border:0;border-radius:16px;color:#2b2118;background:linear-gradient(90deg,#fdf8ec 0%,#fdf8ece8 36%,#fdf8ec00 66%),url(media/landing.jpg) right center/cover no-repeat;box-shadow:0 8px 30px #0002}
+#biosStart>*{max-width:430px}
+body:has(#biosStart:not([hidden])) .leonardo-art{display:none}
+@media(max-width:760px){#biosStart{padding:28px 22px;background:linear-gradient(180deg,#fdf8ec 0%,#fdf8ece6 70%,#fdf8ec99 100%),url(media/landing.jpg) center/cover no-repeat}#biosStart>*{max-width:none}}
+
+#biosStart h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:6px 0 10px}
+#biosStart .lead{font-size:18px;line-height:1.5;margin:0 0 16px}
+#biosStart .how{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+#biosStart .how li{display:grid;gap:1px;padding:8px 12px;border-left:3px solid #c9904a;background:#fffdf7b8;border-radius:0 8px 8px 0}
+#biosStart .how b{font-size:15px}#biosStart .how span{font-size:14px;color:#5c4d3d}
+@media(max-width:760px){#biosStart{padding:200px 20px 24px;background:url(media/landing.jpg) center top/auto 190px no-repeat,#fdf8ec}}
