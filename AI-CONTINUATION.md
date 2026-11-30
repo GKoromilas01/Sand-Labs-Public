@@ -1,3 +1,6 @@
+# Sand Labs 4.40 — no more screen flash on open
+Fixed in every app with the gear menu: the normal header (and Bios start card) no longer flashes for a fraction of a second before moving into the gear menu. Cause: apps/shared/focus-ui.js is deferred and moved the header after first paint; pages now hide it from the first frame (html.sf-pre) until focus-ui runs (4 s fallback). Regression test: tests/no-flash-browser.py in the private repo.
+
 # Sand Labs 4.39 / Pitch Lab 0.14.2 — account dialog looks the same in every app
 The account dialog styling now lives in apps/shared/account-ui.js (cache key auth-7), so Zoetica, Pavlos and the other apps match Go: centred dark panel, serif title, styled buttons. Pitch Lab 0.14.2: the retired Refresh button no longer shows inside Options. Source: Sand-Labs-Applications, branch fix/account-dialog-style.
 
