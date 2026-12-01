@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "0.7",
- "updatedAt": "2026-12-01T02:01:24.586Z",
+ "updatedAt": "2026-12-01T19:15:51.697Z",
  "timezone": "Europe/Athens",
  "notice": "On-demand data: refresh occurs only while this app is opened or when you press Refresh. Saved on this device; the shared published record and private SQLite are separate. No scheduled collection, AI news interpretation or real betting. Eligible pre-match headlines are screened for team-news uncertainty; probabilities are not adjusted by keyword matches.",
  "entries": [
@@ -5136,6 +5136,208 @@
    "outcome": "away",
    "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261130",
    "resultCheckedAt": "2026-12-01T02:01:24.586Z"
+  },
+  {
+   "id": "espn-eng.1-401879221",
+   "providerEventId": "401879221",
+   "day": "2026-12-01",
+   "league": "Premier League",
+   "home": "Coventry City",
+   "away": "Ipswich Town",
+   "kickoff": "2026-12-01T20:00Z",
+   "recordedAt": "2026-12-01T19:15:51.697Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879221",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879221",
+     "checkedAt": "2026-12-01T19:15:51.697Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-01T19:15:51.697Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Coventry City",
+      "teamId": "388",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 8,
+       "pointDifferential": -11,
+       "points": 12,
+       "ties": 0,
+       "wins": 4,
+       "rank": 16
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-24T14:00Z",
+        "opponent": "Fulham",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "388",
+        "awayTeamId": "370",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-10-31T15:00Z",
+        "opponent": "Sunderland",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "388",
+        "awayTeamId": "366",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-06T20:00Z",
+        "opponent": "Everton",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "368",
+        "awayTeamId": "388",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T15:00Z",
+        "opponent": "Crystal Palace",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "388",
+        "awayTeamId": "384",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-28T15:00Z",
+        "opponent": "Leeds United",
+        "homeGoals": "3",
+        "awayGoals": "0",
+        "homeTeamId": "357",
+        "awayTeamId": "388",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Ipswich Town",
+      "teamId": "373",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 6,
+       "pointDifferential": -7,
+       "points": 12,
+       "ties": 3,
+       "wins": 3,
+       "rank": 15
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-23T19:00Z",
+        "opponent": "Nottingham Forest",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "373",
+        "awayTeamId": "393",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-10-31T15:00Z",
+        "opponent": "Hull City",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "306",
+        "awayTeamId": "373",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-08T14:00Z",
+        "opponent": "AFC Bournemouth",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "373",
+        "awayTeamId": "349",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T15:00Z",
+        "opponent": "Tottenham Hotspur",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "367",
+        "awayTeamId": "373",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-28T17:30Z",
+        "opponent": "Aston Villa",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "373",
+        "awayTeamId": "362",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-01T19:15:51.697Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-01T19:15:51.622Z",
+     "provider": "DraftKings",
+     "homeOdds": 2.4,
+     "drawOdds": 3.45,
+     "awayOdds": 2.95,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879221",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.4287290304981235,
+    "drawP": 0.24591583641084577,
+    "awayP": 0.32535513309103076,
+    "mostLikelyScore": "1–1",
+    "scoreP": 0.11494592771951719,
+    "homeLambda": 1.5660000000000003,
+    "awayLambda": 1.334,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 5,
+      "goalsFor": 7,
+      "goalsAgainst": 10
+     },
+     "away": {
+      "games": 5,
+      "goalsFor": 6,
+      "goalsAgainst": 9
+     }
+    },
+    "recordedAt": "2026-12-01T19:15:51.697Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
   }
  ],
  "paperTicket": {
@@ -5177,9 +5379,9 @@
   "enabled": true,
   "mode": "GitHub Actions, plain program, no AI",
   "selectTime": "12:00 Europe/Athens",
-  "lastRunAt": "2026-12-01T02:01:24.586Z",
-  "lastPhase": "results",
-  "lastSelectDay": "2026-11-30",
+  "lastRunAt": "2026-12-01T19:15:51.697Z",
+  "lastPhase": "select",
+  "lastSelectDay": "2026-12-01",
   "note": "At 12:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results."
  },
  "paperExperiments": [
@@ -5349,7 +5551,7 @@
   }
  ],
  "liveRefresh": {
-  "checkedAt": "2026-12-01T02:01:24.586Z",
+  "checkedAt": "2026-12-01T19:15:51.697Z",
   "status": "success",
   "errors": [],
   "storage": "this device",
@@ -5357,10 +5559,9 @@
   "mode": "on-open/manual only"
  },
  "paperDayStatus": {
-  "day": "2026-11-30",
-  "status": "recorded",
-  "reason": "The daily paper experiment is already frozen.",
-  "budget": 10,
-  "ticketId": "paper-auto-2026-11-30"
+  "day": "2026-12-01",
+  "status": "waiting",
+  "reason": "EUR10 remains unallocated: two eligible upcoming fixtures with fresh prices and positive unvalidated model hypotheses are required.",
+  "budget": 10
  }
 }
