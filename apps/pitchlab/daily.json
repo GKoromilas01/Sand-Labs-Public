@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "0.7",
- "updatedAt": "2026-12-02T15:43:10.444Z",
+ "updatedAt": "2026-12-02T15:45:13.550Z",
  "timezone": "Europe/Athens",
  "notice": "On-demand data: refresh occurs only while this app is opened or when you press Refresh. Saved on this device; the shared published record and private SQLite are separate. No scheduled collection, AI news interpretation or real betting. Eligible pre-match headlines are screened for team-news uncertainty; probabilities are not adjusted by keyword matches.",
  "entries": [
@@ -5528,6 +5528,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879218",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:45:11.947Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.6666666666666665,
+     "drawOdds": 4.1,
+     "awayOdds": 4.9,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879218",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -5556,7 +5566,7 @@
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    },
    "latestNewsAssessment": {
-    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "checkedAt": "2026-12-02T15:45:13.550Z",
     "articles": [],
     "caution": false,
     "probabilitiesAdjusted": false,
@@ -5763,6 +5773,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879219",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:45:12.065Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.303030303030303,
+     "drawOdds": 5.75,
+     "awayOdds": 10,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879219",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -5791,7 +5811,7 @@
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    },
    "latestNewsAssessment": {
-    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "checkedAt": "2026-12-02T15:45:13.550Z",
     "articles": [
      {
       "headline": "Transfer rumors, news: Bayern Munich move for Liverpool winger Rio Ngumoha",
@@ -5998,6 +6018,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879220",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:45:12.115Z",
+     "provider": "DraftKings",
+     "homeOdds": 4,
+     "drawOdds": 3.5,
+     "awayOdds": 1.9523809523809523,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879220",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -6026,7 +6056,7 @@
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    },
    "latestNewsAssessment": {
-    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "checkedAt": "2026-12-02T15:45:13.550Z",
     "articles": [],
     "caution": false,
     "probabilitiesAdjusted": false,
@@ -6218,6 +6248,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879222",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:45:12.143Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.625,
+     "drawOdds": 4.3,
+     "awayOdds": 5,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879222",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -6246,7 +6286,7 @@
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    },
    "latestNewsAssessment": {
-    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "checkedAt": "2026-12-02T15:45:13.550Z",
     "articles": [],
     "caution": false,
     "probabilitiesAdjusted": false,
@@ -6453,6 +6493,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878750",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:45:12.266Z",
+     "provider": "DraftKings",
+     "homeOdds": 3.75,
+     "drawOdds": 3.6,
+     "awayOdds": 2,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878750",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -6481,7 +6531,7 @@
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    },
    "latestNewsAssessment": {
-    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "checkedAt": "2026-12-02T15:45:13.550Z",
     "articles": [
      {
       "headline": "Roberto De Zerbi: North London derby won't distract Tottenham from Fulham test",
@@ -6688,6 +6738,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878751",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:45:12.372Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.9523809523809523,
+     "drawOdds": 3.7,
+     "awayOdds": 3.8,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878751",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -6716,7 +6776,7 @@
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    },
    "latestNewsAssessment": {
-    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "checkedAt": "2026-12-02T15:45:13.550Z",
     "articles": [],
     "caution": false,
     "probabilitiesAdjusted": false,
@@ -6923,6 +6983,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879217",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:45:12.421Z",
+     "provider": "DraftKings",
+     "homeOdds": 2.4,
+     "drawOdds": 3.75,
+     "awayOdds": 2.75,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879217",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -6951,7 +7021,7 @@
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    },
    "latestNewsAssessment": {
-    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "checkedAt": "2026-12-02T15:45:13.550Z",
     "articles": [
      {
       "headline": "Leny Yoro red card against Liverpool was correct - Key Match Incidents panel",
@@ -7158,6 +7228,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879223",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:45:12.647Z",
+     "provider": "DraftKings",
+     "homeOdds": 2.15,
+     "drawOdds": 3.5,
+     "awayOdds": 3.3,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879223",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -7186,7 +7266,7 @@
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    },
    "latestNewsAssessment": {
-    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "checkedAt": "2026-12-02T15:45:13.550Z",
     "articles": [],
     "caution": false,
     "probabilitiesAdjusted": false,
@@ -7386,6 +7466,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882698",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:45:12.880Z",
+     "provider": "DraftKings",
+     "homeOdds": 6,
+     "drawOdds": 5.5,
+     "awayOdds": 1.425531914893617,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882698",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -7414,7 +7504,7 @@
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    },
    "latestNewsAssessment": {
-    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "checkedAt": "2026-12-02T15:45:13.550Z",
     "articles": [
      {
       "headline": "Jude Bellingham one-game ban upheld, appeal rejected",
@@ -7636,6 +7726,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882700",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:45:13.437Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.4,
+     "drawOdds": 5.5,
+     "awayOdds": 6.5,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882700",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -7664,7 +7764,7 @@
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    },
    "latestNewsAssessment": {
-    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "checkedAt": "2026-12-02T15:45:13.550Z",
     "articles": [
      {
       "headline": "How Raphinha made Barcelona fans forget about Atlético Madrid's Julián Álvarez",
@@ -7734,7 +7834,7 @@
   "enabled": true,
   "mode": "GitHub Actions, plain program, no AI",
   "selectTime": "first run after 07:00 Europe/Athens",
-  "lastRunAt": "2026-12-02T15:43:10.444Z",
+  "lastRunAt": "2026-12-02T15:45:13.550Z",
   "lastPhase": "results",
   "lastSelectDay": "2026-12-02",
   "note": "At the first run after 07:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results."
@@ -7947,7 +8047,7 @@
   }
  ],
  "liveRefresh": {
-  "checkedAt": "2026-12-02T15:43:10.444Z",
+  "checkedAt": "2026-12-02T15:45:13.550Z",
   "status": "success",
   "errors": [],
   "storage": "this device",
