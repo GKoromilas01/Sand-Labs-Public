@@ -32,12 +32,12 @@ function guard(before, after) {
   for (const t of tickets(before)) if (!newTickets.has(t.id) || !same(t.bets, newTickets.get(t.id).bets)) throw new Error('Refusing to alter paper ticket ' + t.id);
 }
 
-// Daily selection happens at 12:00 Athens time. Hourly runs in between only check results for matches already recorded.
+// Daily selection happens at the first run after 07:00 Athens time (GitHub often delays or skips scheduled runs, so waiting for 12:00 lost most of the day's matches). Hourly runs in between only check results for matches already recorded.
 const athens = d => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(x => [x.type, x.value])); return { day: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour) }; };
 function phaseFor(before, now, forced) {
   if (forced) return forced;
   const t = athens(now);
-  return t.hour >= 12 && before.automation?.lastSelectDay !== t.day ? 'select' : 'results';
+  return t.hour >= 7 && before.automation?.lastSelectDay !== t.day ? 'select' : 'results';
 }
 
 async function main() {
@@ -55,9 +55,9 @@ async function main() {
     data.entries = data.entries.filter(e => known.has(e.id));
     data.paperTicket = before.paperTicket; data.paperExperiments = before.paperExperiments; data.paperDayStatus = before.paperDayStatus;
   }
-  data.automation = { enabled: true, mode: 'GitHub Actions, plain program, no AI', selectTime: '12:00 Europe/Athens', lastRunAt: now.toISOString(), lastPhase: phase,
+  data.automation = { enabled: true, mode: 'GitHub Actions, plain program, no AI', selectTime: 'first run after 07:00 Europe/Athens', lastRunAt: now.toISOString(), lastPhase: phase,
     lastSelectDay: phase === 'select' ? day : before.automation?.lastSelectDay || null,
-    note: 'At 12:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results.' };
+    note: 'At the first run after 07:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results.' };
   guard(before, data);
   Ledger.validate(JSON.parse(JSON.stringify(data)));
   const changed = !same(strip(before), strip(data)) || before.automation?.enabled !== true;
