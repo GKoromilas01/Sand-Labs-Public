@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "0.7",
- "updatedAt": "2026-12-02T15:40:29.622Z",
+ "updatedAt": "2026-12-02T15:43:10.444Z",
  "timezone": "Europe/Athens",
  "notice": "On-demand data: refresh occurs only while this app is opened or when you press Refresh. Saved on this device; the shared published record and private SQLite are separate. No scheduled collection, AI news interpretation or real betting. Eligible pre-match headlines are screened for team-news uncertainty; probabilities are not adjusted by keyword matches.",
  "entries": [
@@ -5518,6 +5518,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879218",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:40:29.179Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.6666666666666665,
+     "drawOdds": 4.1,
+     "awayOdds": 4.9,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879218",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -5544,6 +5554,14 @@
     "recordedAt": "2026-12-02T15:40:29.622Z",
     "pick": "away",
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   },
+   "latestNewsAssessment": {
+    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
    }
   },
   {
@@ -5735,6 +5753,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879219",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:40:29.209Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.303030303030303,
+     "drawOdds": 5.75,
+     "awayOdds": 10,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879219",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -5761,6 +5789,29 @@
     "recordedAt": "2026-12-02T15:40:29.622Z",
     "pick": "home",
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   },
+   "latestNewsAssessment": {
+    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "articles": [
+     {
+      "headline": "Transfer rumors, news: Bayern Munich move for Liverpool winger Rio Ngumoha",
+      "description": "Bayern Munich are working on a move for Liverpool winger Rio Ngumoha. Transfer Talk has the latest.",
+      "published": "2026-12-02T14:45:39Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50661558/transfer-rumors-news-bayern-munich-liverpool-rio-ngumoha",
+      "caution": false
+     },
+     {
+      "headline": "Leny Yoro red card against Liverpool was correct - Key Match Incidents panel",
+      "description": "Referee Sam Barrott made the correct call in sending off Manchester United defender Leny Yoro against Liverpool, according to an expert panel.",
+      "published": "2026-12-02T11:45:29Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50663028/leny-yoro-man-united-red-card-liverpool-kmi-refereeing",
+      "caution": false
+     }
+    ],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
    }
   },
   {
@@ -5937,6 +5988,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879220",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:40:29.265Z",
+     "provider": "DraftKings",
+     "homeOdds": 4,
+     "drawOdds": 3.5,
+     "awayOdds": 1.9523809523809523,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879220",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -5963,6 +6024,14 @@
     "recordedAt": "2026-12-02T15:40:29.622Z",
     "pick": "home",
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   },
+   "latestNewsAssessment": {
+    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
    }
   },
   {
@@ -6139,6 +6208,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879222",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:40:29.310Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.625,
+     "drawOdds": 4.3,
+     "awayOdds": 5,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879222",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -6165,6 +6244,14 @@
     "recordedAt": "2026-12-02T15:40:29.622Z",
     "pick": "home",
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   },
+   "latestNewsAssessment": {
+    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
    }
   },
   {
@@ -6356,6 +6443,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878750",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:40:29.343Z",
+     "provider": "DraftKings",
+     "homeOdds": 3.75,
+     "drawOdds": 3.6,
+     "awayOdds": 2,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878750",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -6382,6 +6479,29 @@
     "recordedAt": "2026-12-02T15:40:29.622Z",
     "pick": "home",
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   },
+   "latestNewsAssessment": {
+    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "articles": [
+     {
+      "headline": "Roberto De Zerbi: North London derby won't distract Tottenham from Fulham test",
+      "description": "Roberto De Zerbi has promised Tottenham will not allow the upcoming north London derby with Arsenal to distract them from Thursday's visit of Fulham.",
+      "published": "2026-12-02T13:45:57Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50663771/tottenham-fulham-arsenal-north-london-derby-de-zerbi",
+      "caution": false
+     },
+     {
+      "headline": "Jamie Carragher criticises Bruno Guimarães: 'It's all an act!'",
+      "description": "Jamie Carragher has questioned the authenticity of Arsenal midfielder Bruno Guimarães' celebrations and has criticised his interactions with the Gunners crowd.",
+      "published": "2026-12-02T10:48:53Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50662698/bruno-guimaraes-arsenal-jamie-carragher-criticism",
+      "caution": false
+     }
+    ],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
    }
   },
   {
@@ -6558,6 +6678,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878751",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:40:29.374Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.9523809523809523,
+     "drawOdds": 3.7,
+     "awayOdds": 3.8,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878751",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -6584,6 +6714,14 @@
     "recordedAt": "2026-12-02T15:40:29.622Z",
     "pick": "home",
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   },
+   "latestNewsAssessment": {
+    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
    }
   },
   {
@@ -6775,6 +6913,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879217",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:40:29.420Z",
+     "provider": "DraftKings",
+     "homeOdds": 2.4,
+     "drawOdds": 3.75,
+     "awayOdds": 2.75,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879217",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -6801,6 +6949,29 @@
     "recordedAt": "2026-12-02T15:40:29.622Z",
     "pick": "home",
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   },
+   "latestNewsAssessment": {
+    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "articles": [
+     {
+      "headline": "Leny Yoro red card against Liverpool was correct - Key Match Incidents panel",
+      "description": "Referee Sam Barrott made the correct call in sending off Manchester United defender Leny Yoro against Liverpool, according to an expert panel.",
+      "published": "2026-12-02T11:45:29Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50663028/leny-yoro-man-united-red-card-liverpool-kmi-refereeing",
+      "caution": false
+     },
+     {
+      "headline": "Squad market value: Manchester United are Europe's most underperforming team",
+      "description": "When it comes to identifying Europe's most underperforming team according to their transfer market value in 2026-27, Man United are currently in a class of their own.",
+      "published": "2026-12-02T09:30:00Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50661820/transfer-squad-market-value-manchester-united-worst-europe",
+      "caution": false
+     }
+    ],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
    }
   },
   {
@@ -6977,6 +7148,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879223",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:40:29.454Z",
+     "provider": "DraftKings",
+     "homeOdds": 2.15,
+     "drawOdds": 3.5,
+     "awayOdds": 3.3,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879223",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -7003,6 +7184,14 @@
     "recordedAt": "2026-12-02T15:40:29.622Z",
     "pick": "home",
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   },
+   "latestNewsAssessment": {
+    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
    }
   },
   {
@@ -7187,6 +7376,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882698",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:40:29.485Z",
+     "provider": "DraftKings",
+     "homeOdds": 6,
+     "drawOdds": 5.5,
+     "awayOdds": 1.425531914893617,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882698",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -7213,6 +7412,22 @@
     "recordedAt": "2026-12-02T15:40:29.622Z",
     "pick": "away",
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   },
+   "latestNewsAssessment": {
+    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "articles": [
+     {
+      "headline": "Jude Bellingham one-game ban upheld, appeal rejected",
+      "description": "Real Madrid's appeal to have Jude Bellingham's one-game ban overturned ahead of the team's LaLiga game at Real Sociedad on Wednesday has been rejected by the Spanish football federation's appeals committee.",
+      "published": "2026-12-02T15:33:00Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50664658/jude-bellingham-real-madrid-red-card-ban-diving-alaves",
+      "caution": false
+     }
+    ],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
    }
   },
   {
@@ -7411,6 +7626,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882700",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-02T15:40:29.510Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.4,
+     "drawOdds": 5.5,
+     "awayOdds": 6.5,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882700",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -7437,6 +7662,36 @@
     "recordedAt": "2026-12-02T15:40:29.622Z",
     "pick": "home",
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   },
+   "latestNewsAssessment": {
+    "checkedAt": "2026-12-02T15:43:10.444Z",
+    "articles": [
+     {
+      "headline": "How Raphinha made Barcelona fans forget about Atlético Madrid's Julián Álvarez",
+      "description": "It's been three months since the transfer window closed, but Barcelona's failed attempt to sign Atlético Madrid's Julián Álvarez feels like ancient history.",
+      "published": "2026-12-02T15:21:32Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50661968/barcelona-atletico-madrid-raphinha-julian-alvarez",
+      "caution": false
+     },
+     {
+      "headline": "Frenkie de Jong injury a 'bitter pill to swallow' for Barcelona - Hansi Flick",
+      "description": "Barcelona coach Hansi Flick said it's a \"bitter pill to swallow\" after losing Frenkie de Jong for upcoming games against Atlético Madrid and Manchester City.",
+      "published": "2026-12-01T14:09:41Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50653722/frenkie-de-jong-injury-barcelona-team-news-updates",
+      "caution": true
+     },
+     {
+      "headline": "Pierre-Emerick Aubameyang won't apologise for celebrating against Barcelona",
+      "description": "Pierre-Emerick Aubameyang has explained why he celebrated his goal against former club Barcelona in Deportivo's 5-1 defeat to the LaLiga leaders on Sunday.",
+      "published": "2026-12-01T10:47:20Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50652416/aubameyang-barcelona-deportivo-goal-celebration-la-liga",
+      "caution": false
+     }
+    ],
+    "caution": true,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "Team-news uncertainty flagged: review before relying on this statistical pick."
    }
   }
  ],
@@ -7478,11 +7733,11 @@
  "automation": {
   "enabled": true,
   "mode": "GitHub Actions, plain program, no AI",
-  "selectTime": "12:00 Europe/Athens",
-  "lastRunAt": "2026-12-02T15:40:29.622Z",
-  "lastPhase": "select",
+  "selectTime": "first run after 07:00 Europe/Athens",
+  "lastRunAt": "2026-12-02T15:43:10.444Z",
+  "lastPhase": "results",
   "lastSelectDay": "2026-12-02",
-  "note": "At 12:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results."
+  "note": "At the first run after 07:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results."
  },
  "paperExperiments": [
   {
@@ -7692,7 +7947,7 @@
   }
  ],
  "liveRefresh": {
-  "checkedAt": "2026-12-02T15:40:29.622Z",
+  "checkedAt": "2026-12-02T15:43:10.444Z",
   "status": "success",
   "errors": [],
   "storage": "this device",
