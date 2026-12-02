@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "0.7",
- "updatedAt": "2026-12-01T19:15:51.697Z",
+ "updatedAt": "2026-12-02T15:40:29.622Z",
  "timezone": "Europe/Athens",
  "notice": "On-demand data: refresh occurs only while this app is opened or when you press Refresh. Saved on this device; the shared published record and private SQLite are separate. No scheduled collection, AI news interpretation or real betting. Eligible pre-match headlines are screened for team-news uncertainty; probabilities are not adjusted by keyword matches.",
  "entries": [
@@ -5152,7 +5152,7 @@
    "drawP": 0.28,
    "awayP": 0.2934243139792811,
    "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
-   "settled": false,
+   "settled": true,
    "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
    "researchSources": [
     {
@@ -5337,6 +5337,2106 @@
     "recordedAt": "2026-12-01T19:15:51.697Z",
     "pick": "home",
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   },
+   "hg": 2,
+   "ag": 0,
+   "outcome": "home",
+   "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261201",
+   "resultCheckedAt": "2026-12-02T15:40:29.622Z"
+  },
+  {
+   "id": "espn-eng.1-401879218",
+   "providerEventId": "401879218",
+   "day": "2026-12-02",
+   "league": "Premier League",
+   "home": "Manchester City",
+   "away": "Leeds United",
+   "kickoff": "2026-12-02T19:30Z",
+   "recordedAt": "2026-12-02T15:40:29.622Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879218",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879218",
+     "checkedAt": "2026-12-02T15:40:29.622Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Manchester City",
+      "teamId": "382",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 3,
+       "pointDifferential": 8,
+       "points": 23,
+       "ties": 2,
+       "wins": 7,
+       "rank": 2
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-04T20:00Z",
+        "opponent": "RB Leipzig",
+        "homeGoals": "2",
+        "awayGoals": "3",
+        "homeTeamId": "11420",
+        "awayTeamId": "382",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-07T17:30Z",
+        "opponent": "Nottingham Forest",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "393",
+        "awayTeamId": "382",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T12:30Z",
+        "opponent": "Fulham",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "382",
+        "awayTeamId": "370",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-24T20:00Z",
+        "opponent": "Napoli",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "382",
+        "awayTeamId": "114",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-29T16:30Z",
+        "opponent": "Arsenal",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "359",
+        "awayTeamId": "382",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Leeds United",
+      "teamId": "357",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 2,
+       "pointDifferential": 8,
+       "points": 20,
+       "ties": 5,
+       "wins": 5,
+       "rank": 7
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-25T16:30Z",
+        "opponent": "Sunderland",
+        "homeGoals": "0",
+        "awayGoals": "0",
+        "homeTeamId": "366",
+        "awayTeamId": "357",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-10-31T15:00Z",
+        "opponent": "AFC Bournemouth",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "349",
+        "awayTeamId": "357",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-07T12:30Z",
+        "opponent": "Tottenham Hotspur",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "357",
+        "awayTeamId": "367",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T15:00Z",
+        "opponent": "Chelsea",
+        "homeGoals": "1",
+        "awayGoals": "4",
+        "homeTeamId": "363",
+        "awayTeamId": "357",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-28T15:00Z",
+        "opponent": "Coventry City",
+        "homeGoals": "3",
+        "awayGoals": "0",
+        "homeTeamId": "357",
+        "awayTeamId": "388",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-02T15:40:29.179Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.6666666666666665,
+     "drawOdds": 4.1,
+     "awayOdds": 4.9,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879218",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.33046104491442824,
+    "drawP": 0.26241733938339196,
+    "awayP": 0.4071216157021799,
+    "mostLikelyScore": "1–1",
+    "scoreP": 0.12480856026725175,
+    "homeLambda": 1.2217500000000001,
+    "awayLambda": 1.38575,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 3,
+      "goalsFor": 4,
+      "goalsAgainst": 6
+     },
+     "away": {
+      "games": 5,
+      "goalsFor": 8,
+      "goalsAgainst": 3
+     }
+    },
+    "recordedAt": "2026-12-02T15:40:29.622Z",
+    "pick": "away",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
+  },
+  {
+   "id": "espn-eng.1-401879219",
+   "providerEventId": "401879219",
+   "day": "2026-12-02",
+   "league": "Premier League",
+   "home": "Liverpool",
+   "away": "Sunderland",
+   "kickoff": "2026-12-02T19:30Z",
+   "recordedAt": "2026-12-02T15:40:29.622Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879219",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879219",
+     "checkedAt": "2026-12-02T15:40:29.622Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Liverpool",
+      "teamId": "364",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 2,
+       "pointDifferential": 8,
+       "points": 22,
+       "ties": 4,
+       "wins": 6,
+       "rank": 4
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-04T17:45Z",
+        "opponent": "Fenerbahce",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "436",
+        "awayTeamId": "364",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-08T14:00Z",
+        "opponent": "Crystal Palace",
+        "homeGoals": "1",
+        "awayGoals": "3",
+        "homeTeamId": "384",
+        "awayTeamId": "364",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-22T16:30Z",
+        "opponent": "Manchester United",
+        "homeGoals": "4",
+        "awayGoals": "0",
+        "homeTeamId": "364",
+        "awayTeamId": "360",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-25T20:00Z",
+        "opponent": "Club Brugge",
+        "homeGoals": "0",
+        "awayGoals": "3",
+        "homeTeamId": "570",
+        "awayTeamId": "364",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-29T12:00Z",
+        "opponent": "Everton",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "368",
+        "awayTeamId": "364",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Sunderland",
+      "teamId": "366",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 7,
+       "pointDifferential": -11,
+       "points": 9,
+       "ties": 3,
+       "wins": 2,
+       "rank": 18
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-05T20:00Z",
+        "opponent": "Dinamo Zagreb",
+        "homeGoals": "0",
+        "awayGoals": "2",
+        "homeTeamId": "366",
+        "awayTeamId": "597",
+        "competition": "2026-27 UEFA Europa League"
+       },
+       {
+        "date": "2026-11-08T14:00Z",
+        "opponent": "Chelsea",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "366",
+        "awayTeamId": "363",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T15:00Z",
+        "opponent": "Aston Villa",
+        "homeGoals": "0",
+        "awayGoals": "0",
+        "homeTeamId": "362",
+        "awayTeamId": "366",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-26T20:00Z",
+        "opponent": "Jagiellonia Bialystok",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "366",
+        "awayTeamId": "11505",
+        "competition": "2026-27 UEFA Europa League"
+       },
+       {
+        "date": "2026-11-29T14:05Z",
+        "opponent": "Tottenham Hotspur",
+        "homeGoals": "0",
+        "awayGoals": "2",
+        "homeTeamId": "366",
+        "awayTeamId": "367",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "articles": [
+     {
+      "headline": "Transfer rumors, news: Bayern Munich move for Liverpool winger Rio Ngumoha",
+      "description": "Bayern Munich are working on a move for Liverpool winger Rio Ngumoha. Transfer Talk has the latest.",
+      "published": "2026-12-02T14:45:39Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50661558/transfer-rumors-news-bayern-munich-liverpool-rio-ngumoha",
+      "caution": false
+     },
+     {
+      "headline": "Leny Yoro red card against Liverpool was correct - Key Match Incidents panel",
+      "description": "Referee Sam Barrott made the correct call in sending off Manchester United defender Leny Yoro against Liverpool, according to an expert panel.",
+      "published": "2026-12-02T11:45:29Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50663028/leny-yoro-man-united-red-card-liverpool-kmi-refereeing",
+      "caution": false
+     }
+    ],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-02T15:40:29.209Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.303030303030303,
+     "drawOdds": 5.75,
+     "awayOdds": 10,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879219",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.5211363854314556,
+    "drawP": 0.25539095461224964,
+    "awayP": 0.22347265995629473,
+    "mostLikelyScore": "1–0",
+    "scoreP": 0.13099010864289903,
+    "homeLambda": 1.5525000000000002,
+    "awayLambda": 0.92,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 3,
+      "goalsFor": 8,
+      "goalsAgainst": 2
+     },
+     "away": {
+      "games": 3,
+      "goalsFor": 1,
+      "goalsAgainst": 2
+     }
+    },
+    "recordedAt": "2026-12-02T15:40:29.622Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
+  },
+  {
+   "id": "espn-eng.1-401879220",
+   "providerEventId": "401879220",
+   "day": "2026-12-02",
+   "league": "Premier League",
+   "home": "Hull City",
+   "away": "Nottingham Forest",
+   "kickoff": "2026-12-02T19:30Z",
+   "recordedAt": "2026-12-02T15:40:29.622Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879220",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879220",
+     "checkedAt": "2026-12-02T15:40:29.622Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Hull City",
+      "teamId": "306",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 3,
+       "pointDifferential": 3,
+       "points": 17,
+       "ties": 5,
+       "wins": 4,
+       "rank": 9
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-25T14:00Z",
+        "opponent": "Brentford",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "306",
+        "awayTeamId": "337",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-10-31T15:00Z",
+        "opponent": "Ipswich Town",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "306",
+        "awayTeamId": "373",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-07T15:00Z",
+        "opponent": "Arsenal",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "359",
+        "awayTeamId": "306",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-22T14:00Z",
+        "opponent": "Brighton & Hove Albion",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "306",
+        "awayTeamId": "331",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-29T14:05Z",
+        "opponent": "Crystal Palace",
+        "homeGoals": "2",
+        "awayGoals": "3",
+        "homeTeamId": "384",
+        "awayTeamId": "306",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Nottingham Forest",
+      "teamId": "393",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 6,
+       "pointDifferential": -5,
+       "points": 12,
+       "ties": 3,
+       "wins": 3,
+       "rank": 15
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-23T19:00Z",
+        "opponent": "Ipswich Town",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "373",
+        "awayTeamId": "393",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-10-31T15:00Z",
+        "opponent": "Brentford",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "337",
+        "awayTeamId": "393",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-07T17:30Z",
+        "opponent": "Manchester City",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "393",
+        "awayTeamId": "382",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T15:00Z",
+        "opponent": "AFC Bournemouth",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "349",
+        "awayTeamId": "393",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-27T20:00Z",
+        "opponent": "Chelsea",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "393",
+        "awayTeamId": "363",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-02T15:40:29.265Z",
+     "provider": "DraftKings",
+     "homeOdds": 4,
+     "drawOdds": 3.5,
+     "awayOdds": 1.9523809523809523,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879220",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.45901726362080786,
+    "drawP": 0.24984787112944445,
+    "awayP": 0.29113486524974774,
+    "mostLikelyScore": "1–1",
+    "scoreP": 0.11830458552638987,
+    "homeLambda": 1.566,
+    "awayLambda": 1.1960000000000002,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 5,
+      "goalsFor": 8,
+      "goalsAgainst": 6
+     },
+     "away": {
+      "games": 5,
+      "goalsFor": 7,
+      "goalsAgainst": 8
+     }
+    },
+    "recordedAt": "2026-12-02T15:40:29.622Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
+  },
+  {
+   "id": "espn-eng.1-401879222",
+   "providerEventId": "401879222",
+   "day": "2026-12-02",
+   "league": "Premier League",
+   "home": "Chelsea",
+   "away": "Crystal Palace",
+   "kickoff": "2026-12-02T19:30Z",
+   "recordedAt": "2026-12-02T15:40:29.622Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879222",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879222",
+     "checkedAt": "2026-12-02T15:40:29.622Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Chelsea",
+      "teamId": "363",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 6,
+       "pointDifferential": -1,
+       "points": 16,
+       "ties": 1,
+       "wins": 5,
+       "rank": 11
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-28T20:00Z",
+        "opponent": "Liverpool",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "364",
+        "awayTeamId": "363",
+        "competition": "2026-27 English Carabao Cup"
+       },
+       {
+        "date": "2026-10-31T12:30Z",
+        "opponent": "Manchester United",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "363",
+        "awayTeamId": "360",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-08T14:00Z",
+        "opponent": "Sunderland",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "366",
+        "awayTeamId": "363",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T15:00Z",
+        "opponent": "Leeds United",
+        "homeGoals": "1",
+        "awayGoals": "4",
+        "homeTeamId": "363",
+        "awayTeamId": "357",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-27T20:00Z",
+        "opponent": "Nottingham Forest",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "393",
+        "awayTeamId": "363",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Crystal Palace",
+      "teamId": "384",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 9,
+       "pointDifferential": -16,
+       "points": 7,
+       "ties": 1,
+       "wins": 2,
+       "rank": 20
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-05T17:45Z",
+        "opponent": "TSG Hoffenheim",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "384",
+        "awayTeamId": "7911",
+        "competition": "2026-27 UEFA Europa League"
+       },
+       {
+        "date": "2026-11-08T14:00Z",
+        "opponent": "Liverpool",
+        "homeGoals": "1",
+        "awayGoals": "3",
+        "homeTeamId": "384",
+        "awayTeamId": "364",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T15:00Z",
+        "opponent": "Coventry City",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "388",
+        "awayTeamId": "384",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-26T20:00Z",
+        "opponent": "Real Sociedad",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "384",
+        "awayTeamId": "89",
+        "competition": "2026-27 UEFA Europa League"
+       },
+       {
+        "date": "2026-11-29T14:05Z",
+        "opponent": "Hull City",
+        "homeGoals": "2",
+        "awayGoals": "3",
+        "homeTeamId": "384",
+        "awayTeamId": "306",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-02T15:40:29.310Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.625,
+     "drawOdds": 4.3,
+     "awayOdds": 5,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879222",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.45494167739097524,
+    "drawP": 0.2334160717282344,
+    "awayP": 0.31164225088079034,
+    "mostLikelyScore": "1–1",
+    "scoreP": 0.10553357059140434,
+    "homeLambda": 1.73625,
+    "awayLambda": 1.4023611111111112,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 4,
+      "goalsFor": 5,
+      "goalsAgainst": 8
+     },
+     "away": {
+      "games": 3,
+      "goalsFor": 5,
+      "goalsAgainst": 9
+     }
+    },
+    "recordedAt": "2026-12-02T15:40:29.622Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
+  },
+  {
+   "id": "espn-eng.1-401878750",
+   "providerEventId": "401878750",
+   "day": "2026-12-02",
+   "league": "Premier League",
+   "home": "Brentford",
+   "away": "Arsenal",
+   "kickoff": "2026-12-02T20:15Z",
+   "recordedAt": "2026-12-02T15:40:29.622Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878750",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878750",
+     "checkedAt": "2026-12-02T15:40:29.622Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Brentford",
+      "teamId": "337",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 2,
+       "pointDifferential": 13,
+       "points": 20,
+       "ties": 5,
+       "wins": 5,
+       "rank": 6
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-28T19:45Z",
+        "opponent": "Sunderland",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "366",
+        "awayTeamId": "337",
+        "competition": "2026-27 English Carabao Cup"
+       },
+       {
+        "date": "2026-10-31T15:00Z",
+        "opponent": "Nottingham Forest",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "337",
+        "awayTeamId": "393",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-08T14:00Z",
+        "opponent": "Brighton & Hove Albion",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "331",
+        "awayTeamId": "337",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-23T20:00Z",
+        "opponent": "Everton",
+        "homeGoals": "4",
+        "awayGoals": "0",
+        "homeTeamId": "337",
+        "awayTeamId": "368",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-28T15:00Z",
+        "opponent": "Manchester United",
+        "homeGoals": "0",
+        "awayGoals": "4",
+        "homeTeamId": "360",
+        "awayTeamId": "337",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Arsenal",
+      "teamId": "359",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 1,
+       "pointDifferential": 10,
+       "points": 29,
+       "ties": 2,
+       "wins": 9,
+       "rank": 1
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-04T20:00Z",
+        "opponent": "Slavia Prague",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "494",
+        "awayTeamId": "359",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-07T15:00Z",
+        "opponent": "Hull City",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "359",
+        "awayTeamId": "306",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T17:30Z",
+        "opponent": "Newcastle United",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "361",
+        "awayTeamId": "359",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-24T20:00Z",
+        "opponent": "Borussia Dortmund",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "359",
+        "awayTeamId": "124",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-29T16:30Z",
+        "opponent": "Manchester City",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "359",
+        "awayTeamId": "382",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "articles": [
+     {
+      "headline": "Roberto De Zerbi: North London derby won't distract Tottenham from Fulham test",
+      "description": "Roberto De Zerbi has promised Tottenham will not allow the upcoming north London derby with Arsenal to distract them from Thursday's visit of Fulham.",
+      "published": "2026-12-02T13:45:57Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50663771/tottenham-fulham-arsenal-north-london-derby-de-zerbi",
+      "caution": false
+     },
+     {
+      "headline": "Jamie Carragher criticises Bruno Guimarães: 'It's all an act!'",
+      "description": "Jamie Carragher has questioned the authenticity of Arsenal midfielder Bruno Guimarães' celebrations and has criticised his interactions with the Gunners crowd.",
+      "published": "2026-12-02T10:48:53Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50662698/bruno-guimaraes-arsenal-jamie-carragher-criticism",
+      "caution": false
+     }
+    ],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-02T15:40:29.343Z",
+     "provider": "DraftKings",
+     "homeOdds": 3.75,
+     "drawOdds": 3.6,
+     "awayOdds": 2,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878750",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.5147390656844261,
+    "drawP": 0.24025545371909868,
+    "awayP": 0.24500548059647528,
+    "mostLikelyScore": "1–1",
+    "scoreP": 0.11381699814372082,
+    "homeLambda": 1.69875,
+    "awayLambda": 1.0956944444444445,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 4,
+      "goalsFor": 10,
+      "goalsAgainst": 2
+     },
+     "away": {
+      "games": 3,
+      "goalsFor": 5,
+      "goalsAgainst": 4
+     }
+    },
+    "recordedAt": "2026-12-02T15:40:29.622Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
+  },
+  {
+   "id": "espn-eng.1-401878751",
+   "providerEventId": "401878751",
+   "day": "2026-12-02",
+   "league": "Premier League",
+   "home": "Aston Villa",
+   "away": "Everton",
+   "kickoff": "2026-12-02T20:15Z",
+   "recordedAt": "2026-12-02T15:40:29.622Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878751",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878751",
+     "checkedAt": "2026-12-02T15:40:29.622Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Aston Villa",
+      "teamId": "362",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 3,
+       "pointDifferential": -3,
+       "points": 15,
+       "ties": 6,
+       "wins": 3,
+       "rank": 13
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-03T20:00Z",
+        "opponent": "Barcelona",
+        "homeGoals": "3",
+        "awayGoals": "0",
+        "homeTeamId": "83",
+        "awayTeamId": "362",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-08T16:30Z",
+        "opponent": "Manchester United",
+        "homeGoals": "4",
+        "awayGoals": "4",
+        "homeTeamId": "360",
+        "awayTeamId": "362",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T15:00Z",
+        "opponent": "Sunderland",
+        "homeGoals": "0",
+        "awayGoals": "0",
+        "homeTeamId": "362",
+        "awayTeamId": "366",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-24T17:45Z",
+        "opponent": "Galatasaray",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "432",
+        "awayTeamId": "362",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-28T17:30Z",
+        "opponent": "Ipswich Town",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "373",
+        "awayTeamId": "362",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Everton",
+      "teamId": "368",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 3,
+       "pointDifferential": -2,
+       "points": 17,
+       "ties": 5,
+       "wins": 4,
+       "rank": 10
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-29T19:45Z",
+        "opponent": "Newcastle United",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "368",
+        "awayTeamId": "361",
+        "competition": "2026-27 English Carabao Cup"
+       },
+       {
+        "date": "2026-11-02T20:00Z",
+        "opponent": "Newcastle United",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "361",
+        "awayTeamId": "368",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-06T20:00Z",
+        "opponent": "Coventry City",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "368",
+        "awayTeamId": "388",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-23T20:00Z",
+        "opponent": "Brentford",
+        "homeGoals": "4",
+        "awayGoals": "0",
+        "homeTeamId": "337",
+        "awayTeamId": "368",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-29T12:00Z",
+        "opponent": "Liverpool",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "368",
+        "awayTeamId": "364",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-02T15:40:29.374Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.9523809523809523,
+     "drawOdds": 3.7,
+     "awayOdds": 3.8,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878751",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.4414509841719101,
+    "drawP": 0.24492632610801174,
+    "awayP": 0.313622689720078,
+    "mostLikelyScore": "1–1",
+    "scoreP": 0.11454185454716423,
+    "homeLambda": 1.59375,
+    "awayLambda": 1.3065277777777777,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 3,
+      "goalsFor": 6,
+      "goalsAgainst": 6
+     },
+     "away": {
+      "games": 4,
+      "goalsFor": 5,
+      "goalsAgainst": 6
+     }
+    },
+    "recordedAt": "2026-12-02T15:40:29.622Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
+  },
+  {
+   "id": "espn-eng.1-401879217",
+   "providerEventId": "401879217",
+   "day": "2026-12-02",
+   "league": "Premier League",
+   "home": "Newcastle United",
+   "away": "Manchester United",
+   "kickoff": "2026-12-02T20:15Z",
+   "recordedAt": "2026-12-02T15:40:29.622Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879217",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879217",
+     "checkedAt": "2026-12-02T15:40:29.622Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Newcastle United",
+      "teamId": "361",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 4,
+       "pointDifferential": -2,
+       "points": 16,
+       "ties": 4,
+       "wins": 4,
+       "rank": 12
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-29T19:45Z",
+        "opponent": "Everton",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "368",
+        "awayTeamId": "361",
+        "competition": "2026-27 English Carabao Cup"
+       },
+       {
+        "date": "2026-11-02T20:00Z",
+        "opponent": "Everton",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "361",
+        "awayTeamId": "368",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-07T15:00Z",
+        "opponent": "Fulham",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "370",
+        "awayTeamId": "361",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T17:30Z",
+        "opponent": "Arsenal",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "361",
+        "awayTeamId": "359",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-29T14:05Z",
+        "opponent": "Brighton & Hove Albion",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "331",
+        "awayTeamId": "361",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Manchester United",
+      "teamId": "360",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 6,
+       "pointDifferential": -13,
+       "points": 8,
+       "ties": 5,
+       "wins": 1,
+       "rank": 19
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-03T20:00Z",
+        "opponent": "AS Roma",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "360",
+        "awayTeamId": "104",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-08T16:30Z",
+        "opponent": "Aston Villa",
+        "homeGoals": "4",
+        "awayGoals": "4",
+        "homeTeamId": "360",
+        "awayTeamId": "362",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-22T16:30Z",
+        "opponent": "Liverpool",
+        "homeGoals": "4",
+        "awayGoals": "0",
+        "homeTeamId": "364",
+        "awayTeamId": "360",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-25T20:00Z",
+        "opponent": "Sporting CP",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "2250",
+        "awayTeamId": "360",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-28T15:00Z",
+        "opponent": "Brentford",
+        "homeGoals": "0",
+        "awayGoals": "4",
+        "homeTeamId": "360",
+        "awayTeamId": "337",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "articles": [
+     {
+      "headline": "Leny Yoro red card against Liverpool was correct - Key Match Incidents panel",
+      "description": "Referee Sam Barrott made the correct call in sending off Manchester United defender Leny Yoro against Liverpool, according to an expert panel.",
+      "published": "2026-12-02T11:45:29Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50663028/leny-yoro-man-united-red-card-liverpool-kmi-refereeing",
+      "caution": false
+     },
+     {
+      "headline": "Squad market value: Manchester United are Europe's most underperforming team",
+      "description": "When it comes to identifying Europe's most underperforming team according to their transfer market value in 2026-27, Man United are currently in a class of their own.",
+      "published": "2026-12-02T09:30:00Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50661820/transfer-squad-market-value-manchester-united-worst-europe",
+      "caution": false
+     }
+    ],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-02T15:40:29.420Z",
+     "provider": "DraftKings",
+     "homeOdds": 2.4,
+     "drawOdds": 3.75,
+     "awayOdds": 2.75,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879217",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.546110908150581,
+    "drawP": 0.22483497198595706,
+    "awayP": 0.2290541198634619,
+    "mostLikelyScore": "1–1",
+    "scoreP": 0.104646600836212,
+    "homeLambda": 1.8787500000000004,
+    "awayLambda": 1.1404166666666669,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 4,
+      "goalsFor": 4,
+      "goalsAgainst": 4
+     },
+     "away": {
+      "games": 3,
+      "goalsFor": 4,
+      "goalsAgainst": 12
+     }
+    },
+    "recordedAt": "2026-12-02T15:40:29.622Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
+  },
+  {
+   "id": "espn-eng.1-401879223",
+   "providerEventId": "401879223",
+   "day": "2026-12-02",
+   "league": "Premier League",
+   "home": "AFC Bournemouth",
+   "away": "Brighton & Hove Albion",
+   "kickoff": "2026-12-02T20:15Z",
+   "recordedAt": "2026-12-02T15:40:29.622Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879223",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879223",
+     "checkedAt": "2026-12-02T15:40:29.622Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "AFC Bournemouth",
+      "teamId": "349",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 3,
+       "pointDifferential": 5,
+       "points": 21,
+       "ties": 3,
+       "wins": 6,
+       "rank": 5
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-05T17:45Z",
+        "opponent": "Sparta Prague",
+        "homeGoals": "1",
+        "awayGoals": "3",
+        "homeTeamId": "433",
+        "awayTeamId": "349",
+        "competition": "2026-27 UEFA Europa League"
+       },
+       {
+        "date": "2026-11-08T14:00Z",
+        "opponent": "Ipswich Town",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "373",
+        "awayTeamId": "349",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T15:00Z",
+        "opponent": "Nottingham Forest",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "349",
+        "awayTeamId": "393",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-26T17:45Z",
+        "opponent": "Celta Vigo",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "85",
+        "awayTeamId": "349",
+        "competition": "2026-27 UEFA Europa League"
+       },
+       {
+        "date": "2026-11-29T14:05Z",
+        "opponent": "Fulham",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "370",
+        "awayTeamId": "349",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Brighton & Hove Albion",
+      "teamId": "331",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 4,
+       "pointDifferential": 16,
+       "points": 22,
+       "ties": 1,
+       "wins": 7,
+       "rank": 3
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-05T20:00Z",
+        "opponent": "Getafe",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "2922",
+        "awayTeamId": "331",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-08T14:00Z",
+        "opponent": "Brentford",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "331",
+        "awayTeamId": "337",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-22T14:00Z",
+        "opponent": "Hull City",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "306",
+        "awayTeamId": "331",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-26T17:45Z",
+        "opponent": "Universitatea Craiova",
+        "homeGoals": "4",
+        "awayGoals": "0",
+        "homeTeamId": "331",
+        "awayTeamId": "8089",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-29T14:05Z",
+        "opponent": "Newcastle United",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "331",
+        "awayTeamId": "361",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-02T15:40:29.454Z",
+     "provider": "DraftKings",
+     "homeOdds": 2.15,
+     "drawOdds": 3.5,
+     "awayOdds": 3.3,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879223",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.4894920701218843,
+    "drawP": 0.2617583103477677,
+    "awayP": 0.248749619530348,
+    "mostLikelyScore": "1–0",
+    "scoreP": 0.1265541210723886,
+    "homeLambda": 1.485,
+    "awayLambda": 0.9775,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 3,
+      "goalsFor": 6,
+      "goalsAgainst": 2
+     },
+     "away": {
+      "games": 3,
+      "goalsFor": 2,
+      "goalsAgainst": 3
+     }
+    },
+    "recordedAt": "2026-12-02T15:40:29.622Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
+  },
+  {
+   "id": "espn-esp.1-401882698",
+   "providerEventId": "401882698",
+   "day": "2026-12-02",
+   "league": "La Liga",
+   "home": "Real Sociedad",
+   "away": "Real Madrid",
+   "kickoff": "2026-12-02T18:00Z",
+   "recordedAt": "2026-12-02T15:40:29.622Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882698",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882698",
+     "checkedAt": "2026-12-02T15:40:29.622Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Real Sociedad",
+      "teamId": "89",
+      "table": {
+       "gamesPlayed": 14,
+       "losses": 6,
+       "pointDifferential": -2,
+       "points": 22,
+       "ties": 1,
+       "wins": 7,
+       "rank": 6
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-05T17:45Z",
+        "opponent": "Lyon",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "89",
+        "awayTeamId": "167",
+        "competition": "2026-27 UEFA Europa League"
+       },
+       {
+        "date": "2026-11-08T15:15Z",
+        "opponent": "Rayo Vallecano",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "89",
+        "awayTeamId": "101",
+        "competition": "2026-27 LALIGA"
+       },
+       {
+        "date": "2026-11-22T15:15Z",
+        "opponent": "Racing Santander",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "87",
+        "awayTeamId": "89",
+        "competition": "2026-27 LALIGA"
+       },
+       {
+        "date": "2026-11-26T20:00Z",
+        "opponent": "Crystal Palace",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "384",
+        "awayTeamId": "89",
+        "competition": "2026-27 UEFA Europa League"
+       },
+       {
+        "date": "2026-11-29T20:00Z",
+        "opponent": "Sevilla",
+        "homeGoals": "2",
+        "awayGoals": "4",
+        "homeTeamId": "89",
+        "awayTeamId": "243",
+        "competition": "2026-27 LALIGA"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Real Madrid",
+      "teamId": "86",
+      "table": {
+       "gamesPlayed": 14,
+       "losses": 3,
+       "pointDifferential": 21,
+       "points": 33,
+       "ties": 0,
+       "wins": 11,
+       "rank": 3
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-04T17:45Z",
+        "opponent": "AEK Athens",
+        "homeGoals": "2",
+        "awayGoals": "3",
+        "homeTeamId": "887",
+        "awayTeamId": "86",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-07T20:00Z",
+        "opponent": "Valencia",
+        "homeGoals": "0",
+        "awayGoals": "3",
+        "homeTeamId": "94",
+        "awayTeamId": "86",
+        "competition": "2026-27 LALIGA"
+       },
+       {
+        "date": "2026-11-21T20:00Z",
+        "opponent": "Celta Vigo",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "86",
+        "awayTeamId": "85",
+        "competition": "2026-27 LALIGA"
+       },
+       {
+        "date": "2026-11-24T20:00Z",
+        "opponent": "PSV Eindhoven",
+        "homeGoals": "5",
+        "awayGoals": "1",
+        "homeTeamId": "86",
+        "awayTeamId": "148",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-28T20:00Z",
+        "opponent": "Alavés",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "86",
+        "awayTeamId": "96",
+        "competition": "2026-27 LALIGA"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "articles": [
+     {
+      "headline": "Jude Bellingham one-game ban upheld, appeal rejected",
+      "description": "Real Madrid's appeal to have Jude Bellingham's one-game ban overturned ahead of the team's LaLiga game at Real Sociedad on Wednesday has been rejected by the Spanish football federation's appeals committee.",
+      "published": "2026-12-02T15:33:00Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50664658/jude-bellingham-real-madrid-red-card-ban-diving-alaves",
+      "caution": false
+     }
+    ],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-02T15:40:29.485Z",
+     "provider": "DraftKings",
+     "homeOdds": 6,
+     "drawOdds": 5.5,
+     "awayOdds": 1.425531914893617,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882698",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.359263505886685,
+    "drawP": 0.24694113709513096,
+    "awayP": 0.3937953570181841,
+    "mostLikelyScore": "1–1",
+    "scoreP": 0.11515467704786218,
+    "homeLambda": 1.4175,
+    "awayLambda": 1.495,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 3,
+      "goalsFor": 5,
+      "goalsAgainst": 7
+     },
+     "away": {
+      "games": 3,
+      "goalsFor": 6,
+      "goalsAgainst": 3
+     }
+    },
+    "recordedAt": "2026-12-02T15:40:29.622Z",
+    "pick": "away",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
+  },
+  {
+   "id": "espn-esp.1-401882700",
+   "providerEventId": "401882700",
+   "day": "2026-12-02",
+   "league": "La Liga",
+   "home": "Barcelona",
+   "away": "Atlético Madrid",
+   "kickoff": "2026-12-02T20:30Z",
+   "recordedAt": "2026-12-02T15:40:29.622Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882700",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882700",
+     "checkedAt": "2026-12-02T15:40:29.622Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Barcelona",
+      "teamId": "83",
+      "table": {
+       "gamesPlayed": 14,
+       "losses": 1,
+       "pointDifferential": 40,
+       "points": 39,
+       "ties": 0,
+       "wins": 13,
+       "rank": 1
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-03T20:00Z",
+        "opponent": "Aston Villa",
+        "homeGoals": "3",
+        "awayGoals": "0",
+        "homeTeamId": "83",
+        "awayTeamId": "362",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-08T20:00Z",
+        "opponent": "Atlético Madrid",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "1068",
+        "awayTeamId": "83",
+        "competition": "2026-27 LALIGA"
+       },
+       {
+        "date": "2026-11-22T13:00Z",
+        "opponent": "Villarreal",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "83",
+        "awayTeamId": "102",
+        "competition": "2026-27 LALIGA"
+       },
+       {
+        "date": "2026-11-25T17:45Z",
+        "opponent": "Sabah FK",
+        "homeGoals": "1",
+        "awayGoals": "4",
+        "homeTeamId": "21922",
+        "awayTeamId": "83",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-29T15:15Z",
+        "opponent": "Deportivo",
+        "homeGoals": "1",
+        "awayGoals": "5",
+        "homeTeamId": "90",
+        "awayTeamId": "83",
+        "competition": "2026-27 LALIGA"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Atlético Madrid",
+      "teamId": "1068",
+      "table": {
+       "gamesPlayed": 14,
+       "losses": 2,
+       "pointDifferential": 17,
+       "points": 34,
+       "ties": 1,
+       "wins": 11,
+       "rank": 2
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-03T20:00Z",
+        "opponent": "Bayern Munich",
+        "homeGoals": "0",
+        "awayGoals": "2",
+        "homeTeamId": "1068",
+        "awayTeamId": "132",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-08T20:00Z",
+        "opponent": "Barcelona",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "1068",
+        "awayTeamId": "83",
+        "competition": "2026-27 LALIGA"
+       },
+       {
+        "date": "2026-11-22T20:00Z",
+        "opponent": "Getafe",
+        "homeGoals": "0",
+        "awayGoals": "3",
+        "homeTeamId": "2922",
+        "awayTeamId": "1068",
+        "competition": "2026-27 LALIGA"
+       },
+       {
+        "date": "2026-11-25T20:00Z",
+        "opponent": "Viking FK",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "1068",
+        "awayTeamId": "510",
+        "competition": "2026-27 UEFA Champions League"
+       },
+       {
+        "date": "2026-11-28T17:30Z",
+        "opponent": "Elche",
+        "homeGoals": "2",
+        "awayGoals": "3",
+        "homeTeamId": "3751",
+        "awayTeamId": "1068",
+        "competition": "2026-27 LALIGA"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-02T15:40:29.622Z",
+    "articles": [
+     {
+      "headline": "How Raphinha made Barcelona fans forget about Atlético Madrid's Julián Álvarez",
+      "description": "It's been three months since the transfer window closed, but Barcelona's failed attempt to sign Atlético Madrid's Julián Álvarez feels like ancient history.",
+      "published": "2026-12-02T15:21:32Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50661968/barcelona-atletico-madrid-raphinha-julian-alvarez",
+      "caution": false
+     },
+     {
+      "headline": "Frenkie de Jong injury a 'bitter pill to swallow' for Barcelona - Hansi Flick",
+      "description": "Barcelona coach Hansi Flick said it's a \"bitter pill to swallow\" after losing Frenkie de Jong for upcoming games against Atlético Madrid and Manchester City.",
+      "published": "2026-12-01T14:09:41Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50653722/frenkie-de-jong-injury-barcelona-team-news-updates",
+      "caution": true
+     },
+     {
+      "headline": "Pierre-Emerick Aubameyang won't apologise for celebrating against Barcelona",
+      "description": "Pierre-Emerick Aubameyang has explained why he celebrated his goal against former club Barcelona in Deportivo's 5-1 defeat to the LaLiga leaders on Sunday.",
+      "published": "2026-12-01T10:47:20Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50652416/aubameyang-barcelona-deportivo-goal-celebration-la-liga",
+      "caution": false
+     }
+    ],
+    "caution": true,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "Team-news uncertainty flagged: review before relying on this statistical pick."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-02T15:40:29.510Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.4,
+     "drawOdds": 5.5,
+     "awayOdds": 6.5,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882700",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.47964702893375194,
+    "drawP": 0.22832048797652355,
+    "awayP": 0.29203248308972446,
+    "mostLikelyScore": "1–1",
+    "scoreP": 0.10226300376800675,
+    "homeLambda": 1.8225000000000002,
+    "awayLambda": 1.3800000000000001,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 3,
+      "goalsFor": 10,
+      "goalsAgainst": 4
+     },
+     "away": {
+      "games": 3,
+      "goalsFor": 7,
+      "goalsAgainst": 4
+     }
+    },
+    "recordedAt": "2026-12-02T15:40:29.622Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    }
   }
  ],
@@ -5379,9 +7479,9 @@
   "enabled": true,
   "mode": "GitHub Actions, plain program, no AI",
   "selectTime": "12:00 Europe/Athens",
-  "lastRunAt": "2026-12-01T19:15:51.697Z",
+  "lastRunAt": "2026-12-02T15:40:29.622Z",
   "lastPhase": "select",
-  "lastSelectDay": "2026-12-01",
+  "lastSelectDay": "2026-12-02",
   "note": "At 12:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results."
  },
  "paperExperiments": [
@@ -5501,6 +7601,47 @@
     }
    ],
    "notes": "Two singles. Unvalidated small-model price hypothesis ranked by estimated probability × odds − 1; probabilities are not calibrated. No verified team-news adjustment, fees, taxes or real wagers."
+  },
+  {
+   "id": "paper-auto-2026-12-02",
+   "day": "2026-12-02",
+   "label": "Daily EUR10 paper experiment",
+   "currency": "EUR",
+   "budget": 10,
+   "recordedAt": "2026-12-02T15:40:29.622Z",
+   "mode": "hypothetical only",
+   "market": "90-minute home/draw/away; added time included, no extra time or penalties; void returns stake",
+   "bets": [
+    {
+     "matchId": "espn-eng.1-401879218",
+     "pick": "away",
+     "stake": 5,
+     "decimalOdds": 4.9,
+     "recordedAt": "2026-12-02T15:40:29.622Z",
+     "observedAt": "2026-12-02T15:40:29.179Z",
+     "provider": "DraftKings",
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879218",
+     "providerUpdatedAt": null,
+     "estimatedProbability": 0.4071216157021799,
+     "estimatedEdge": 0.9948959169406817,
+     "priceNote": "Observed source snapshot, not an executable or guaranteed price."
+    },
+    {
+     "matchId": "espn-eng.1-401878750",
+     "pick": "home",
+     "stake": 5,
+     "decimalOdds": 3.75,
+     "recordedAt": "2026-12-02T15:40:29.622Z",
+     "observedAt": "2026-12-02T15:40:29.343Z",
+     "provider": "DraftKings",
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878750",
+     "providerUpdatedAt": null,
+     "estimatedProbability": 0.5147390656844261,
+     "estimatedEdge": 0.9302714963165977,
+     "priceNote": "Observed source snapshot, not an executable or guaranteed price."
+    }
+   ],
+   "notes": "Two singles. Unvalidated small-model price hypothesis ranked by estimated probability × odds − 1; probabilities are not calibrated. No verified team-news adjustment, fees, taxes or real wagers."
   }
  ],
  "sourceForecasts": [
@@ -5551,7 +7692,7 @@
   }
  ],
  "liveRefresh": {
-  "checkedAt": "2026-12-01T19:15:51.697Z",
+  "checkedAt": "2026-12-02T15:40:29.622Z",
   "status": "success",
   "errors": [],
   "storage": "this device",
@@ -5559,9 +7700,10 @@
   "mode": "on-open/manual only"
  },
  "paperDayStatus": {
-  "day": "2026-12-01",
-  "status": "waiting",
-  "reason": "EUR10 remains unallocated: two eligible upcoming fixtures with fresh prices and positive unvalidated model hypotheses are required.",
+  "day": "2026-12-02",
+  "status": "recorded",
+  "reason": "Daily paper experiment frozen from two eligible price hypotheses.",
+  "ticketId": "paper-auto-2026-12-02",
   "budget": 10
  }
 }
