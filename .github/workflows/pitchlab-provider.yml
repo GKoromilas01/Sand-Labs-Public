@@ -4,9 +4,9 @@ name: Collect Pitch Lab provider data
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 * * * *'
-    - cron: '47 * * * *'
-    - cron: '5 5,6,7,8,9,10 * * *'
+    # Owner decision 2026-12-03: once a day at 03:00 Greek winter time (GMT+2) = 01:00 UTC. GitHub cron is UTC-only:
+    # during Greek summer time (GMT+3) this same trigger runs at 04:00 local time.
+    - cron: '0 1 * * *'
 permissions:
   contents: write
 concurrency:
