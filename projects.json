@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.47",
+  "pageVersion": "4.48",
   "updated": "2026-12-03",
   "projects": [
     {
@@ -198,13 +198,13 @@
       "mark": "PL",
       "tint": "#9DB7E8",
       "alias": "",
-      "what": "Daily EUR10 paper trials, dated experiments, match forecasts and measured results. Updated automatically every day at 12:00 GMT+2.",
+      "what": "Daily EUR10 paper trials, dated experiments, match forecasts and measured results. Daily selection from 07:00 GMT+2; history kept even when a day is missed.",
       "st": "dev",
       "stl": "Working prototype",
-      "version": "0.14.2",
+      "version": "0.14.3",
       "main": {
-        "t": "Pitch Lab 0.14.2",
-        "u": "apps/pitchlab/index.html?v=0.14.2&account=1&focus=1",
+        "t": "Pitch Lab 0.14.3",
+        "u": "apps/pitchlab/index.html?v=0.14.3&account=1&focus=1",
         "d": "30 Nov 2026",
         "label": "Open Pitch Lab"
       },
