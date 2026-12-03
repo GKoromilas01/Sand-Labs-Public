@@ -24,6 +24,8 @@ async function load(){if(busy)return;busy=true;el('refreshArchive').disabled=tru
  let fresh;
  if(window.PitchCloud?.available()&&window.SandOnline?.getUser())try{fresh=await PitchCloud.sync(data);sqlSaved=true;sqlRead=true;sqlError=''}catch(e){sqlError=e.message}
  if(!fresh)fresh=PitchPaper.ensureDaily(await PitchLive.refresh(data),{now:new Date()});
+ // The shared SQL service can lag behind (it only records days someone signs in). Never show less history than the published ledger holds.
+ fresh=(function(base,extra){const keys=new Set(base.entries.map(PitchLive.fixtureKey)),add=extra.entries.filter(p=>!keys.has(PitchLive.fixtureKey(p)));if(!add.length)return base;const merged=PitchLive.merge(base,{entries:add,paperTicket:extra.paperTicket,paperExperiments:extra.paperExperiments});const have=new Set((merged.sourceForecasts||[]).map(f=>f.id));merged.sourceForecasts=[...(merged.sourceForecasts||[]),...(extra.sourceForecasts||[]).filter(f=>!have.has(f.id))];return merged})(fresh,shared);
  // Keep independently observed device evidence even when the canonical service is behind.
  deviceCurrent=sqlSaved?PitchLive.merge(fresh,data):fresh;
  const serverByFixture=new Map(fresh.entries.map(p=>[PitchLive.fixtureKey(p),p]));
