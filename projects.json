@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.46",
+  "pageVersion": "4.47",
   "updated": "2026-12-03",
   "projects": [
     {
@@ -231,7 +231,7 @@
       "more": [],
       "next": "Real-3D world with animated workers, wild deer you can hunt (one click, three hits), work and building sounds, and a loading screen with a progress bar. Development build: saves are kept in your browser.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/sc.md",
-      "version": "0.83.17",
+      "version": "0.83.18",
       "category": "games"
     },
     {
