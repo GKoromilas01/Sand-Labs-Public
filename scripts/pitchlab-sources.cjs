@@ -23,7 +23,7 @@ function parseCsv(text) {
 async function main() {
   const now = arg('--now') ? new Date(arg('--now')) : new Date();
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
-  const text = csvPath ? fs.readFileSync(csvPath, 'utf8') : await (async () => { const r = await fetch('http://api.clubelo.com/Fixtures', { signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error('ClubElo HTTP ' + r.status); return r.text(); })();
+  const text = csvPath ? fs.readFileSync(csvPath, 'utf8') : await (async () => { const errs = []; for (const u of ['https://api.clubelo.com/Fixtures', 'http://api.clubelo.com/Fixtures', 'http://clubelo.com/Fixtures']) { try { const r = await fetch(u, { signal: AbortSignal.timeout(30000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; PitchLab/0.14; +https://gkoromilas01.github.io/Sand-Labs-Public/)' } }); if (!r.ok) { errs.push(u + ' HTTP ' + r.status); continue; } const t = await r.text(); if (/^\s*</.test(t)) { errs.push(u + ' returned HTML'); continue; } return t; } catch (e) { errs.push(u + ' ' + e.message + (e.cause ? ' (' + (e.cause.code || e.cause.message) + ')' : '')); } } throw new Error(errs.join('; ')); })();
   const rows = parseCsv(text);
   ledger.sourceForecasts ||= [];
   const have = new Set(ledger.sourceForecasts.map(f => f.providerId + '|' + f.matchId));
