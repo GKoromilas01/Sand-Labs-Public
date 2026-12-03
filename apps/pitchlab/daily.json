@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "0.7",
- "updatedAt": "2026-12-02T15:45:13.550Z",
+ "updatedAt": "2026-12-03T16:30:22.364Z",
  "timezone": "Europe/Athens",
  "notice": "On-demand data: refresh occurs only while this app is opened or when you press Refresh. Saved on this device; the shared published record and private SQLite are separate. No scheduled collection, AI news interpretation or real betting. Eligible pre-match headlines are screened for team-news uncertainty; probabilities are not adjusted by keyword matches.",
  "entries": [
@@ -7631,7 +7631,7 @@
    "drawP": 0.28,
    "awayP": 0.2934243139792811,
    "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
-   "settled": false,
+   "settled": true,
    "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
    "researchSources": [
     {
@@ -7844,7 +7844,12 @@
     "probabilitiesAdjusted": false,
     "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
     "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
-   }
+   },
+   "hg": 2,
+   "ag": 0,
+   "outcome": "home",
+   "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202",
+   "resultCheckedAt": "2026-12-03T16:30:22.364Z"
   },
   {
    "id": "espn-eng.1-401879219",
@@ -7861,7 +7866,7 @@
    "drawP": 0.28,
    "awayP": 0.2934243139792811,
    "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
-   "settled": false,
+   "settled": true,
    "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
    "researchSources": [
     {
@@ -8104,7 +8109,12 @@
     "probabilitiesAdjusted": false,
     "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
     "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
-   }
+   },
+   "hg": 2,
+   "ag": 1,
+   "outcome": "home",
+   "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202",
+   "resultCheckedAt": "2026-12-03T16:30:22.364Z"
   },
   {
    "id": "espn-eng.1-401879220",
@@ -8121,7 +8131,7 @@
    "drawP": 0.28,
    "awayP": 0.2934243139792811,
    "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
-   "settled": false,
+   "settled": true,
    "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
    "researchSources": [
     {
@@ -8334,7 +8344,12 @@
     "probabilitiesAdjusted": false,
     "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
     "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
-   }
+   },
+   "hg": 1,
+   "ag": 1,
+   "outcome": "draw",
+   "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202",
+   "resultCheckedAt": "2026-12-03T16:30:22.364Z"
   },
   {
    "id": "espn-eng.1-401879222",
@@ -8351,7 +8366,7 @@
    "drawP": 0.28,
    "awayP": 0.2934243139792811,
    "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
-   "settled": false,
+   "settled": true,
    "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
    "researchSources": [
     {
@@ -8564,7 +8579,12 @@
     "probabilitiesAdjusted": false,
     "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
     "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
-   }
+   },
+   "hg": 2,
+   "ag": 1,
+   "outcome": "home",
+   "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202",
+   "resultCheckedAt": "2026-12-03T16:30:22.364Z"
   },
   {
    "id": "espn-eng.1-401878750",
@@ -8581,7 +8601,7 @@
    "drawP": 0.28,
    "awayP": 0.2934243139792811,
    "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
-   "settled": false,
+   "settled": true,
    "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
    "researchSources": [
     {
@@ -8824,7 +8844,12 @@
     "probabilitiesAdjusted": false,
     "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
     "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
-   }
+   },
+   "hg": 1,
+   "ag": 1,
+   "outcome": "draw",
+   "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202",
+   "resultCheckedAt": "2026-12-03T16:30:22.364Z"
   },
   {
    "id": "espn-eng.1-401878751",
@@ -8841,7 +8866,7 @@
    "drawP": 0.28,
    "awayP": 0.2934243139792811,
    "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
-   "settled": false,
+   "settled": true,
    "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
    "researchSources": [
     {
@@ -9054,7 +9079,12 @@
     "probabilitiesAdjusted": false,
     "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
     "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
-   }
+   },
+   "hg": 2,
+   "ag": 1,
+   "outcome": "home",
+   "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202",
+   "resultCheckedAt": "2026-12-03T16:30:22.364Z"
   },
   {
    "id": "espn-eng.1-401879217",
@@ -9071,7 +9101,7 @@
    "drawP": 0.28,
    "awayP": 0.2934243139792811,
    "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
-   "settled": false,
+   "settled": true,
    "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
    "researchSources": [
     {
@@ -9314,7 +9344,12 @@
     "probabilitiesAdjusted": false,
     "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
     "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
-   }
+   },
+   "hg": 2,
+   "ag": 1,
+   "outcome": "home",
+   "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202",
+   "resultCheckedAt": "2026-12-03T16:30:22.364Z"
   },
   {
    "id": "espn-eng.1-401879223",
@@ -9331,7 +9366,7 @@
    "drawP": 0.28,
    "awayP": 0.2934243139792811,
    "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
-   "settled": false,
+   "settled": true,
    "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
    "researchSources": [
     {
@@ -9544,7 +9579,12 @@
     "probabilitiesAdjusted": false,
     "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
     "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
-   }
+   },
+   "hg": 0,
+   "ag": 0,
+   "outcome": "draw",
+   "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261202",
+   "resultCheckedAt": "2026-12-03T16:30:22.364Z"
   },
   {
    "id": "espn-esp.1-401882698",
@@ -9561,7 +9601,7 @@
    "drawP": 0.28,
    "awayP": 0.2934243139792811,
    "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
-   "settled": false,
+   "settled": true,
    "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
    "researchSources": [
     {
@@ -9790,7 +9830,12 @@
     "probabilitiesAdjusted": false,
     "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
     "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
-   }
+   },
+   "hg": 0,
+   "ag": 4,
+   "outcome": "away",
+   "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261202",
+   "resultCheckedAt": "2026-12-03T16:30:22.364Z"
   },
   {
    "id": "espn-esp.1-401882700",
@@ -9807,7 +9852,7 @@
    "drawP": 0.28,
    "awayP": 0.2934243139792811,
    "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
-   "settled": false,
+   "settled": true,
    "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
    "researchSources": [
     {
@@ -10064,6 +10109,213 @@
     "probabilitiesAdjusted": false,
     "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
     "predictionUse": "Team-news uncertainty flagged: review before relying on this statistical pick."
+   },
+   "hg": 2,
+   "ag": 1,
+   "outcome": "home",
+   "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261202",
+   "resultCheckedAt": "2026-12-03T16:30:22.364Z"
+  },
+  {
+   "id": "espn-eng.1-401878749",
+   "providerEventId": "401878749",
+   "day": "2026-12-03",
+   "league": "Premier League",
+   "home": "Tottenham Hotspur",
+   "away": "Fulham",
+   "kickoff": "2026-12-03T20:00Z",
+   "recordedAt": "2026-12-03T16:30:22.364Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878749",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878749",
+     "checkedAt": "2026-12-03T16:30:22.364Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-03T16:30:22.364Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Tottenham Hotspur",
+      "teamId": "367",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 4,
+       "pointDifferential": 3,
+       "points": 18,
+       "ties": 3,
+       "wins": 5,
+       "rank": 11
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-24T16:30Z",
+        "opponent": "Chelsea",
+        "homeGoals": "0",
+        "awayGoals": "2",
+        "homeTeamId": "363",
+        "awayTeamId": "367",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-10-31T17:30Z",
+        "opponent": "Crystal Palace",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "367",
+        "awayTeamId": "384",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-07T12:30Z",
+        "opponent": "Leeds United",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "357",
+        "awayTeamId": "367",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T15:00Z",
+        "opponent": "Ipswich Town",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "367",
+        "awayTeamId": "373",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-29T14:05Z",
+        "opponent": "Sunderland",
+        "homeGoals": "0",
+        "awayGoals": "2",
+        "homeTeamId": "366",
+        "awayTeamId": "367",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Fulham",
+      "teamId": "370",
+      "table": {
+       "gamesPlayed": 12,
+       "losses": 5,
+       "pointDifferential": -3,
+       "points": 11,
+       "ties": 5,
+       "wins": 2,
+       "rank": 17
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-28T19:45Z",
+        "opponent": "Crystal Palace",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "370",
+        "awayTeamId": "384",
+        "competition": "2026-27 English Carabao Cup"
+       },
+       {
+        "date": "2026-10-31T20:00Z",
+        "opponent": "Aston Villa",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "362",
+        "awayTeamId": "370",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-07T15:00Z",
+        "opponent": "Newcastle United",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "370",
+        "awayTeamId": "361",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-21T12:30Z",
+        "opponent": "Manchester City",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "382",
+        "awayTeamId": "370",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-11-29T14:05Z",
+        "opponent": "AFC Bournemouth",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "370",
+        "awayTeamId": "349",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-03T16:30:22.364Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-03T16:30:22.304Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.8,
+     "drawOdds": 3.75,
+     "awayOdds": 4.5,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878749",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.5101016142357655,
+    "drawP": 0.2644990418421669,
+    "awayP": 0.22539934392206756,
+    "mostLikelyScore": "1–0",
+    "scoreP": 0.13982473560352326,
+    "homeLambda": 1.473,
+    "awayLambda": 0.8816666666666667,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 5,
+      "goalsFor": 8,
+      "goalsAgainst": 1
+     },
+     "away": {
+      "games": 4,
+      "goalsFor": 4,
+      "goalsAgainst": 5
+     }
+    },
+    "recordedAt": "2026-12-03T16:30:22.364Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    }
   }
  ],
@@ -10106,9 +10358,9 @@
   "enabled": true,
   "mode": "GitHub Actions, plain program, no AI",
   "selectTime": "first run after 07:00 Europe/Athens",
-  "lastRunAt": "2026-12-02T15:45:13.550Z",
-  "lastPhase": "results",
-  "lastSelectDay": "2026-12-02",
+  "lastRunAt": "2026-12-03T16:30:22.364Z",
+  "lastPhase": "select",
+  "lastSelectDay": "2026-12-03",
   "note": "At the first run after 07:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results."
  },
  "paperExperiments": [
@@ -10360,7 +10612,7 @@
   }
  ],
  "liveRefresh": {
-  "checkedAt": "2026-12-02T15:45:13.550Z",
+  "checkedAt": "2026-12-03T16:30:22.364Z",
   "status": "success",
   "errors": [],
   "storage": "this device",
@@ -10368,10 +10620,9 @@
   "mode": "on-open/manual only"
  },
  "paperDayStatus": {
-  "day": "2026-12-02",
-  "status": "recorded",
-  "reason": "Daily paper experiment frozen from two eligible price hypotheses.",
-  "ticketId": "paper-auto-2026-12-02",
+  "day": "2026-12-03",
+  "status": "waiting",
+  "reason": "EUR10 remains unallocated: two eligible upcoming fixtures with fresh prices and positive unvalidated model hypotheses are required.",
   "budget": 10
  }
 }
