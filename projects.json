@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.48",
+  "pageVersion": "4.49",
   "updated": "2026-12-03",
   "projects": [
     {
@@ -198,7 +198,7 @@
       "mark": "PL",
       "tint": "#9DB7E8",
       "alias": "",
-      "what": "Daily EUR10 paper trials, dated experiments, match forecasts and measured results. Daily selection from 07:00 GMT+2; history kept even when a day is missed.",
+      "what": "Daily EUR10 paper trials, dated experiments, match forecasts and measured results. Daily selection from 03:00 GMT+2; history kept even when a day is missed.",
       "st": "dev",
       "stl": "Working prototype",
       "version": "0.14.3",
@@ -231,7 +231,7 @@
       "more": [],
       "next": "Real-3D world with animated workers, wild deer you can hunt (one click, three hits), work and building sounds, and a loading screen with a progress bar. Development build: saves are kept in your browser.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/sc.md",
-      "version": "0.83.18",
+      "version": "0.92.0",
       "category": "games"
     },
     {
