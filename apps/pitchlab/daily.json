@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "0.7",
- "updatedAt": "2026-12-03T16:42:53.594Z",
+ "updatedAt": "2026-12-03T16:46:01.591Z",
  "timezone": "Europe/Athens",
  "notice": "On-demand data: refresh occurs only while this app is opened or when you press Refresh. Saved on this device; the shared published record and private SQLite are separate. No scheduled collection, AI news interpretation or real betting. Eligible pre-match headlines are screened for team-news uncertainty; probabilities are not adjusted by keyword matches.",
  "entries": [
@@ -10310,6 +10310,16 @@
      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878749",
      "providerUpdatedAt": null,
      "note": "Observed snapshot only; no executable or closing-price claim."
+    },
+    {
+     "observedAt": "2026-12-03T16:46:01.530Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.8,
+     "drawOdds": 3.75,
+     "awayOdds": 4.5,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878749",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
     }
    ],
    "algorithmForecast": {
@@ -10338,7 +10348,7 @@
     "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
    },
    "latestNewsAssessment": {
-    "checkedAt": "2026-12-03T16:42:53.594Z",
+    "checkedAt": "2026-12-03T16:46:01.591Z",
     "articles": [],
     "caution": false,
     "probabilitiesAdjusted": false,
@@ -10386,7 +10396,7 @@
   "enabled": true,
   "mode": "GitHub Actions, plain program, no AI",
   "selectTime": "first run after 07:00 Europe/Athens",
-  "lastRunAt": "2026-12-03T16:42:53.594Z",
+  "lastRunAt": "2026-12-03T16:46:01.591Z",
   "lastPhase": "results",
   "lastSelectDay": "2026-12-03",
   "note": "At the first run after 07:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results."
@@ -10640,7 +10650,7 @@
   }
  ],
  "liveRefresh": {
-  "checkedAt": "2026-12-03T16:42:53.594Z",
+  "checkedAt": "2026-12-03T16:46:01.591Z",
   "status": "success",
   "errors": [],
   "storage": "this device",
