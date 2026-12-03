@@ -16,3 +16,6 @@ The account dialog styling now lives in apps/shared/account-ui.js (cache key aut
 
 ## Sand Labs 4.45 — Shattered Crowns 0.73.1 (30 Nov 2026)
 Game source 50a33d87c08bee575d50af95b5a9bfbc27b90595 (branch work/v073-3d, draft PR 96, not merged). Owner Meshy models for keep, longhouse and market join the real-3D layer. Opening/film captions share one italic serif style without a dark box; music pauses when the tab is hidden and continues from the same second. Pending: more building models, 6 new songs, v0.74 worlds and cultures.
+
+## Sand Labs 4.46 — Shattered Crowns 0.83.17 (3 Dec 2026)
+Owner asked to publish the latest game. apps/shattered-crowns/index.html wraps previews/shattered-crowns-0.83/ (a web build split from the single-file game: small index.html + data/glb.txt, people.txt, media.json, each <100 MB for GitHub). Split script: scripts/split-web.py in the Shattered-Crowns repo; owner ZIP stays single-file. Older game previews/zip removed from the tree (kept in Git history). Development build; saves are per browser. Hub keeps one Play button.
