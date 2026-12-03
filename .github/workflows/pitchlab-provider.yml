@@ -25,6 +25,9 @@ jobs:
         run: node scripts/pitchlab-provider-cache.cjs
       - name: Update shared ledger (picks, forecasts, news, results, paper ticket) - no AI
         run: node scripts/pitchlab-daily.cjs
+      - name: Add independent forecasts (ClubElo fixtures table) - no AI, skipped quietly if unavailable
+        continue-on-error: true
+        run: node scripts/pitchlab-sources.cjs
       - name: Rebuild history database from the ledger
         run: python3 scripts/pitchlab-history-db.py
       - name: Record snapshot, ledger and database
