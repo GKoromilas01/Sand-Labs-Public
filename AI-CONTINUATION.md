@@ -1,3 +1,6 @@
+# Latest Shattered Crowns candidate: 0.98, 4 December 2026
+Source checkpoint 62039aa is committed locally, not pushed while previous source CI runs. Public review branch packages the tested owner ZIP and updates the existing single Play route. No merge or live release claimed. See docs/shattered-crowns/v098-opening.md and CONTINUATION_V098_OPENING.md. Opening readability/first-paint cover only; approved sound retained. Further films/proverb busts remain future work. Other applications and schedules unchanged.
+
 # Sand Labs4.50 candidate now targets Shattered Crowns0.97
 Source4a27368 on gamePR98: work hits30%quieter plus camera-distance attenuation, reliable first order, resumed entry, obsolete2Dcamera yields and no pause overlay beneath cinematic fades. Seven focused patch/camera/audio checks and actual Chromium first-click/save/controls/film/near-far audio regressions passed. Narration/music/motions/renderer/media retained. Source pushed only after prior run completed/cancelled; new sourceCI pending, no selfmerge/deploy. Prepared publicPR92 remains not live until review/Pages.
 
