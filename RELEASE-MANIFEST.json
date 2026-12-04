@@ -9,8 +9,13 @@
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "bfc85eefc337261330b35a88c203e5b4bbfc41ffc3ae01e63b687507a9f0e214",
-      "bytes": 9663
+      "sha256": "e2d35c0749bfeca405768011edd98bd36a2f62bd0bc797427eef6e04d3d35ab7",
+      "bytes": 9701
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "439f511751bb427b2508bb6d974aee58eeb07f1eed57c180c1bfcce189974e06",
+      "bytes": 12727
     },
     {
       "path": "account-setup.html",
@@ -959,8 +964,8 @@
     },
     {
       "path": "docs/shattered-crowns/CONTINUATION_V099_FILMS_WISDOM.md",
-      "sha256": "8199660d286b133180b9232ddb3d5b5d4692ed93542d73383282aaf30ff4f7dd",
-      "bytes": 1445
+      "sha256": "0e7f88a0681324d85a6f48a8de00b619306ff705c2c4f7c67fb06ba9e8df2265",
+      "bytes": 1836
     },
     {
       "path": "docs/shattered-crowns/NARRATIVE_DIRECTION.md",

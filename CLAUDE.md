@@ -1,3 +1,5 @@
+> **Latest Shattered Crowns candidate:** [0.99 delivery/continuation](docs/shattered-crowns/CONTINUATION_V099_FILMS_WISDOM.md). Source/hub review branches uploaded; automatic offline ZIP distribution branch; no live merge claimed.
+
 ## Standing owner rule — latest version, one button only (28 November2026)
 Every Sand Labs app card has exactly one Play/Open button, with no version number in its label. It launches that app’s latest version; Shattered Crowns now launches0.70 directly. No extra preview/test/old-version/ZIP buttons on the hub. Future experimental builds are delivered to owner as ZIPs only; do not add public testing buttons or unsolicited trials. Keep12projects alphabetical. Preserve historical source in Git, not as visible alternate launches.
 
