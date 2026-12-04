@@ -1,3 +1,5 @@
+> **Latest correction:** [0.99.1 music/captions](docs/shattered-crowns/CONTINUATION_V0991_MUSIC_CAPTIONS.md),superseding0.99for owner testing. No merge/live claim.
+
 > **Latest Shattered Crowns candidate:** [0.99 delivery/continuation](docs/shattered-crowns/CONTINUATION_V099_FILMS_WISDOM.md). Source/hub review branches uploaded; automatic offline ZIP distribution branch; no live merge claimed.
 
 ## Standing owner rule — latest version, one button only (28 November2026)

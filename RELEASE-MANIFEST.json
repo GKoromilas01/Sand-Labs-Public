@@ -1,5 +1,5 @@
 {
-  "version": "4.51",
+  "version": "4.52",
   "date": "2026-12-04",
   "files": [
     {
@@ -9,13 +9,13 @@
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "e2d35c0749bfeca405768011edd98bd36a2f62bd0bc797427eef6e04d3d35ab7",
-      "bytes": 9701
+      "sha256": "2af756fed15704e74b593ec6d8fbecc3e5d6bbe36a3c472615f8357d957a0e52",
+      "bytes": 9959
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "439f511751bb427b2508bb6d974aee58eeb07f1eed57c180c1bfcce189974e06",
-      "bytes": 12727
+      "sha256": "0d48c75885b9488fbccd5b60906bbae27be7c60d86b6dc1d53b15607428750e4",
+      "bytes": 12892
     },
     {
       "path": "account-setup.html",
@@ -849,7 +849,7 @@
     },
     {
       "path": "apps/shattered-crowns/index.html",
-      "sha256": "c7bf6ebd86b89cf542f1c7da4c4f4ebeefbe0c4fc23c63222060d8a2563d16d9",
+      "sha256": "f471fb5217fec56b772e43a94204712d37c417892b7face29c75adfcf05f901d",
       "bytes": 1617
     },
     {
@@ -963,6 +963,11 @@
       "bytes": 991
     },
     {
+      "path": "docs/shattered-crowns/CONTINUATION_V0991_MUSIC_CAPTIONS.md",
+      "sha256": "a00816cda0cf40c605124284fe623ad8f0685e97ef98acc5f6229b6682e8f392",
+      "bytes": 1299
+    },
+    {
       "path": "docs/shattered-crowns/CONTINUATION_V099_FILMS_WISDOM.md",
       "sha256": "0e7f88a0681324d85a6f48a8de00b619306ff705c2c4f7c67fb06ba9e8df2265",
       "bytes": 1836
@@ -1029,8 +1034,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "9b2a7cc152b6091136b1999d2c09fb6bf51dc7a0648076503ea5cb61cd3933a7",
-      "bytes": 23068
+      "sha256": "6b0adb7fbdd25c08965cb19c11916962d6ab028c7118ef6d38e631a4e85f2ef9",
+      "bytes": 23058
     },
     {
       "path": "previews/shattered-crowns-0.68/index.html",
@@ -1084,8 +1089,8 @@
     },
     {
       "path": "previews/shattered-crowns-0.83/index.html",
-      "sha256": "e50b7eac2f656ea72f13da1c43bd40de919bf5e1c9276bf19265370ee85db699",
-      "bytes": 12770927
+      "sha256": "ba1055ef3b3a61533275b3371a75a94b1c0b23a69196bd1e4f73897fa936d2ce",
+      "bytes": 12771534
     },
     {
       "path": "previews/shattered-crowns-0.83/media/music/arab_al_qahira_vocal_3m.mp3",
@@ -1324,8 +1329,8 @@
     },
     {
       "path": "projects.json",
-      "sha256": "a6cfebd3c67b91a6fc999b8f1b8486689c55e134e51037c24cc17ae0b78d9f32",
-      "bytes": 10018
+      "sha256": "c39b4d63b29819d1658d59acd25ba923662b0fb96cf019fe05cd2882abdc2975",
+      "bytes": 10008
     },
     {
       "path": "scripts/pitchlab-daily.cjs",

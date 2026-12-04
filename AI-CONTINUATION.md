@@ -1,3 +1,5 @@
+> Latest correction: Sand Labs4.52 / Shattered Crowns0.99.1. Read [music/caption handoff](docs/shattered-crowns/CONTINUATION_V0991_MUSIC_CAPTIONS.md). Fix brancha1c59b9; offline ZIP route updated,online music path retained. Review candidate,not live merge.
+
 # Latest review candidate: Sand Labs4.51 / Shattered Crowns0.99
 Owner approved new films,coherent poetic captions and two-author illustrated proverb pilot. Game implementation38ada67; final verification/source publication status in docs/shattered-crowns/CONTINUATION_V099_FILMS_WISDOM.md. All other11projects and schedules unchanged; single Play route retained. No self-merge or live publication claimed. Full owner ZIP uses the isolated downloads/crowns-0.99-play branch automatic archive after release uploads returned Forbidden; no old music/films removed.
 
