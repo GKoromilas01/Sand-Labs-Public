@@ -1,7 +1,7 @@
 {
-  "version": "0.99.2",
-  "source": "e09d7c1",
-  "implementation": "e09d7c1",
+  "version": "0.99.3",
+  "source": "7cc225d",
+  "implementation": "7cc225d",
   "packaging": "offline folder; models/scripts/portraits inline; native audio/video local files; no XHR model files",
   "media_sha256": {
     "media/music/dawn.mp3": "e2c3666214de8a21d4af2deca76b4560d1132ff9edafd6ab8b1e33b6e9287e55",

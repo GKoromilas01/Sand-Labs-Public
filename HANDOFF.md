@@ -11,3 +11,6 @@ Sourcea1c59b9 on fix/v0991-music-captions. file:// recordings bypass MediaElemen
 
 ## Latest0.99.2 candidate
 Source e09d7c1, fix/v0992-cinematic-flow. Distribution downloads/crowns-0.99.2-play. Natural crossfades/3Dhandoff,work effects0.7,Sound panel,farm alignment,hunt/carry/spacing fixes. All21approved recordings before repeats; owner excludes Mystras. All46media hashes preserved. Real-city/flow/gameplay/Node checks passed. Remote CI and live merge not claimed. Optional King Lear theatre scene remains future,not implemented. Source continuation: docs/CONTINUATION_V0992_FLOW_AUDIO_WORK.md.
+
+##0.99.3latest
+Source7cc225d fix/v0993-music-loop. Owner requests fixed unified21-track order looping indefinitely,no shuffle/civilisation filter,Mystras excluded. Actual media position/ended drives transitions;native/WebAudio two-cycle tests and audible MP3 checks passed. All46media bytes preserved. No live merge. See source docs/CONTINUATION_V0993_MUSIC_LOOP.md.
