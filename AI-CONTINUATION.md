@@ -1,3 +1,5 @@
+> Latest: Sand Labs4.54 / Crowns0.99.3 [music-loop continuation](docs/shattered-crowns/CONTINUATION_V0993_MUSIC_LOOP.md). Source7cc225d;review candidate,not live merge.
+
 > Latest candidate: Sand Labs4.53 / Shattered Crowns0.99.2. [Continuation](docs/shattered-crowns/CONTINUATION_V0992_FLOW_AUDIO_WORK.md). Source e09d7c1; offline branch downloads/crowns-0.99.2-play. Review upload,not live merge.
 
 > Latest correction: Sand Labs4.52 / Shattered Crowns0.99.1. Read [music/caption handoff](docs/shattered-crowns/CONTINUATION_V0991_MUSIC_CAPTIONS.md). Fix brancha1c59b9; offline ZIP route updated,online music path retained. Review candidate,not live merge.
