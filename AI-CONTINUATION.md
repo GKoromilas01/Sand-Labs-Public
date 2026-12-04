@@ -1,3 +1,6 @@
+# Latest review candidate: Sand Labs4.51 / Shattered Crowns0.99
+Owner approved new films,coherent poetic captions and two-author illustrated proverb pilot. Game implementation38ada67; final verification/source publication status in docs/shattered-crowns/CONTINUATION_V099_FILMS_WISDOM.md. All other11projects and schedules unchanged; single Play route retained. No self-merge or live publication claimed. Full owner ZIP is a GitHub prerelease asset because it exceeds100MiB tracked-file limit; no old music/films removed.
+
 # Latest Shattered Crowns candidate: 0.98, 4 December 2026
 Source checkpoint 62039aa is committed locally, not pushed while previous source CI runs. Public review branch packages the tested owner ZIP and updates the existing single Play route. No merge or live release claimed. See docs/shattered-crowns/v098-opening.md and CONTINUATION_V098_OPENING.md. Opening readability/first-paint cover only; approved sound retained. Further films/proverb busts remain future work. Other applications and schedules unchanged.
 

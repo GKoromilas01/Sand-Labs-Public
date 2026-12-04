@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.50",
+  "pageVersion": "4.51",
   "updated": "2026-12-04",
   "projects": [
     {
@@ -223,15 +223,15 @@
       "st": "live",
       "stl": "Playable",
       "main": {
-        "t": "Shattered Crowns 0.98",
+        "t": "Shattered Crowns 0.99",
         "u": "apps/shattered-crowns/index.html?account=1&focus=1",
         "d": "4 Dec 2026",
         "label": "Play Shattered Crowns"
       },
       "more": [],
-      "next": "A more readable opening and a prepared settlement view. Approved sound and gameplay retained. Development build: saves are kept in your browser.",
+      "next": "The Oath of the Homeless: new story films, illustrated wisdom and source context. Development build: saves are kept in your browser.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/sc.md",
-      "version": "0.98.0",
+      "version": "0.99.0",
       "category": "games"
     },
     {
