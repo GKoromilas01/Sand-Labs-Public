@@ -1,6 +1,6 @@
 {
-  "version": "0.99.0",
-  "source": "1aecfba",
+  "version": "0.99.1",
+  "source": "a1c59b9",
   "implementation": "38ada67",
   "packaging": "offline folder; models/scripts/portraits inline; native audio/video local files; no XHR model files",
   "media_sha256": {
