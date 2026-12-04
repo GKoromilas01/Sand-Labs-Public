@@ -1,3 +1,8 @@
+# Sand Labs4.50 candidate now targets Shattered Crowns0.97
+Source4a27368 on gamePR98: work hits30%quieter plus camera-distance attenuation, reliable first order, resumed entry, obsolete2Dcamera yields and no pause overlay beneath cinematic fades. Seven focused patch/camera/audio checks and actual Chromium first-click/save/controls/film/near-far audio regressions passed. Narration/music/motions/renderer/media retained. Source pushed only after prior run completed/cancelled; new sourceCI pending, no selfmerge/deploy. Prepared publicPR92 remains not live until review/Pages.
+
+Owner gave a large future backlog; see docs/shattered-crowns/PLAYTEST_ROADMAP_2026-12-04.md. Implement gradually, not all in0.97. Future10/20minute illustrated proverbs,calendar,roads/wallblueprints,finiteKeepupgrades,services,anniversaries,caravanfilms,military andintrigue are NOTclaimed built. Lens filmmaking/Academy direction is a separate private handoff; do not rebuild Lens now. Owner mandates clear handoff for every app. No other11apps/schedules changed.
+
 # Sand Labs4.50 candidate now targets Shattered Crowns0.96
 Owner explicitly approved The Oath of the Homeless narrative and requested durable AI handoff: docs/shattered-crowns/NARRATIVE_DIRECTION.md is authoritative. All old17videos/22music payloads retained; one received funeral added. Local Chromium18film/city/camera/timer/control checks and focused tests passed. Complete ZIP includes narrative handoff. Source0.96 is committed locally; previous game sourceCI still running at last observation, so standing no-push-during-CI rule retained. No game push/cancellation/selfmerge. Public PR92 remains a prepared update, not live until owner/Claude merge and Pages verification. Other apps/schedules unchanged.
 
