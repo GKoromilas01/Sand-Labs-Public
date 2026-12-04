@@ -8,3 +8,6 @@ No self-merge/live deployment claimed. Previous release-asset uploads returned F
 
 ## 0.99.1 correction
 Sourcea1c59b9 on fix/v0991-music-captions. file:// recordings bypass MediaElementSource and use native audio with existing preferences/fades; online WebAudio unchanged. Real MP3 native-output fixture captured nonzero PCM and passed mute/volume/track checks; online path passed. Opening chapter labels clarified,beginning “Before the kingdom fell to strife.” All46media bytes unchanged. No new film or gameplay change. Current download branch downloads/crowns-0.99.1-play. Prior0.99branch retained. Not merged/live.
+
+## Latest0.99.2 candidate
+Source e09d7c1, fix/v0992-cinematic-flow. Distribution downloads/crowns-0.99.2-play. Natural crossfades/3Dhandoff,work effects0.7,Sound panel,farm alignment,hunt/carry/spacing fixes. All21approved recordings before repeats; owner excludes Mystras. All46media hashes preserved. Real-city/flow/gameplay/Node checks passed. Remote CI and live merge not claimed. Optional King Lear theatre scene remains future,not implemented. Source continuation: docs/CONTINUATION_V0992_FLOW_AUDIO_WORK.md.

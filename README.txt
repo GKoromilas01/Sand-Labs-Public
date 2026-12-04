@@ -1,9 +1,7 @@
-SHATTERED CROWNS0.99.1 — OWNER PREVIEW
+SHATTERED CROWNS 0.99.2 — OWNER PREVIEW
 
-1.Extract the complete ZIP folder.
-2.Open index.html in Chrome. Keep the media folder next to it.
-No installation or local server is needed.
+Extract the complete ZIP folder, then open index.html in Chrome. Keep media alongside.
 
-Includes all24films and22existing music tracks. Local-file music correction and clearer opening chronology. New story films,original poetic captions and illustrated Aristotle/Confucius wisdom cards. First proverb after10active minutes,then20. Existing gameplay/audio preserved.
+Natural intro durations and crossfades; first painted3D world handoff; work effects30% lower; one Sound panel; aligned farm choices; improved bow, carry and worker spacing. All21 approved recordings rotate before repeats; Mystras excluded. All24films preserved.
 
-Game sourcea1c59b9. Local targeted checks passed; remote CI/review remain separate. This distribution branch does not merge or deploy Sand Labs.
+Source e09d7c1. Targeted local checks passed. Review candidate; not a merged Sand Labs deployment.
