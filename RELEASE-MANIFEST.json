@@ -9,8 +9,8 @@
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "40d769e86d658a00bb119cf8420a8f196d05c248bfef9fb96fed98af931f677f",
-      "bytes": 6867
+      "sha256": "f27fb883060d294d92349fd4ab73bf8d7bed05cc540618ade893b5b41ce24782",
+      "bytes": 7579
     },
     {
       "path": "account-setup.html",
@@ -844,7 +844,7 @@
     },
     {
       "path": "apps/shattered-crowns/index.html",
-      "sha256": "9e559fb4cd84ac97d656534d7010ffee4e1747de0a384a9fc16f9d8d5ab32884",
+      "sha256": "dbac82020fef00b547fd994fa090f78c52e0cacdb7db39fc3751a71317f775f7",
       "bytes": 1617
     },
     {
@@ -953,9 +953,19 @@
       "bytes": 1058
     },
     {
+      "path": "docs/shattered-crowns/NARRATIVE_DIRECTION.md",
+      "sha256": "f13904587cc99cbae8941a91f3535263fe035cdcf3dfe6eb97f0124749e282d3",
+      "bytes": 5833
+    },
+    {
       "path": "downloads/Shattered-Crowns-0.95-Play.zip",
       "sha256": "b0cc2796735d48ae65cecc7cdf78784785e5d4921c23d80baeaa851745f996e8",
       "bytes": 102551227
+    },
+    {
+      "path": "downloads/Shattered-Crowns-0.96-Play.zip",
+      "sha256": "5ab8e3817b30804c36ef69819283bdf8d8636d52c51f9cb178f802d3ff1db1ec",
+      "bytes": 103553477
     },
     {
       "path": "downloads/shattered-crowns-0.70-play.zip",
@@ -963,9 +973,14 @@
       "bytes": 54590100
     },
     {
+      "path": "downloads/village-dawn-reference.png",
+      "sha256": "12f1f05be7882a96bfe32d58364d3806fdaa74e96db8f35a34d583284430af54",
+      "bytes": 513107
+    },
+    {
       "path": "index.html",
-      "sha256": "ee60eda66d2df7d029a7fb2f81d00deb2200ee90cbfeb41c2873b70084073170",
-      "bytes": 23051
+      "sha256": "bc7d990e3ad932e2b9bc98b017c1e09d60016aba0e501020d6b1c88477a26507",
+      "bytes": 23088
     },
     {
       "path": "previews/shattered-crowns-0.68/index.html",
@@ -1019,8 +1034,8 @@
     },
     {
       "path": "previews/shattered-crowns-0.83/index.html",
-      "sha256": "b8c83de06f411a9e58888a20dedb971f3f7c655dac6982ed436b92c5f140cc77",
-      "bytes": 12115583
+      "sha256": "865a394af3d87673f0a76972aa16f33e64d7c400edf270538ca2e8277c34979e",
+      "bytes": 12116085
     },
     {
       "path": "previews/shattered-crowns-0.83/media/music/arab_al_qahira_vocal_3m.mp3",
@@ -1153,6 +1168,11 @@
       "bytes": 621633
     },
     {
+      "path": "previews/shattered-crowns-0.83/media/video/funeral.webm",
+      "sha256": "63e73570e8f159fcf7d01f135a238e2e7c170aa6d980256cd5a14415be858c92",
+      "bytes": 990070
+    },
+    {
       "path": "previews/shattered-crowns-0.83/media/video/hill.webm",
       "sha256": "b65dd1596202a0481ccbe47201881720f1a31c92f0dce019c698f2b6b7f4a4d8",
       "bytes": 990692
@@ -1224,8 +1244,8 @@
     },
     {
       "path": "projects.json",
-      "sha256": "bdea9b813d73e5414b2af494bb4d9078099ea11a79438398227ab4fb253dc68e",
-      "bytes": 10001
+      "sha256": "305c19685750297e2248c6a2d62462eb0dd9b5888d64ecc1d5139d20edc1b20a",
+      "bytes": 10038
     },
     {
       "path": "scripts/pitchlab-daily.cjs",

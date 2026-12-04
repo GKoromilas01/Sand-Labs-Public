@@ -223,15 +223,15 @@
       "st": "live",
       "stl": "Playable",
       "main": {
-        "t": "Shattered Crowns 0.95",
+        "t": "Shattered Crowns 0.96",
         "u": "apps/shattered-crowns/index.html?account=1&focus=1",
         "d": "4 Dec 2026",
         "label": "Play Shattered Crowns"
       },
       "more": [],
-      "next": "Colored workers, varied harvest motions and optional Light mode. Development build: saves are kept in your browser.",
+      "next": "The Oath of the Homeless: poetic cinematic story, colored workers, steadier camera and shorter hunts. Development build: saves are kept in your browser.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/sc.md",
-      "version": "0.95.0",
+      "version": "0.96.0",
       "category": "games"
     },
     {
