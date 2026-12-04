@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.49",
-  "updated": "2026-12-03",
+  "pageVersion": "4.50",
+  "updated": "2026-12-04",
   "projects": [
     {
       "id": "dd",
@@ -223,15 +223,15 @@
       "st": "live",
       "stl": "Playable",
       "main": {
-        "t": "Shattered Crowns0.83",
+        "t": "Shattered Crowns 0.95",
         "u": "apps/shattered-crowns/index.html?account=1&focus=1",
-        "d": "3 Dec 2026",
+        "d": "4 Dec 2026",
         "label": "Play Shattered Crowns"
       },
       "more": [],
-      "next": "Real-3D world with animated workers, wild deer you can hunt (one click, three hits), work and building sounds, and a loading screen with a progress bar. Development build: saves are kept in your browser.",
+      "next": "Colored workers, varied harvest motions and optional Light mode. Development build: saves are kept in your browser.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/sc.md",
-      "version": "0.92.0",
+      "version": "0.95.0",
       "category": "games"
     },
     {

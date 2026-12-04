@@ -1,6 +1,6 @@
 {
-  "version": "4.43",
-  "date": "2026-11-30",
+  "version": "4.50",
+  "date": "2026-12-04",
   "files": [
     {
       "path": ".github/workflows/pitchlab-provider.yml",
@@ -9,8 +9,8 @@
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "4e580fe348babbf46493692c29bd6bf49ff876dbeb0f69fa186d26e1238f6560",
-      "bytes": 2002
+      "sha256": "40d769e86d658a00bb119cf8420a8f196d05c248bfef9fb96fed98af931f677f",
+      "bytes": 6867
     },
     {
       "path": "account-setup.html",
@@ -844,7 +844,7 @@
     },
     {
       "path": "apps/shattered-crowns/index.html",
-      "sha256": "8b70be33fda858d8a6ec5e847e4eb4e83e47b3121a969551becc8d9d8682c479",
+      "sha256": "9e559fb4cd84ac97d656534d7010ffee4e1747de0a384a9fc16f9d8d5ab32884",
       "bytes": 1617
     },
     {
@@ -953,14 +953,19 @@
       "bytes": 1058
     },
     {
+      "path": "downloads/Shattered-Crowns-0.95-Play.zip",
+      "sha256": "b0cc2796735d48ae65cecc7cdf78784785e5d4921c23d80baeaa851745f996e8",
+      "bytes": 102551227
+    },
+    {
       "path": "downloads/shattered-crowns-0.70-play.zip",
       "sha256": "6c4e8f2cd4e3df6445efa40071bf30e22aa6d34bbaf217a05fa66fa19739f915",
       "bytes": 54590100
     },
     {
       "path": "index.html",
-      "sha256": "7b6791181ec76692a41bcc7ed37f1b9eef95a48d3cd0c79930027f6353a67274",
-      "bytes": 23047
+      "sha256": "ee60eda66d2df7d029a7fb2f81d00deb2200ee90cbfeb41c2873b70084073170",
+      "bytes": 23051
     },
     {
       "path": "previews/shattered-crowns-0.68/index.html",
@@ -1003,9 +1008,224 @@
       "bytes": 157
     },
     {
+      "path": "previews/shattered-crowns-0.83/data/glb.txt",
+      "sha256": "9583ea9e670123c01653887c7b36e3887613cd92b0c8bd557494a06a1b1cd9bf",
+      "bytes": 35608821
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/data/people.txt",
+      "sha256": "3a0e5f3cc9921b7be912918ad846f729a507184147dd11f0702edb61bbc92650",
+      "bytes": 20448088
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/index.html",
+      "sha256": "b8c83de06f411a9e58888a20dedb971f3f7c655dac6982ed436b92c5f140cc77",
+      "bytes": 12115583
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/arab_al_qahira_vocal_3m.mp3",
+      "sha256": "060188546be33a34848824eb70a0b1498f4b008e96d25b3a71aad59d80cb3625",
+      "bytes": 2902671
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/byzantine.mp3",
+      "sha256": "fcb4e661c10089728f7e3463b64ac850ac01c1986961b5aed052187387952372",
+      "bytes": 2880618
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/celtic.mp3",
+      "sha256": "af51708b126fb353c5a0f18692c086c2870fa0d2d73b356bdc6fca20a4a0ee26",
+      "bytes": 2880618
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/chinese_lijiang_vocal_3m.mp3",
+      "sha256": "7b57b7c9ea4a799e36e5f5ce669cbf82e6696077dd95eeb6b7d4d914b11057c7",
+      "bytes": 2901835
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/crown.mp3",
+      "sha256": "2fa40e9784d07fb156bb9376d0747d1c4b9a2203aea6fd47ed929323fb9dbcd8",
+      "bytes": 1922238
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/crown_anthem_i.mp3",
+      "sha256": "4a54bf336d825337b08ba4a2b3d981338fd4668d89d088c66458c1cdea363b3c",
+      "bytes": 1920566
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/crown_anthem_ii.mp3",
+      "sha256": "d549f0e21b0d1ef88647dda5eea5218e066798033deb0f2a1b0587e1138b2893",
+      "bytes": 1919730
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/dawn.mp3",
+      "sha256": "e2c3666214de8a21d4af2deca76b4560d1132ff9edafd6ab8b1e33b6e9287e55",
+      "bytes": 960514
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/greek.mp3",
+      "sha256": "9e16da69b2acaa451b35108969b851979ae0c60931297d24eaba6859035ed23e",
+      "bytes": 2879782
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/greek_byzantine_hall_instrumental_2m.mp3",
+      "sha256": "b300461170c57c50420baa74e021a826fad14ca5008498ad3e12c0aa7be921a7",
+      "bytes": 1941783
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/greek_byzantine_mystras_vocal_3m.mp3",
+      "sha256": "a1565f183383de49ec426a4449ddc4a7266507cc197ac51aace20097faf3c490",
+      "bytes": 2900999
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/greek_medieval_folk_instrumental_2m.mp3",
+      "sha256": "d1ac6282db4928fb03f8495c73d09045ac9d17813c71c82e29476038908d204c",
+      "bytes": 1941783
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/hearth.mp3",
+      "sha256": "30b41ef5d97aafae52308cdbf58aba220bf76909762ca033701561181bc6e8b4",
+      "bytes": 961350
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/host.mp3",
+      "sha256": "e5183c0dfff09e6d7a4a137f06425748aa9571778f60ab45055b528d98f3f24f",
+      "bytes": 2880618
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/march.mp3",
+      "sha256": "468a1b1e78b2b2691849fed1e1545b037e202c419012f9a1a281e1ebefede07a",
+      "bytes": 960514
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/nile.mp3",
+      "sha256": "52c925b1ea8aabea0bfaf2e43b2d02fd1ebf6a7149321caaf28c0c5340d7f20e",
+      "bytes": 1920566
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/road.mp3",
+      "sha256": "7c6b0fd295d0b5b4ee7073ca6299413fef6a2fd999524cad83d82714c44d4a3d",
+      "bytes": 960514
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/roman_mediolanum_vocal_3m.mp3",
+      "sha256": "b3a4057569063a2b85272f46e41cc8052fab5c14df259359809cf93b0b17ecb4",
+      "bytes": 2902671
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/roman_rebuilding.mp3",
+      "sha256": "fa2b193abe2fc71aaf623e950f8fa11c2c7faf1509158428e1e3af0579a17a8f",
+      "bytes": 2720122
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/silkroad.mp3",
+      "sha256": "986a3020eff14a35c6fe28e900cc21aff4e409008d2a37335cea90dee0e0660c",
+      "bytes": 2880618
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/viking_nordic_atmosphere_instrumental_1m.mp3",
+      "sha256": "2badc9a5ce1206034105a62a88dc8ed65afd7baa470553e987d0b6f8f2f802c3",
+      "bytes": 982567
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/music/viking_warband_march_instrumental_1m.mp3",
+      "sha256": "9bd3c1df0d48a92a3d504d3f40e3fd7f4983c85ebbbe72b42c23ba864ae5e222",
+      "bytes": 982567
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/attack.webm",
+      "sha256": "1b8e1b90cd4496964606092dfa9cb07b74e1a26e9a141312807b49b588bb5a5b",
+      "bytes": 906861
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/calm.webm",
+      "sha256": "9f3dd7ae8a6e04844341901d47577a3f6a28fd64ad28dd8abccf29554b9775dc",
+      "bytes": 499617
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/chapel.webm",
+      "sha256": "9712ee3539fc56848e9604e039b2540f7ec06b83184e02b0917c120d8c6d7934",
+      "bytes": 291502
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/dawn.webm",
+      "sha256": "23a048ae9cf8a7a8330b18491235c03729f2d59a28ab39e369f547ceaaccd443",
+      "bytes": 621633
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/hill.webm",
+      "sha256": "b65dd1596202a0481ccbe47201881720f1a31c92f0dce019c698f2b6b7f4a4d8",
+      "bytes": 990692
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/house.webm",
+      "sha256": "e2795d2e734637cc1d4c773c1eba8eac9feca2eef22ae149c7afe632049df3db",
+      "bytes": 579279
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/march.webm",
+      "sha256": "8d79f7b5988f271622f62fdc43ebeb1362b988a82a316d6924b4347b2a950b83",
+      "bytes": 538064
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/market.webm",
+      "sha256": "50d5b6e337a62f71e4dfa7e2a810a9501e5a0a57809f47e6018669cb758e382e",
+      "bytes": 1024165
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/milestone_growth.webm",
+      "sha256": "990f95687ea30788be94001c62a1551c10ad88aba015f6ad131d444fbc8b3652",
+      "bytes": 1755574
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/milestone_homes.webm",
+      "sha256": "a9a0f7b25b670a77166a4bbfe6b476d414b66bd81aea415cf0a4bc8c40d0ac18",
+      "bytes": 1700498
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/milestone_market.webm",
+      "sha256": "58214489a5d55e1807d5aba136aa968366e21511072ba16bf0b6eb9292e81b7f",
+      "bytes": 1401468
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/milestone_parade.webm",
+      "sha256": "40189f293e693ffab7d01b33c3d124b6d31dca67b9e522b347f7420f378d42bb",
+      "bytes": 3776374
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/raiders.webm",
+      "sha256": "ba05a7a90c545a70e5bf7865e88484436f8dcb1687c95a10b6cdea32489b2ce5",
+      "bytes": 1048131
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/school.webm",
+      "sha256": "1ae9f29bc1faef794cbfe78590e14fa73640f17c2d4e37dc03f1f1f96c6850ce",
+      "bytes": 762123
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/shipyard.webm",
+      "sha256": "d438b1aca4e7f87e35bf0b40f77e1b0c64db8a31f1b446cb74a5711328cd825b",
+      "bytes": 495339
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/theater.webm",
+      "sha256": "490904feae30ba779f86186581332945a61c4b5d32159133fc633259114b3ba9",
+      "bytes": 713712
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/village.webm",
+      "sha256": "30ebd13b7c80199251509614599e74150deb8447f443ecc072847826632a76c1",
+      "bytes": 730482
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/release.json",
+      "sha256": "240f79f786fa45fb9614ccb1cd9075d083afaf04b18216c8629adba9231c0e85",
+      "bytes": 188
+    },
+    {
       "path": "projects.json",
-      "sha256": "bd0a1875a94567194c5a597864ea7dc6560fbfb7d7095bde000067086915be22",
-      "bytes": 9997
+      "sha256": "bdea9b813d73e5414b2af494bb4d9078099ea11a79438398227ab4fb253dc68e",
+      "bytes": 10001
     },
     {
       "path": "scripts/pitchlab-daily.cjs",
