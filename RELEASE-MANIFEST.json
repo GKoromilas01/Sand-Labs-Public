@@ -1,21 +1,21 @@
 {
-  "version": "4.52",
+  "version": "4.53",
   "date": "2026-12-04",
   "files": [
     {
       "path": ".github/workflows/pitchlab-provider.yml",
-      "sha256": "5a7c870a5df2271692a625c2ae52b62f402e31e4e90e382412bfb80a59980936",
-      "bytes": 1523
+      "sha256": "94dbafdb23a4fa83210604a224615d5a74cec87106d890bb7e13e37774790214",
+      "bytes": 1906
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "2af756fed15704e74b593ec6d8fbecc3e5d6bbe36a3c472615f8357d957a0e52",
-      "bytes": 9959
+      "sha256": "8cc1fae6e678556176e5455d2194e6a8d1f8eb96f0a0ba2c93b8ac1ab4ee32e9",
+      "bytes": 10188
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "0d48c75885b9488fbccd5b60906bbae27be7c60d86b6dc1d53b15607428750e4",
-      "bytes": 12892
+      "sha256": "93c38a086cda368d9918d0afcb56a6354be28f690568011f341a3ed1968dceca",
+      "bytes": 13121
     },
     {
       "path": "account-setup.html",
@@ -29,8 +29,8 @@
     },
     {
       "path": "apps/bios/index.html",
-      "sha256": "2034905d8fef8196ad8b5778e6d29eaabcff83f728c2e875925345130123c83f",
-      "bytes": 15876
+      "sha256": "6a206130609b6d07ea27cb22df7660f905f7948b62b5d01aef4e36e293ea4b55",
+      "bytes": 15854
     },
     {
       "path": "apps/bios/media/landing.jpg",
@@ -54,8 +54,8 @@
     },
     {
       "path": "apps/bios/simple-ui.js",
-      "sha256": "ae107b7c8a2b7dec01fe09530d97a749b5e5cdc4f0f66d77e0b5b0cbd15dc734",
-      "bytes": 11537
+      "sha256": "92366e6dfcb61bbefa4c200e6b70db85a2a27f2f9e0709a10595289577ccdd8a",
+      "bytes": 11636
     },
     {
       "path": "apps/bios/style.css",
@@ -679,23 +679,23 @@
     },
     {
       "path": "apps/pitchlab/daily.js",
-      "sha256": "5a5dab398633bea60888c23b47e1a5102fe11437993447a4b7b1da4d5560fbd2",
-      "bytes": 15994
+      "sha256": "1dc19ebb261c8d399217eb916340131f6e3b933ff8ebce73402a5573e614a3ac",
+      "bytes": 16642
     },
     {
       "path": "apps/pitchlab/daily.json",
-      "sha256": "1dfb735c1f8838e242b2729ff8270a5b1e2226f017764ca6e64266b876faf0fa",
-      "bytes": 169257
+      "sha256": "b4a37666c0ed0f65d2e78dae09e075e40b8e6ca06c52ff4ff09237dddfb09062",
+      "bytes": 342192
     },
     {
       "path": "apps/pitchlab/history/pitchlab.sqlite",
-      "sha256": "97e18390c591a9f764a283ab33705920646ee9a5b00899e031da4e5421d3c8d0",
-      "bytes": 98304
+      "sha256": "263370a674d4e41afb667e6e96190658cf6eb725a8a28e7e985fd71558bdd914",
+      "bytes": 155648
     },
     {
       "path": "apps/pitchlab/index.html",
-      "sha256": "b4dbb8b6e85da0649cf540bab1836c6eecf1d07976d840ff7c11a3ca4274caf2",
-      "bytes": 13818
+      "sha256": "0b1c536c2b98c3e3db5c2e76eba33f2b48c9785ef5ef4f2998e636379abd4dc8",
+      "bytes": 13896
     },
     {
       "path": "apps/pitchlab/ledger.js",
@@ -739,8 +739,8 @@
     },
     {
       "path": "apps/pitchlab/sources.js",
-      "sha256": "da2bbeea454568825adfd1f17a39202132e4f74d2b2b2d892203e3cb0d0ea89f",
-      "bytes": 2624
+      "sha256": "0e8abd6a375683205fef5039100a8e87ff2fa85599d024c814c1350c8e291433",
+      "bytes": 3871
     },
     {
       "path": "apps/pitchlab/sql-setup.html",
@@ -849,7 +849,7 @@
     },
     {
       "path": "apps/shattered-crowns/index.html",
-      "sha256": "f471fb5217fec56b772e43a94204712d37c417892b7face29c75adfcf05f901d",
+      "sha256": "d40216cfdf9fcea99308cf1785734966f1749c9c54be9718c3fc7c986e89caa2",
       "bytes": 1617
     },
     {
@@ -864,8 +864,8 @@
     },
     {
       "path": "apps/softone-advisor/index.html",
-      "sha256": "9c70d183867d4884ed96befc521e5a98ea40a742bf04e765c6229e5bb56208e3",
-      "bytes": 7391
+      "sha256": "d190a72ae3ef1934cd2c599a94d083807d6b613abd834c5cc1ee1499228c96fe",
+      "bytes": 7193
     },
     {
       "path": "apps/softone-advisor/library.html",
@@ -1034,8 +1034,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "6b0adb7fbdd25c08965cb19c11916962d6ab028c7118ef6d38e631a4e85f2ef9",
-      "bytes": 23058
+      "sha256": "bcd37eae475e973713f3ab188ec2eb2a330dc0854e60b57679f3ae722260ce6a",
+      "bytes": 23064
     },
     {
       "path": "previews/shattered-crowns-0.68/index.html",
@@ -1089,8 +1089,8 @@
     },
     {
       "path": "previews/shattered-crowns-0.83/index.html",
-      "sha256": "ba1055ef3b3a61533275b3371a75a94b1c0b23a69196bd1e4f73897fa936d2ce",
-      "bytes": 12771534
+      "sha256": "107021409120bbb43f95fed23dec7d38810b8e3c31deda62ad713fa3cc52db71",
+      "bytes": 12708223
     },
     {
       "path": "previews/shattered-crowns-0.83/media/music/arab_al_qahira_vocal_3m.mp3",
@@ -1329,13 +1329,13 @@
     },
     {
       "path": "projects.json",
-      "sha256": "c39b4d63b29819d1658d59acd25ba923662b0fb96cf019fe05cd2882abdc2975",
-      "bytes": 10008
+      "sha256": "67dce2937a0e6ea610d01f767dd3c2f3749f006cbbd15f31149b13427a1b3a41",
+      "bytes": 10014
     },
     {
       "path": "scripts/pitchlab-daily.cjs",
-      "sha256": "636a94c5a103f68dbd08865d0a747f7a2968c2d16582d28944902a4c8d7ed193",
-      "bytes": 5100
+      "sha256": "a548a5d88a900dae238508646bffc46da5575d4f3fdd8780a88ea3176a915b7d",
+      "bytes": 5254
     },
     {
       "path": "scripts/pitchlab-history-db.py",
@@ -1346,6 +1346,16 @@
       "path": "scripts/pitchlab-provider-cache.cjs",
       "sha256": "2c3dd19d4b1f2a402f4f7508a7d1cd60e2251b87564f0b6ec495f4eb41968b42",
       "bytes": 2342
+    },
+    {
+      "path": "docs/shattered-crowns/CONTINUATION_V0992_FLOW_AUDIO_WORK.md",
+      "sha256": "70d62533480776bd09952d7935da9876ebfb9b6c5d05c35ac36630c913f11dd5",
+      "bytes": 6116
+    },
+    {
+      "path": "docs/shattered-crowns/THEATRE_KING_LEAR_DIRECTION.md",
+      "sha256": "0349942b786f4761221657a3f9bf5f5b608adb9a520ac3cee3dfbc74f8f73c35",
+      "bytes": 2459
     }
   ]
 }
