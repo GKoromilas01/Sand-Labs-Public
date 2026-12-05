@@ -14,3 +14,6 @@ Source e09d7c1, fix/v0992-cinematic-flow. Distribution downloads/crowns-0.99.2-p
 
 ##0.99.3latest
 Source7cc225d fix/v0993-music-loop. Owner requests fixed unified21-track order looping indefinitely,no shuffle/civilisation filter,Mystras excluded. Actual media position/ended drives transitions;native/WebAudio two-cycle tests and audible MP3 checks passed. All46media bytes preserved. No live merge. See source docs/CONTINUATION_V0993_MUSIC_LOOP.md.
+
+##0.99.4latest
+Source28834ad feat/v0994-opening-story. Ten-shot116.48second native-speed re-edit with explicit12subtitle cues;existing village before deathbed establishes ordinary life. Full opening and3Dcity/flow checks passed. All46prior media hashes preserved,one new deathbed film =>47files. Music/gameplay/proverbs unchanged. Source docs/CONTINUATION_V0994_OPENING.md. Distribution downloads/crowns-0.99.4-play,not live merge.
