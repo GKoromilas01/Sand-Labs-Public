@@ -1,3 +1,28 @@
+> Latest: Sand Labs4.55/Crowns0.99.4 [opening continuation](docs/shattered-crowns/CONTINUATION_V0994_OPENING.md). Source28834ad;review candidate,not live merge.
+
+> Latest: Sand Labs4.54 / Crowns0.99.3 [music-loop continuation](docs/shattered-crowns/CONTINUATION_V0993_MUSIC_LOOP.md). Source7cc225d;review candidate,not live merge.
+
+> Latest candidate: Sand Labs4.53 / Shattered Crowns0.99.2. [Continuation](docs/shattered-crowns/CONTINUATION_V0992_FLOW_AUDIO_WORK.md). Source e09d7c1; offline branch downloads/crowns-0.99.2-play. Review upload,not live merge.
+
+> Latest correction: Sand Labs4.52 / Shattered Crowns0.99.1. Read [music/caption handoff](docs/shattered-crowns/CONTINUATION_V0991_MUSIC_CAPTIONS.md). Fix brancha1c59b9; offline ZIP route updated,online music path retained. Review candidate,not live merge.
+
+# Latest review candidate: Sand Labs4.51 / Shattered Crowns0.99
+Owner approved new films,coherent poetic captions and two-author illustrated proverb pilot. Game implementation38ada67; final verification/source publication status in docs/shattered-crowns/CONTINUATION_V099_FILMS_WISDOM.md. All other11projects and schedules unchanged; single Play route retained. No self-merge or live publication claimed. Full owner ZIP uses the isolated downloads/crowns-0.99-play branch automatic archive after release uploads returned Forbidden; no old music/films removed.
+
+# Latest Shattered Crowns candidate: 0.98, 4 December 2026
+Source checkpoint 62039aa is committed locally, not pushed while previous source CI runs. Public review branch packages the tested owner ZIP and updates the existing single Play route. No merge or live release claimed. See docs/shattered-crowns/v098-opening.md and CONTINUATION_V098_OPENING.md. Opening readability/first-paint cover only; approved sound retained. Further films/proverb busts remain future work. Other applications and schedules unchanged.
+
+# Sand Labs4.50 candidate now targets Shattered Crowns0.97
+Source4a27368 on gamePR98: work hits30%quieter plus camera-distance attenuation, reliable first order, resumed entry, obsolete2Dcamera yields and no pause overlay beneath cinematic fades. Seven focused patch/camera/audio checks and actual Chromium first-click/save/controls/film/near-far audio regressions passed. Narration/music/motions/renderer/media retained. Source pushed only after prior run completed/cancelled; new sourceCI pending, no selfmerge/deploy. Prepared publicPR92 remains not live until review/Pages.
+
+Owner gave a large future backlog; see docs/shattered-crowns/PLAYTEST_ROADMAP_2026-12-04.md. Implement gradually, not all in0.97. Future10/20minute illustrated proverbs,calendar,roads/wallblueprints,finiteKeepupgrades,services,anniversaries,caravanfilms,military andintrigue are NOTclaimed built. Lens filmmaking/Academy direction is a separate private handoff; do not rebuild Lens now. Owner mandates clear handoff for every app. No other11apps/schedules changed.
+
+# Sand Labs4.50 candidate now targets Shattered Crowns0.96
+Owner explicitly approved The Oath of the Homeless narrative and requested durable AI handoff: docs/shattered-crowns/NARRATIVE_DIRECTION.md is authoritative. All old17videos/22music payloads retained; one received funeral added. Local Chromium18film/city/camera/timer/control checks and focused tests passed. Complete ZIP includes narrative handoff. Source0.96 is committed locally; previous game sourceCI still running at last observation, so standing no-push-during-CI rule retained. No game push/cancellation/selfmerge. Public PR92 remains a prepared update, not live until owner/Claude merge and Pages verification. Other apps/schedules unchanged.
+
+# Sand Labs4.50 candidate — Shattered Crowns0.95
+Owner requested the complete ZIP and the same game playable from Sand Labs. Source game e1ea888cc2ab6111e000e5ba525eb5e4d97a6940, game PR98. Updated only current game payload in its existing preview route, wrapper cache version and catalogue. One Play button retained;12apps alphabetical. Includes owner-tested0.94 performance fixes and new colored worker/three harvest variants. Local game tests passed; full game GitHub CI still pending at preparation. Not claimed live until public merge and Pages verification. Other apps/schedules unchanged. Complete offline ZIP under downloads/ for direct download, no extra hub card button.
+
 # Sand Labs 4.49 — Shattered Crowns 0.92.0 and Pitch Lab once a day at 03:00 GMT+2
 Owner decisions 2026-12-03: (1) publish Shattered Crowns 0.92.0 (previews/shattered-crowns-0.83/ is a straight copy of the game repo web build from branch release/v0.83.17-web, PR 97, commit 82a4640; hub iframe uses ?v=0.92.0; the folder name is kept so old links work). 0.92.0 = smaller fields and pens, no building inside fields/pens, crop choice before building a farm, smaller houses, farm gate, event card pauses while open; details in the game repo docs/V074_HANDOFF.md. Not fully verified in real play: pre-build flow end to end, seasons over time, event pause. (2) Pitch Lab collection now runs ONCE a day: cron 0 1 * * * (03:00 GMT+2 in Greek winter; 04:00 in Greek summer because GitHub cron is UTC). pitchlab-daily.cjs selects the day's matches at the first run after 03:00 Athens time (was 07:00) and every daily run also checks results. If GitHub skips the run, start "Collect Pitch Lab provider data" manually (Actions tab, Run workflow).
 
