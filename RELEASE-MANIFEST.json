@@ -1,5 +1,5 @@
 {
-  "version": "4.54",
+  "version": "4.55",
   "date": "2026-12-04",
   "files": [
     {
@@ -9,13 +9,13 @@
     },
     {
       "path": "AI-CONTINUATION.md",
-      "sha256": "b776b6d9e7156d10cdc7f09cc61fac8f16d7af0392d7f5da01cb7a84c4a5d6dc",
-      "bytes": 10358
+      "sha256": "5c3244aa79ef23af13df0fa7639145c369015efec805ed04baa62e57c6cf4f69",
+      "bytes": 10520
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "e1a0f784de065f285ad8dcef5d441067ff0590ced6456f877c72f1e95a990529",
-      "bytes": 13291
+      "sha256": "4d8e887c6b8bf278d4998563c10b6ef3927b3e2a36e685944d1f6d59d81f7dc9",
+      "bytes": 13453
     },
     {
       "path": "account-setup.html",
@@ -849,7 +849,7 @@
     },
     {
       "path": "apps/shattered-crowns/index.html",
-      "sha256": "0a4c41cf6bfab251a754b2135761c9b493b4fc9a1c4904fd6c637cb8a487b788",
+      "sha256": "610e30723c5a6ec776f595f7c3d1f9294900e081e61979ef2d29e3b45c8cb7a8",
       "bytes": 1617
     },
     {
@@ -1034,8 +1034,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "e088dede90b6483475ee9cda8bf2397f668046ef01a0c8e871fa4c207d7763a0",
-      "bytes": 23037
+      "sha256": "12752145a8f7341f16da166bf09d841a4da69cc23d6f1d5ac80cfe6728eaed61",
+      "bytes": 23047
     },
     {
       "path": "previews/shattered-crowns-0.68/index.html",
@@ -1089,8 +1089,8 @@
     },
     {
       "path": "previews/shattered-crowns-0.83/index.html",
-      "sha256": "ae3d263e384c8bf8d88f10576ef654e30d26a969c986f08ae30cbb4509751597",
-      "bytes": 12708142
+      "sha256": "f42821f950b1214412889a73c3cf0f8947452b33841a1eda8b6506f3447e4021",
+      "bytes": 12708915
     },
     {
       "path": "previews/shattered-crowns-0.83/media/music/arab_al_qahira_vocal_3m.mp3",
@@ -1329,8 +1329,8 @@
     },
     {
       "path": "projects.json",
-      "sha256": "ecf53a717d025dc71a31e3903793519371b94796f075f2ebe9085beae398c928",
-      "bytes": 9987
+      "sha256": "36983b47dd187c61c6d11899a6b865db7341ba779d7b16cbeb4478a1959c0c49",
+      "bytes": 9997
     },
     {
       "path": "scripts/pitchlab-daily.cjs",
@@ -1361,6 +1361,21 @@
       "path": "docs/shattered-crowns/CONTINUATION_V0993_MUSIC_LOOP.md",
       "sha256": "43c9160ca130cd120cfa2c3448994fb9b0cc3584d9a2cc10dd55a1b03528240e",
       "bytes": 2197
+    },
+    {
+      "path": "docs/shattered-crowns/CONTINUATION_V0994_OPENING.md",
+      "sha256": "8ba05fbcb5d39d41e0b20a14b44411566fba71e585b5d302d8575907114919e8",
+      "bytes": 3072
+    },
+    {
+      "path": "docs/shattered-crowns/OPENING_V0994_TIMELINE.md",
+      "sha256": "0ab21ad23f6779510f2744ba7680b9b9df48ec5e1ed84157b773b3773ee6bb40",
+      "bytes": 1858
+    },
+    {
+      "path": "previews/shattered-crowns-0.83/media/video/king_last_hours.webm",
+      "sha256": "9dee21fee709461b78af25f9b88fe70e14631a0e0f367ff37b4d9201cac5ecda",
+      "bytes": 516440
     }
   ]
 }
