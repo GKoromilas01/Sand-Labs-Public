@@ -73,3 +73,6 @@ Manual shared ledger refresh adds10 upcoming fixtures with frozen forecasts/obse
 
 
 Sand Labs4.27 / Pitch Lab0.13: daily10EUR paper trials onopen/Refresh, frozenpicks andnumbered/datedfilters, cachedhistory, SQLclient/owner setupguide at apps/pitchlab/sql-setup.html. New pitchlab-data Supabase migration/function NOTyetdeployed: do notclaimremoteSQLsaves; devicefallback andsavependingstatus remain. CanonicalserverusesverifiedAuth+server sources/clock, append-only indexedrecords, stableSQLexperimentnumbers; privateunverifieddeviceaudit neveraffectsROI. Chess/Go0.2.1 getdistinctoriginalproceduralmusic, ChessclarifiesYourturn/lastAIreply. Existingart/noLeonardocredits/noactualwagers/noschedules. Privatehandoff PITCHLAB-DAILY-SQL-HANDOFF.md.
+
+## Removed apps — 12 December 2026
+Owner asked to remove Agora (isegoria), Lens and Ninth Door from Sand Labs. Catalogue entries, hosted app files and manifest entries removed; 9 projects remain. Do not restore unless the owner asks. Source remains in Git history / private repo.
