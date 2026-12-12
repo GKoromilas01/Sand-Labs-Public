@@ -4,27 +4,6 @@
   "updated": "2026-12-03",
   "projects": [
     {
-      "id": "dd",
-      "mark": "AG",
-      "tint": "#9DB7E8",
-      "name": "Agora",
-      "alias": "Formerly Isegoria / Digital Democracy",
-      "what": "Explore news by topic, save articles and keep your perspectives, questions and local polls together.",
-      "st": "dev",
-      "stl": "Working prototype",
-      "main": {
-        "t": "Agora 0.6",
-        "u": "apps/isegoria/index.html?v=0.6&account=1&focus=1",
-        "d": "28 Nov 2026",
-        "label": "Open Agora"
-      },
-      "more": [],
-      "next": "Read the current headline snapshot, save articles and build your private discussion notebook.",
-      "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/dd.md",
-      "version": "0.6",
-      "category": "community"
-    },
-    {
       "id": "bio",
       "mark": "BI",
       "tint": "#C9A6E2",
@@ -128,48 +107,6 @@
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/sw.md",
       "version": "0.5",
       "category": "tools"
-    },
-    {
-      "id": "lens",
-      "name": "Lens",
-      "mark": "LN",
-      "tint": "#E94E78",
-      "alias": "Photography community · working name",
-      "what": "Build a personal photo gallery, practise critiques, explore lessons and download your own digital photography book.",
-      "st": "dev",
-      "stl": "Device studio prototype",
-      "version": "0.2",
-      "main": {
-        "t": "Lens 0.2",
-        "u": "apps/lens/index.html?v=0.2&account=1&focus=1",
-        "d": "28 Nov 2026",
-        "label": "Open Lens"
-      },
-      "more": [],
-      "next": "Try local galleries, ordered collections, photography/gear notes and digital book downloads. Shared accounts, public galleries and voting are future backend work.",
-      "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/lens.md",
-      "category": "creative"
-    },
-    {
-      "id": "ninth-door",
-      "name": "Ninth Door",
-      "mark": "ND",
-      "tint": "#AFB8E9",
-      "alias": "",
-      "what": "An original point-and-click mechanics preview. Explore three test rooms while we develop the story together.",
-      "st": "dev",
-      "stl": "Mechanics preview — scenario pending",
-      "version": "0.1.1",
-      "main": {
-        "t": "Ninth Door 0.1.1",
-        "u": "apps/ninth-door/index.html?v=0.1.1&account=1&focus=1",
-        "d": "28 Nov 2026",
-        "label": "Open Ninth Door"
-      },
-      "more": [],
-      "next": "Desktop first. Owner-supplied logo and landing artwork installed; local saves and backups available.",
-      "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/ninth-door.md",
-      "category": "games"
     },
     {
       "id": "sphinx",
