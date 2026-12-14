@@ -25,27 +25,6 @@
       "category": "tools"
     },
     {
-      "id": "chess",
-      "name": "Chess",
-      "mark": "CH",
-      "tint": "#9ACCDD",
-      "alias": "",
-      "what": "Play built-in computer opponents at three levels, solve original puzzles and explore game replays.",
-      "st": "dev",
-      "stl": "Playable computer and local modes",
-      "version": "0.2.1",
-      "main": {
-        "t": "Chess 0.2.1",
-        "u": "apps/chess/index.html?v=0.2.1&account=1&focus=1",
-        "d": "28 Nov 2026",
-        "label": "Play Chess"
-      },
-      "more": [],
-      "next": "Guest profiles, optional music and 3D view. Online accounts and matches need the shared Supabase connection.",
-      "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/chess.md",
-      "category": "games"
-    },
-    {
       "id": "coin",
       "mark": "CI",
       "tint": "#E2B15E",
@@ -56,7 +35,7 @@
       "stl": "Working prototype",
       "main": {
         "t": "Coin Intel 10.83.5",
-        "u": "https://coinintel-beta-production.up.railway.app/?focus=1",
+        "u": "https://coinintel-beta.onrender.com/?focus=1",
         "d": "27 Nov 2026",
         "label": "Open Coin Intel"
       },
@@ -65,27 +44,6 @@
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/coin.md",
       "version": "10.83.5",
       "category": "tools"
-    },
-    {
-      "id": "go",
-      "name": "Go",
-      "mark": "GO",
-      "tint": "#9CE0C9",
-      "alias": "",
-      "what": "Play 9×9 Go against a built-in computer, practise captures and review an original teaching game.",
-      "st": "dev",
-      "stl": "Playable computer and local modes",
-      "version": "0.2.1",
-      "main": {
-        "t": "Go 0.2.1",
-        "u": "apps/go/index.html?v=0.2.1&account=1&focus=1",
-        "d": "28 Nov 2026",
-        "label": "Play Go"
-      },
-      "more": [],
-      "next": "Guest profiles, optional music and 3D view. Online accounts and matches need the shared Supabase connection.",
-      "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/go.md",
-      "category": "games"
     },
     {
       "id": "sw",
