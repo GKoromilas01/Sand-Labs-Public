@@ -35,7 +35,7 @@
       "stl": "Working prototype",
       "main": {
         "t": "Coin Intel 10.83.5",
-        "u": "https://coinintel-beta-production.up.railway.app/?focus=1",
+        "u": "https://coinintel-beta.onrender.com/?focus=1",
         "d": "27 Nov 2026",
         "label": "Open Coin Intel"
       },
