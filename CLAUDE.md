@@ -76,3 +76,6 @@ Sand Labs4.27 / Pitch Lab0.13: daily10EUR paper trials onopen/Refresh, frozenpic
 
 ## Removed apps — 12 December 2026
 Owner asked to remove Agora (isegoria), Lens and Ninth Door from Sand Labs. Catalogue entries, hosted app files and manifest entries removed; 9 projects remain. Do not restore unless the owner asks. Source remains in Git history / private repo.
+
+## Removed apps — 14 December 2026
+Owner asked to remove Chess and Go from Sand Labs. Catalogue entries, hosted app files and manifest entries removed; 7 projects remain (Bios, Coin Intel, IT Consultant, Pavlos, Pitch Lab, Shattered Crowns, Zoetica). Do not restore unless the owner asks. Source remains in Git history.
