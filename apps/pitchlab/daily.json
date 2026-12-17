@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "0.7",
- "updatedAt": "2026-12-16T12:11:10.148Z",
+ "updatedAt": "2026-12-17T06:59:22.199Z",
  "timezone": "Europe/Athens",
  "notice": "On-demand data: refresh occurs only while this app is opened or when you press Refresh. Saved on this device; the shared published record and private SQLite are separate. No scheduled collection, AI news interpretation or real betting. Eligible pre-match headlines are screened for team-news uncertainty; probabilities are not adjusted by keyword matches.",
  "entries": [
@@ -27077,6 +27077,1730 @@
    "outcome": "away",
    "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261214",
    "resultCheckedAt": "2026-12-15T20:07:45.743Z"
+  },
+  {
+   "id": "espn-uefa.europa.conf-401915613",
+   "providerEventId": "401915613",
+   "day": "2026-12-17",
+   "league": "Conference League",
+   "home": "Universitatea Craiova",
+   "away": "F.C. København",
+   "kickoff": "2026-12-17T20:00Z",
+   "recordedAt": "2026-12-17T06:59:22.199Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915613",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915613",
+     "checkedAt": "2026-12-17T06:59:22.199Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Universitatea Craiova",
+      "teamId": "8089",
+      "table": {
+       "gamesPlayed": 5,
+       "losses": 1,
+       "pointDifferential": 3,
+       "points": 10,
+       "ties": 1,
+       "wins": 3,
+       "rank": 8
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-15T16:45Z",
+        "opponent": "Getafe",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "8089",
+        "awayTeamId": "2922",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-10-22T16:45Z",
+        "opponent": "Inter D'Escaldes",
+        "homeGoals": "1",
+        "awayGoals": "3",
+        "homeTeamId": "20703",
+        "awayTeamId": "8089",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-05T20:00Z",
+        "opponent": "Egnatia",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "8089",
+        "awayTeamId": "21943",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-26T17:45Z",
+        "opponent": "Brighton & Hove Albion",
+        "homeGoals": "4",
+        "awayGoals": "0",
+        "homeTeamId": "331",
+        "awayTeamId": "8089",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-10T15:30Z",
+        "opponent": "Kairat Almaty",
+        "homeGoals": "0",
+        "awayGoals": "3",
+        "homeTeamId": "2528",
+        "awayTeamId": "8089",
+        "competition": "2026-27 UEFA Conference League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "F.C. København",
+      "teamId": "909",
+      "table": {
+       "gamesPlayed": 5,
+       "losses": 1,
+       "pointDifferential": 2,
+       "points": 8,
+       "ties": 2,
+       "wins": 2,
+       "rank": 15
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-22T17:00Z",
+        "opponent": "FC Nordsjælland",
+        "homeGoals": "5",
+        "awayGoals": "0",
+        "homeTeamId": "3101",
+        "awayTeamId": "909",
+        "competition": "2026-27 Danish Superliga"
+       },
+       {
+        "date": "2026-11-26T20:00Z",
+        "opponent": "Inter D'Escaldes",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "20703",
+        "awayTeamId": "909",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-29T15:00Z",
+        "opponent": "FC Midtjylland",
+        "homeGoals": "0",
+        "awayGoals": "0",
+        "homeTeamId": "909",
+        "awayTeamId": "572",
+        "competition": "2026-27 Danish Superliga"
+       },
+       {
+        "date": "2026-12-06T17:00Z",
+        "opponent": "AC Horsens",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "3585",
+        "awayTeamId": "909",
+        "competition": "2026-27 Danish Superliga"
+       },
+       {
+        "date": "2026-12-10T17:45Z",
+        "opponent": "FC Lugano",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "909",
+        "awayTeamId": "7672",
+        "competition": "2026-27 UEFA Conference League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-17T06:59:21.843Z",
+     "provider": "DraftKings",
+     "homeOdds": 2.4,
+     "drawOdds": 3.45,
+     "awayOdds": 2.95,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915613",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ]
+  },
+  {
+   "id": "espn-uefa.europa.conf-401915614",
+   "providerEventId": "401915614",
+   "day": "2026-12-17",
+   "league": "Conference League",
+   "home": "Braga",
+   "away": "Egnatia",
+   "kickoff": "2026-12-17T20:00Z",
+   "recordedAt": "2026-12-17T06:59:22.199Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915614",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915614",
+     "checkedAt": "2026-12-17T06:59:22.199Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Braga",
+      "teamId": "2994",
+      "table": {},
+      "recentMatches": [
+       {
+        "date": "2026-11-26T20:00Z",
+        "opponent": "KuPS Kuopio",
+        "homeGoals": "4",
+        "awayGoals": "0",
+        "homeTeamId": "2994",
+        "awayTeamId": "8169",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-30T20:15Z",
+        "opponent": "Casa Pia",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "21581",
+        "awayTeamId": "2994",
+        "competition": "2026-27 Portuguese Primeira Liga"
+       },
+       {
+        "date": "2026-12-05T20:30Z",
+        "opponent": "Arouca",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "2994",
+        "awayTeamId": "15784",
+        "competition": "2026-27 Portuguese Primeira Liga"
+       },
+       {
+        "date": "2026-12-10T17:45Z",
+        "opponent": "SK Brann",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "620",
+        "awayTeamId": "2994",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-14T20:15Z",
+        "opponent": "Benfica",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "1929",
+        "awayTeamId": "2994",
+        "competition": "2026-27 Portuguese Primeira Liga"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Egnatia",
+      "teamId": "21943",
+      "table": {},
+      "recentMatches": [
+       {
+        "date": "2026-10-15T16:45Z",
+        "opponent": "FC Midtjylland",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "21943",
+        "awayTeamId": "572",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-10-22T19:00Z",
+        "opponent": "AGF",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "7853",
+        "awayTeamId": "21943",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-05T20:00Z",
+        "opponent": "Universitatea Craiova",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "8089",
+        "awayTeamId": "21943",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-26T17:45Z",
+        "opponent": "Lincoln Red Imps",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "21943",
+        "awayTeamId": "17856",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-10T20:00Z",
+        "opponent": "Kauno Zalgiris",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "21943",
+        "awayTeamId": "20028",
+        "competition": "2026-27 UEFA Conference League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-17T06:59:21.870Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.2352941176470589,
+     "drawOdds": 6.5,
+     "awayOdds": 12,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915614",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ]
+  },
+  {
+   "id": "espn-uefa.europa.conf-401915615",
+   "providerEventId": "401915615",
+   "day": "2026-12-17",
+   "league": "Conference League",
+   "home": "CSKA Sofia",
+   "away": "FC Thun",
+   "kickoff": "2026-12-17T20:00Z",
+   "recordedAt": "2026-12-17T06:59:22.199Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915615",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915615",
+     "checkedAt": "2026-12-17T06:59:22.199Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "CSKA Sofia",
+      "teamId": "10834",
+      "table": {},
+      "recentMatches": [
+       {
+        "date": "2026-10-15T16:45Z",
+        "opponent": "AS Monaco",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "10834",
+        "awayTeamId": "174",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-10-22T16:45Z",
+        "opponent": "FC Nordsjælland",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "3101",
+        "awayTeamId": "10834",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-05T20:00Z",
+        "opponent": "Panathinaikos",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "443",
+        "awayTeamId": "10834",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-26T20:00Z",
+        "opponent": "Trabzonspor",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "10834",
+        "awayTeamId": "997",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-10T17:45Z",
+        "opponent": "KuPS Kuopio",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "8169",
+        "awayTeamId": "10834",
+        "competition": "2026-27 UEFA Conference League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "FC Thun",
+      "teamId": "3024",
+      "table": {},
+      "recentMatches": [
+       {
+        "date": "2026-10-15T19:00Z",
+        "opponent": "FC Twente",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "152",
+        "awayTeamId": "3024",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-10-22T19:00Z",
+        "opponent": "Hajduk Split",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "3024",
+        "awayTeamId": "489",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-05T17:45Z",
+        "opponent": "Heart of Midlothian",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "3024",
+        "awayTeamId": "262",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-26T17:45Z",
+        "opponent": "Ajax Amsterdam",
+        "homeGoals": "4",
+        "awayGoals": "0",
+        "homeTeamId": "139",
+        "awayTeamId": "3024",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-10T20:00Z",
+        "opponent": "KAA Gent",
+        "homeGoals": "2",
+        "awayGoals": "3",
+        "homeTeamId": "3024",
+        "awayTeamId": "3611",
+        "competition": "2026-27 UEFA Conference League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-17T06:59:21.892Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.6666666666666665,
+     "drawOdds": 4.2,
+     "awayOdds": 4.7,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915615",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.4590172636208079,
+    "drawP": 0.24984787112944445,
+    "awayP": 0.29113486524974774,
+    "mostLikelyScore": "1–1",
+    "scoreP": 0.11830458552638987,
+    "homeLambda": 1.566,
+    "awayLambda": 1.196,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 5,
+      "goalsFor": 6,
+      "goalsAgainst": 8
+     },
+     "away": {
+      "games": 5,
+      "goalsFor": 5,
+      "goalsAgainst": 10
+     }
+    },
+    "recordedAt": "2026-12-17T06:59:22.199Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
+  },
+  {
+   "id": "espn-uefa.europa.conf-401915616",
+   "providerEventId": "401915616",
+   "day": "2026-12-17",
+   "league": "Conference League",
+   "home": "Panathinaikos",
+   "away": "Brighton & Hove Albion",
+   "kickoff": "2026-12-17T20:00Z",
+   "recordedAt": "2026-12-17T06:59:22.199Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915616",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915616",
+     "checkedAt": "2026-12-17T06:59:22.199Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Panathinaikos",
+      "teamId": "443",
+      "table": {
+       "gamesPlayed": 5,
+       "losses": 2,
+       "pointDifferential": 4,
+       "points": 9,
+       "ties": 0,
+       "wins": 3,
+       "rank": 11
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-26T20:00Z",
+        "opponent": "FC Nordsjælland",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "3101",
+        "awayTeamId": "443",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-29T15:00Z",
+        "opponent": "Atromitos",
+        "homeGoals": "0",
+        "awayGoals": "4",
+        "homeTeamId": "6790",
+        "awayTeamId": "443",
+        "competition": "2026-27 Greek Super League"
+       },
+       {
+        "date": "2026-12-06T15:30Z",
+        "opponent": "Aris",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "443",
+        "awayTeamId": "11553",
+        "competition": "2026-27 Greek Super League"
+       },
+       {
+        "date": "2026-12-10T17:45Z",
+        "opponent": "SC Freiburg",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "126",
+        "awayTeamId": "443",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-13T17:30Z",
+        "opponent": "PAOK",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "605",
+        "awayTeamId": "443",
+        "competition": "2026-27 Greek Super League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Brighton & Hove Albion",
+      "teamId": "331",
+      "table": {
+       "gamesPlayed": 5,
+       "losses": 0,
+       "pointDifferential": 9,
+       "points": 11,
+       "ties": 2,
+       "wins": 3,
+       "rank": 5
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-29T14:05Z",
+        "opponent": "Newcastle United",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "331",
+        "awayTeamId": "361",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-12-02T20:15Z",
+        "opponent": "AFC Bournemouth",
+        "homeGoals": "0",
+        "awayGoals": "0",
+        "homeTeamId": "349",
+        "awayTeamId": "331",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-12-05T17:30Z",
+        "opponent": "Nottingham Forest",
+        "homeGoals": "0",
+        "awayGoals": "0",
+        "homeTeamId": "393",
+        "awayTeamId": "331",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-12-10T20:00Z",
+        "opponent": "AS Monaco",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "331",
+        "awayTeamId": "174",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-13T14:00Z",
+        "opponent": "Everton",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "331",
+        "awayTeamId": "368",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-17T06:59:21.924Z",
+     "provider": "DraftKings",
+     "homeOdds": 4.1,
+     "drawOdds": 3.75,
+     "awayOdds": 1.8695652173913042,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915616",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ]
+  },
+  {
+   "id": "espn-uefa.europa.conf-401915617",
+   "providerEventId": "401915617",
+   "day": "2026-12-17",
+   "league": "Conference League",
+   "home": "Pafos",
+   "away": "Heart of Midlothian",
+   "kickoff": "2026-12-17T20:00Z",
+   "recordedAt": "2026-12-17T06:59:22.199Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915617",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915617",
+     "checkedAt": "2026-12-17T06:59:22.199Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Pafos",
+      "teamId": "22281",
+      "table": {
+       "gamesPlayed": 5,
+       "losses": 3,
+       "pointDifferential": -5,
+       "points": 4,
+       "ties": 1,
+       "wins": 1,
+       "rank": 29
+      },
+      "recentMatches": [
+       {
+        "date": "2026-10-15T19:00Z",
+        "opponent": "Atalanta",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "105",
+        "awayTeamId": "22281",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-10-22T16:45Z",
+        "opponent": "Riga FC",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "22281",
+        "awayTeamId": "19246",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-05T20:00Z",
+        "opponent": "FC Twente",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "152",
+        "awayTeamId": "22281",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-26T17:45Z",
+        "opponent": "FC Midtjylland",
+        "homeGoals": "0",
+        "awayGoals": "2",
+        "homeTeamId": "22281",
+        "awayTeamId": "572",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-10T20:00Z",
+        "opponent": "Mjällby AIF",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "20301",
+        "awayTeamId": "22281",
+        "competition": "2026-27 UEFA Conference League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Heart of Midlothian",
+      "teamId": "262",
+      "table": {
+       "gamesPlayed": 5,
+       "losses": 3,
+       "pointDifferential": -4,
+       "points": 4,
+       "ties": 1,
+       "wins": 1,
+       "rank": 28
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-29T15:00Z",
+        "opponent": "Celtic",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "262",
+        "awayTeamId": "256",
+        "competition": "2026-27 Scottish Premiership"
+       },
+       {
+        "date": "2026-12-02T19:45Z",
+        "opponent": "Aberdeen",
+        "homeGoals": "4",
+        "awayGoals": "1",
+        "homeTeamId": "262",
+        "awayTeamId": "263",
+        "competition": "2026-27 Scottish Premiership"
+       },
+       {
+        "date": "2026-12-05T17:30Z",
+        "opponent": "St Mirren",
+        "homeGoals": "0",
+        "awayGoals": "5",
+        "homeTeamId": "250",
+        "awayTeamId": "262",
+        "competition": "2026-27 Scottish Premiership"
+       },
+       {
+        "date": "2026-12-10T20:00Z",
+        "opponent": "Borac Banja Luka",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "262",
+        "awayTeamId": "20710",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-13T15:00Z",
+        "opponent": "Motherwell",
+        "homeGoals": "3",
+        "awayGoals": "0",
+        "homeTeamId": "262",
+        "awayTeamId": "266",
+        "competition": "2026-27 Scottish Premiership"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-17T06:59:21.952Z",
+     "provider": "DraftKings",
+     "homeOdds": 2.4,
+     "drawOdds": 3.95,
+     "awayOdds": 2.65,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915617",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ]
+  },
+  {
+   "id": "espn-uefa.europa.conf-401915618",
+   "providerEventId": "401915618",
+   "day": "2026-12-17",
+   "league": "Conference League",
+   "home": "KAA Gent",
+   "away": "SK Brann",
+   "kickoff": "2026-12-17T20:00Z",
+   "recordedAt": "2026-12-17T06:59:22.199Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915618",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915618",
+     "checkedAt": "2026-12-17T06:59:22.199Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "KAA Gent",
+      "teamId": "3611",
+      "table": {
+       "gamesPlayed": 5,
+       "losses": 1,
+       "pointDifferential": 0,
+       "points": 8,
+       "ties": 2,
+       "wins": 2,
+       "rank": 18
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-22T12:30Z",
+        "opponent": "Waasland-Beveren",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "13450",
+        "awayTeamId": "3611",
+        "competition": "2026-27 Belgian Pro League"
+       },
+       {
+        "date": "2026-11-26T20:00Z",
+        "opponent": "Red Star Belgrade",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "3611",
+        "awayTeamId": "2290",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-29T18:15Z",
+        "opponent": "Union St.-Gilloise",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "5807",
+        "awayTeamId": "3611",
+        "competition": "2026-27 Belgian Pro League"
+       },
+       {
+        "date": "2026-12-10T20:00Z",
+        "opponent": "FC Thun",
+        "homeGoals": "2",
+        "awayGoals": "3",
+        "homeTeamId": "3024",
+        "awayTeamId": "3611",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-13T18:15Z",
+        "opponent": "Sint-Truidense",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "3611",
+        "awayTeamId": "936",
+        "competition": "2026-27 Belgian Pro League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "SK Brann",
+      "teamId": "620",
+      "table": {
+       "gamesPlayed": 5,
+       "losses": 1,
+       "pointDifferential": 2,
+       "points": 10,
+       "ties": 1,
+       "wins": 3,
+       "rank": 9
+      },
+      "recentMatches": [
+       {
+        "date": "2026-11-26T17:45Z",
+        "opponent": "AGF",
+        "homeGoals": "1",
+        "awayGoals": "4",
+        "homeTeamId": "620",
+        "awayTeamId": "7853",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-29T16:00Z",
+        "opponent": "Kristiansund BK",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "620",
+        "awayTeamId": "6672",
+        "competition": "2026 Eliteserien"
+       },
+       {
+        "date": "2026-12-06T13:30Z",
+        "opponent": "Sarpsborg FK",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "5002",
+        "awayTeamId": "620",
+        "competition": "2026 Eliteserien"
+       },
+       {
+        "date": "2026-12-10T17:45Z",
+        "opponent": "Braga",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "620",
+        "awayTeamId": "2994",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-13T16:00Z",
+        "opponent": "Aalesund",
+        "homeGoals": "0",
+        "awayGoals": "2",
+        "homeTeamId": "620",
+        "awayTeamId": "3278",
+        "competition": "2026 Eliteserien"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-17T06:59:21.998Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.7692307692307692,
+     "drawOdds": 4.1,
+     "awayOdds": 4.2,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915618",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ]
+  },
+  {
+   "id": "espn-uefa.europa.conf-401915619",
+   "providerEventId": "401915619",
+   "day": "2026-12-17",
+   "league": "Conference League",
+   "home": "Inter D'Escaldes",
+   "away": "AGF",
+   "kickoff": "2026-12-17T20:00Z",
+   "recordedAt": "2026-12-17T06:59:22.199Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915619",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915619",
+     "checkedAt": "2026-12-17T06:59:22.199Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Inter D'Escaldes",
+      "teamId": "20703",
+      "table": {},
+      "recentMatches": [
+       {
+        "date": "2026-10-15T16:45Z",
+        "opponent": "Mjällby AIF",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "20301",
+        "awayTeamId": "20703",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-10-22T16:45Z",
+        "opponent": "Universitatea Craiova",
+        "homeGoals": "1",
+        "awayGoals": "3",
+        "homeTeamId": "20703",
+        "awayTeamId": "8089",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-05T17:45Z",
+        "opponent": "Red Star Belgrade",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "2290",
+        "awayTeamId": "20703",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-26T20:00Z",
+        "opponent": "F.C. København",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "20703",
+        "awayTeamId": "909",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-10T17:45Z",
+        "opponent": "Getafe",
+        "homeGoals": "4",
+        "awayGoals": "1",
+        "homeTeamId": "2922",
+        "awayTeamId": "20703",
+        "competition": "2026-27 UEFA Conference League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "AGF",
+      "teamId": "7853",
+      "table": {},
+      "recentMatches": [
+       {
+        "date": "2026-11-20T18:00Z",
+        "opponent": "Lyngby Boldklub",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "7853",
+        "awayTeamId": "7860",
+        "competition": "2026-27 Danish Superliga"
+       },
+       {
+        "date": "2026-11-26T17:45Z",
+        "opponent": "SK Brann",
+        "homeGoals": "1",
+        "awayGoals": "4",
+        "homeTeamId": "620",
+        "awayTeamId": "7853",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-29T17:00Z",
+        "opponent": "Silkeborg IF",
+        "homeGoals": "0",
+        "awayGoals": "3",
+        "homeTeamId": "607",
+        "awayTeamId": "7853",
+        "competition": "2026-27 Danish Superliga"
+       },
+       {
+        "date": "2026-12-05T16:00Z",
+        "opponent": "Randers FC",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "7853",
+        "awayTeamId": "3132",
+        "competition": "2026-27 Danish Superliga"
+       },
+       {
+        "date": "2026-12-10T20:00Z",
+        "opponent": "FC Twente",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "7853",
+        "awayTeamId": "152",
+        "competition": "2026-27 UEFA Conference League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-17T06:59:22.018Z",
+     "provider": "DraftKings",
+     "homeOdds": 5.75,
+     "drawOdds": 4.8,
+     "awayOdds": 1.5128205128205128,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915619",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ]
+  },
+  {
+   "id": "espn-uefa.europa.conf-401915620",
+   "providerEventId": "401915620",
+   "day": "2026-12-17",
+   "league": "Conference League",
+   "home": "Kauno Zalgiris",
+   "away": "SC Freiburg",
+   "kickoff": "2026-12-17T20:00Z",
+   "recordedAt": "2026-12-17T06:59:22.199Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915620",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915620",
+     "checkedAt": "2026-12-17T06:59:22.199Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Kauno Zalgiris",
+      "teamId": "20028",
+      "table": {},
+      "recentMatches": [
+       {
+        "date": "2026-10-22T16:45Z",
+        "opponent": "SK Brann",
+        "homeGoals": "1",
+        "awayGoals": "4",
+        "homeTeamId": "20028",
+        "awayTeamId": "620",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-05T20:00Z",
+        "opponent": "FC Lugano",
+        "homeGoals": "3",
+        "awayGoals": "0",
+        "homeTeamId": "7672",
+        "awayTeamId": "20028",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-26T17:45Z",
+        "opponent": "Riga FC",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "20028",
+        "awayTeamId": "19246",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-03T12:00Z",
+        "opponent": "KuPS Kuopio",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "8169",
+        "awayTeamId": "20028",
+        "competition": "2026 Club Friendly"
+       },
+       {
+        "date": "2026-12-10T20:00Z",
+        "opponent": "Egnatia",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "21943",
+        "awayTeamId": "20028",
+        "competition": "2026-27 UEFA Conference League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "SC Freiburg",
+      "teamId": "126",
+      "table": {},
+      "recentMatches": [
+       {
+        "date": "2026-11-29T14:30Z",
+        "opponent": "RB Leipzig",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "126",
+        "awayTeamId": "11420",
+        "competition": "2026-27 German Bundesliga"
+       },
+       {
+        "date": "2026-12-02T17:00Z",
+        "opponent": "Kaiserslautern",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "130",
+        "awayTeamId": "126",
+        "competition": "2026-27 German Cup"
+       },
+       {
+        "date": "2026-12-05T14:30Z",
+        "opponent": "TSG Hoffenheim",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "126",
+        "awayTeamId": "7911",
+        "competition": "2026-27 German Bundesliga"
+       },
+       {
+        "date": "2026-12-10T17:45Z",
+        "opponent": "Panathinaikos",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "126",
+        "awayTeamId": "443",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-13T14:30Z",
+        "opponent": "Mainz",
+        "homeGoals": "1",
+        "awayGoals": "4",
+        "homeTeamId": "2950",
+        "awayTeamId": "126",
+        "competition": "2026-27 German Bundesliga"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-17T06:59:22.041Z",
+     "provider": "DraftKings",
+     "homeOdds": 13,
+     "drawOdds": 7,
+     "awayOdds": 1.2105263157894737,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915620",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ]
+  },
+  {
+   "id": "espn-uefa.europa.conf-401915621",
+   "providerEventId": "401915621",
+   "day": "2026-12-17",
+   "league": "Conference League",
+   "home": "Jablonec",
+   "away": "Iberia 1999",
+   "kickoff": "2026-12-17T20:00Z",
+   "recordedAt": "2026-12-17T06:59:22.199Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915621",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915621",
+     "checkedAt": "2026-12-17T06:59:22.199Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Jablonec",
+      "teamId": "7922",
+      "table": {},
+      "recentMatches": [
+       {
+        "date": "2026-10-15T19:00Z",
+        "opponent": "SC Freiburg",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "126",
+        "awayTeamId": "7922",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-10-22T16:45Z",
+        "opponent": "Brighton & Hove Albion",
+        "homeGoals": "0",
+        "awayGoals": "0",
+        "homeTeamId": "7922",
+        "awayTeamId": "331",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-05T20:00Z",
+        "opponent": "Riga FC",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "19246",
+        "awayTeamId": "7922",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-26T17:45Z",
+        "opponent": "FC Lugano",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "7922",
+        "awayTeamId": "7672",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-10T17:45Z",
+        "opponent": "Trabzonspor",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "997",
+        "awayTeamId": "7922",
+        "competition": "2026-27 UEFA Conference League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Iberia 1999",
+      "teamId": "20025",
+      "table": {},
+      "recentMatches": [
+       {
+        "date": "2026-10-15T19:00Z",
+        "opponent": "Sint-Truidense",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "936",
+        "awayTeamId": "20025",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-10-22T16:45Z",
+        "opponent": "Mjällby AIF",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "20025",
+        "awayTeamId": "20301",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-05T20:00Z",
+        "opponent": "F.C. København",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "909",
+        "awayTeamId": "20025",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-26T17:45Z",
+        "opponent": "Getafe",
+        "homeGoals": "1",
+        "awayGoals": "0",
+        "homeTeamId": "20025",
+        "awayTeamId": "2922",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-10T17:45Z",
+        "opponent": "Red Star Belgrade",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "20025",
+        "awayTeamId": "2290",
+        "competition": "2026-27 UEFA Conference League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-17T06:59:22.070Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.434782608695652,
+     "drawOdds": 4.8,
+     "awayOdds": 7,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915621",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.43006449886223874,
+    "drawP": 0.27945070166708447,
+    "awayP": 0.29048479947067674,
+    "mostLikelyScore": "1–1",
+    "scoreP": 0.13044692613782213,
+    "homeLambda": 1.296,
+    "awayLambda": 1.0120000000000002,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 5,
+      "goalsFor": 5,
+      "goalsAgainst": 6
+     },
+     "away": {
+      "games": 5,
+      "goalsFor": 3,
+      "goalsAgainst": 6
+     }
+    },
+    "recordedAt": "2026-12-17T06:59:22.199Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
+  },
+  {
+   "id": "espn-uefa.europa.conf-401915622",
+   "providerEventId": "401915622",
+   "day": "2026-12-17",
+   "league": "Conference League",
+   "home": "Red Star Belgrade",
+   "away": "Trabzonspor",
+   "kickoff": "2026-12-17T20:00Z",
+   "recordedAt": "2026-12-17T06:59:22.199Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915622",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915622",
+     "checkedAt": "2026-12-17T06:59:22.199Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Red Star Belgrade",
+      "teamId": "2290",
+      "table": {},
+      "recentMatches": [
+       {
+        "date": "2026-10-15T16:45Z",
+        "opponent": "FC Lugano",
+        "homeGoals": "3",
+        "awayGoals": "2",
+        "homeTeamId": "7672",
+        "awayTeamId": "2290",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-10-22T16:45Z",
+        "opponent": "F.C. København",
+        "homeGoals": "2",
+        "awayGoals": "2",
+        "homeTeamId": "2290",
+        "awayTeamId": "909",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-05T17:45Z",
+        "opponent": "Inter D'Escaldes",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "2290",
+        "awayTeamId": "20703",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-26T20:00Z",
+        "opponent": "KAA Gent",
+        "homeGoals": "1",
+        "awayGoals": "1",
+        "homeTeamId": "3611",
+        "awayTeamId": "2290",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-10T17:45Z",
+        "opponent": "Iberia 1999",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "20025",
+        "awayTeamId": "2290",
+        "competition": "2026-27 UEFA Conference League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Trabzonspor",
+      "teamId": "997",
+      "table": {},
+      "recentMatches": [
+       {
+        "date": "2026-11-26T20:00Z",
+        "opponent": "CSKA Sofia",
+        "homeGoals": "1",
+        "awayGoals": "2",
+        "homeTeamId": "10834",
+        "awayTeamId": "997",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-11-30T16:00Z",
+        "opponent": "Goztepe",
+        "homeGoals": "0",
+        "awayGoals": "1",
+        "homeTeamId": "789",
+        "awayTeamId": "997",
+        "competition": "2026-27 Turkish Super Lig"
+       },
+       {
+        "date": "2026-12-06T16:00Z",
+        "opponent": "Çorum FK",
+        "homeGoals": "3",
+        "awayGoals": "0",
+        "homeTeamId": "997",
+        "awayTeamId": "132334",
+        "competition": "2026-27 Turkish Super Lig"
+       },
+       {
+        "date": "2026-12-10T17:45Z",
+        "opponent": "Jablonec",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "997",
+        "awayTeamId": "7922",
+        "competition": "2026-27 UEFA Conference League"
+       },
+       {
+        "date": "2026-12-13T16:00Z",
+        "opponent": "Fenerbahce",
+        "homeGoals": "3",
+        "awayGoals": "1",
+        "homeTeamId": "436",
+        "awayTeamId": "997",
+        "competition": "2026-27 Turkish Super Lig"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2026-12-17T06:59:22.199Z",
+    "articles": [],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2026-12-17T06:59:22.092Z",
+     "provider": "DraftKings",
+     "homeOdds": 2.2,
+     "drawOdds": 3.7,
+     "awayOdds": 3.1,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915622",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ]
   }
  ],
  "paperTicket": {
@@ -27118,9 +28842,9 @@
   "enabled": true,
   "mode": "GitHub Actions, plain program, no AI",
   "selectTime": "first run after 03:00 Europe/Athens",
-  "lastRunAt": "2026-12-16T12:11:10.148Z",
+  "lastRunAt": "2026-12-17T06:59:22.199Z",
   "lastPhase": "select",
-  "lastSelectDay": "2026-12-16",
+  "lastSelectDay": "2026-12-17",
   "note": "At the first run after 03:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results."
  },
  "paperExperiments": [
@@ -27691,6 +29415,47 @@
     }
    ],
    "notes": "Two singles. Unvalidated small-model price hypothesis ranked by estimated probability × odds − 1; probabilities are not calibrated. No verified team-news adjustment, fees, taxes or real wagers."
+  },
+  {
+   "id": "paper-auto-2026-12-17",
+   "day": "2026-12-17",
+   "label": "Daily EUR10 paper experiment",
+   "currency": "EUR",
+   "budget": 10,
+   "recordedAt": "2026-12-17T06:59:22.199Z",
+   "mode": "hypothetical only",
+   "market": "90-minute home/draw/away; added time included, no extra time or penalties; void returns stake",
+   "bets": [
+    {
+     "matchId": "espn-uefa.europa.conf-401915615",
+     "pick": "away",
+     "stake": 5,
+     "decimalOdds": 4.7,
+     "recordedAt": "2026-12-17T06:59:22.199Z",
+     "observedAt": "2026-12-17T06:59:21.892Z",
+     "provider": "DraftKings",
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915615",
+     "providerUpdatedAt": null,
+     "estimatedProbability": 0.29113486524974774,
+     "estimatedEdge": 0.3683338666738145,
+     "priceNote": "Observed source snapshot, not an executable or guaranteed price."
+    },
+    {
+     "matchId": "espn-uefa.europa.conf-401915621",
+     "pick": "draw",
+     "stake": 5,
+     "decimalOdds": 4.8,
+     "recordedAt": "2026-12-17T06:59:22.199Z",
+     "observedAt": "2026-12-17T06:59:22.070Z",
+     "provider": "DraftKings",
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915621",
+     "providerUpdatedAt": null,
+     "estimatedProbability": 0.27945070166708447,
+     "estimatedEdge": 0.3413633680020054,
+     "priceNote": "Observed source snapshot, not an executable or guaranteed price."
+    }
+   ],
+   "notes": "Two singles. Unvalidated small-model price hypothesis ranked by estimated probability × odds − 1; probabilities are not calibrated. No verified team-news adjustment, fees, taxes or real wagers."
   }
  ],
  "sourceForecasts": [
@@ -27741,7 +29506,7 @@
   }
  ],
  "liveRefresh": {
-  "checkedAt": "2026-12-16T12:11:10.148Z",
+  "checkedAt": "2026-12-17T06:59:22.199Z",
   "status": "success",
   "errors": [],
   "storage": "this device",
@@ -27749,9 +29514,10 @@
   "mode": "on-open/manual only"
  },
  "paperDayStatus": {
-  "day": "2026-12-16",
-  "status": "waiting",
-  "reason": "EUR10 remains unallocated: two eligible upcoming fixtures with fresh prices and positive unvalidated model hypotheses are required.",
+  "day": "2026-12-17",
+  "status": "recorded",
+  "reason": "Daily paper experiment frozen from two eligible price hypotheses.",
+  "ticketId": "paper-auto-2026-12-17",
   "budget": 10
  }
 }
