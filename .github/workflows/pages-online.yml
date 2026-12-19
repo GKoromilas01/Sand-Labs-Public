@@ -1,0 +1,62 @@
+name: Publish Sand Labs verified site
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy verified artifact (uncheck to stage only)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Collect Pitch Lab provider data"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: sand-labs-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'GKoromilas01/Sand-Labs-Public' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Fetch approved private runtime
+        env:
+          GH_TOKEN: ${{ secrets.SC_PRIVATE_RELEASE_READ }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo "Missing read-only secret SC_PRIVATE_RELEASE_READ"; exit 1; }
+          tag=$(jq -er .tag sc-online-release.json)
+          mkdir -p "$RUNNER_TEMP/sc-release"
+          gh release download "$tag" --repo GKoromilas01/Shattered-Crowns-Private --pattern Shattered-Crowns.zip --dir "$RUNNER_TEMP/sc-release"
+      - name: Stage complete existing Sand Labs website
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sand-site"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/sand-site"
+          python3 scripts/stage-sc-online.py "$RUNNER_TEMP/sand-site" "$RUNNER_TEMP/sc-release/Shattered-Crowns.zip" sc-online-release.json
+          rm -rf "$RUNNER_TEMP/sand-site/.github"
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/sand-site
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.deploy)
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy exact verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
