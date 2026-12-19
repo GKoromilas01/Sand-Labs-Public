@@ -1,5 +1,8 @@
 /* Hosted presentation only: native game/media bytes remain unchanged. */
 (async()=>{'use strict';const frame=document.querySelector('iframe');try{await window.SandProfileAdapter.ready();const game=frame.contentWindow,doc=game.document;const style=doc.createElement('style');style.textContent=`
+/* Restore the native New Game panel; the graphics-settings exception otherwise wins the CSS cascade. Temporary compatibility rule for 0.99.207–208. */
+html.scStarting body>#scKingdomPanel#scKingdomPanel.scLivingWorld{visibility:visible!important}
+
 #sc50StoryTitle,#sc62Title,#sc69Preview,#sc69Confirm,#sc69Route,#sc69Road>[data-road-status],#sc69Road>[data-road-feedback],#sc69Road>strong{display:none!important}
 #sandConnectTown:disabled{background:#666!important;color:#ccc!important;border-color:#888!important;opacity:.65;cursor:not-allowed}
 #sc50StoryCaption,#sc50Subtitle,#sc62Caption,#sc62Subtitle{top:auto!important;bottom:6%!important;left:0!important;right:0!important;width:auto!important;max-width:min(860px,88%)!important;margin:0 auto!important;padding:10px 18px!important;text-align:center!important;font:italic 22px/1.5 Georgia,serif!important;color:#fff6dc!important;background:transparent!important;border:0!important;box-shadow:none!important;text-shadow:0 2px 10px #000,0 0 3px #000!important}
