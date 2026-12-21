@@ -1,7 +1,7 @@
 {
-  "version": "0.99.229",
-  "tag": "playtest-v0.99.229",
-  "commit": "415b8a3c8e687fb67ea840bd43e2ab87261738e3",
-  "zip_sha256": "5ba5cff8a38ebd8c8ca12a41204430b8ef0b6231ed9db69769e37165935ffef8",
-  "index_sha256": "9e6319e00c42d774d0e67d5e8e56fc489e76dc7140434057776899ec871fa7cd"
+  "version": "0.99.230",
+  "tag": "playtest-v0.99.230",
+  "commit": "d44f5cb7a5c5a661f9d04be8d3925a2a2a5c451e",
+  "zip_sha256": "361b1adf35e0fc30619f5eb3141b151c9fd6d71accbf162f690b84992ba53c4f",
+  "index_sha256": "2fa88073cde5a0b21ac019ae5fc198578056bdb402e320357bd0b1595fe87014"
 }
