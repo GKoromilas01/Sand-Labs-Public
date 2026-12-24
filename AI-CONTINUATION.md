@@ -1,3 +1,6 @@
+# Sand Labs 4.52 — Shattered Crowns account pills
+On the hosted game page, Sign in / Sign up (or My account / Sign out) are now round buttons at the top-right of the game, the same look and place as the other apps. The old row under the start-menu buttons is hidden. Full screen and the gear moved just below them (Full screen highlighted in gold). Implemented in apps/shattered-crowns/account-placement.js by injecting into the same-origin game frame; no game file changed, no game push needed. ZIP builds played from disk have no account (nothing shown).
+
 # Sand Labs 4.50 — Pavlos 0.5 and Zoetica 0.10: both games now have a complete story with an ending
 Pavlos: chapter chip and finale (apps/pavlos/chapters.js, one ordered chapter list). Zoetica: Journey chip/panel and a finale at maximum land size. Save formats unchanged. Only these two apps changed; no generated media, no paid services. Add chapters by adding one entry to each list.
 

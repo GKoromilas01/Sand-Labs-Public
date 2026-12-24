@@ -44,3 +44,29 @@ function install(){
 function start(){clearInterval(timer);attempts=0;if(install())return;timer=setInterval(()=>{if(install()||++attempts>=480)clearInterval(timer)},250);}
 frame.addEventListener('load',start);window.addEventListener('sand-auth-update',()=>{if(!row?.isConnected)install();sync()});start();
 })();
+
+/* v4.52: account buttons as top-right pills inside the game page, same look and place as the other Sand Labs apps. */
+(()=>{'use strict';
+const frame=document.querySelector('iframe[title="Shattered Crowns game"]');if(!frame)return;
+async function act(kind){
+ try{const d=frame.contentDocument;if(d?.fullscreenElement)await d.exitFullscreen();else if(document.fullscreenElement)await document.exitFullscreen();}catch(_){}
+ if(kind==='signout'){document.querySelector('#sandAccountDialog [data-signout]')?.click();return}
+ document.querySelector('#sandAccount [data-account="'+kind+'"]')?.click();
+}
+function tick(){
+ let d;try{d=frame.contentDocument}catch(_){return}
+ if(!d||!d.body||!d.head)return;
+ if(!d.getElementById('scAcctPillsStyle')){
+  const st=d.createElement('style');st.id='scAcctPillsStyle';
+  st.textContent='#scHostedAccountRow{display:none!important}#scAcctPills{position:fixed;top:8px;right:10px;z-index:2147483647;display:flex;gap:8px}#scAcctPills button{font:600 14px/1 system-ui,sans-serif;padding:9px 15px;border-radius:999px;cursor:pointer;border:1px solid #17372f;background:#fff;color:#17372f;box-shadow:0 2px 8px #0003}#scAcctPills button.dark{background:#17372f;color:#fff}html.scAcct #sc74Settings{top:72px!important;right:8px!important}html.scAcct #sc74FsBtn{top:72px!important;right:46px!important;border-color:#ffe08a!important;color:#ffe08a!important;font-weight:800!important;box-shadow:0 0 0 1px #ffe08a66}';
+  d.head.append(st);
+ }
+ let box=d.getElementById('scAcctPills');
+ if(!box){box=d.createElement('div');box.id='scAcctPills';d.body.append(box);d.documentElement.classList.add('scAcct')}
+ const user=!!window.SandOnline?.getUser?.();const key=user?'in':'out';
+ if(box.dataset.k===key)return;box.dataset.k=key;box.replaceChildren();
+ const mk=(t,k,dark)=>{const b=d.createElement('button');b.type='button';b.textContent=t;if(dark)b.className='dark';b.addEventListener('click',()=>act(k));box.append(b)};
+ if(user){mk('My account','account',true);mk('Sign out','signout',false)}else{mk('Sign in','signin',true);mk('Sign up','signup',false)}
+}
+setInterval(tick,500);window.addEventListener('sand-auth-update',tick);
+})();
