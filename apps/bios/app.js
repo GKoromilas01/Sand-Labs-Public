@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
- const $=id=>document.getElementById(id),KEY='sandlabs-bios-v1';let doc=BiosModel.empty(),saving=false,lastStored=null,pending=null,generation=0,saveTimer;
+ const $=id=>document.getElementById(id),KEY='sandlabs-bios-v1';let doc=BiosModel.empty(),saving=true,lastStored=null,pending=null,generation=0,saveTimer;
  const accountManual=()=>window.SandProfileBoot?.cfg.manual===true&&window.SandProfileBoot.owner!=='guest';
  const announce=text=>$('status').textContent=text;
  function gather(){const origin=doc.draft.origin;doc.profile={name:$('name').value,title:$('bookTitle').value};doc.draft={id:doc.draft.id,title:$('memoryTitle').value,when:$('when').value,place:$('place').value,text:$('memoryText').value,chapter:$('memoryChapter').value};if(origin){doc.draft.origin=origin;doc.draft.reviewed=true;}}
