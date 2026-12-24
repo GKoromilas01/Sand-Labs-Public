@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.51",
+  "pageVersion": "4.53",
   "updated": "2026-12-24",
   "projects": [
     {
@@ -84,7 +84,7 @@
       "more": [],
       "next": "Play to the finale; more chapters can be added one entry at a time.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/sphinx.md",
-      "version": "0.5",
+      "version": "0.5.1",
       "category": "games"
     },
     {
