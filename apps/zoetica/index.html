@@ -3,7 +3,7 @@
 <head><script src="../shared/profile-core.js?v=1"></script><script src="../shared/profile-config.js?v=2"></script><script src="../shared/profile-bootstrap.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Zoetica — v0.9</title>
+<title>Zoetica — v0.10</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#03121c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#dff6ff;user-select:none;-webkit-user-select:none}
@@ -102,7 +102,7 @@ canvas#c{display:block;cursor:crosshair;touch-action:none}
 #saveDesk button{background:#153d4c;color:#dff6ff;border:1px solid #528c91;border-radius:6px;min-height:44px;padding:6px 9px;cursor:pointer}#saveStatus{margin-top:5px;max-width:420px}
 #ver{position:fixed;bottom:10px;right:12px;font-size:11px;opacity:.4;pointer-events:none}
 #hint{position:fixed;bottom:12px;left:14px;font-size:12px;opacity:.5;pointer-events:none}
-.overlay{position:fixed;inset:0;background:rgba(1,10,16,.8);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:10}
+.jList{list-style:none;padding:0;margin:10px 0;font-size:14px;line-height:1.8}.jList li::before{content:"\25CB  ";opacity:.6}.jList li.done::before{content:"\2713  ";color:#6ee7a0;opacity:1}.jList li.now{font-weight:700}#journeyChip{opacity:.9;cursor:pointer;pointer-events:auto}@media(max-width:520px){#journeyBtn{display:none}#zoeticaAccountEntry{bottom:84px!important}}#journeyP{z-index:60}#jText p{margin:0 0 8px}.overlay{position:fixed;inset:0;background:rgba(1,10,16,.8);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:10}
 .card{background:linear-gradient(160deg,#0a2a3a,#061a26);border:1px solid rgba(143,240,200,.2);border-radius:18px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 #title .card{max-width:480px;text-align:center}
 #title h1{font-size:54px;letter-spacing:.02em;background:linear-gradient(90deg,#5fd3ff,#8ff0c8);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -149,7 +149,7 @@ canvas#c{display:block;cursor:crosshair;touch-action:none}
   <div class="bar"><i id="hpBar"></i></div>
   <div class="lbl"><span id="sizeLbl">Size 1</span> · growth</div>
   <div class="bar"><i id="growBar"></i></div>
-  <div id="goalGuide"><b id="evolutionGoal">Your next step</b><p id="goalHint">Collect food to grow.</p></div><div class="lbl">Dash</div>
+  <div id="journeyChip" class="lbl" role="button" tabindex="0" title="Open your journey (J)" style="margin-top:6px"></div><div id="goalGuide"><b id="evolutionGoal">Your next step</b><p id="goalHint">Collect food to grow.</p></div><div class="lbl">Dash</div>
   <div class="bar"><i id="dashBar"></i></div>
 </div>
 <div id="eco" class="hidden"><div class="lbl">Ecosystem</div><div id="ecoList"></div><div id="ecoTip">Click a species to see its history</div><button id="treeBtn" class="lk" style="margin:4px 0 0;font-size:12px">Open the tree of life (T)</button><div id="ecoTime" title="Learn about deep time"><span>Deep time</span><b id="dtVal">0 years</b></div><div id="ecoFood" title="Learn about food webs"><span>Pond food</span><span id="foodBar"><i id="foodFill"></i></span></div><div id="nextEvo"></div></div>
@@ -180,6 +180,12 @@ canvas#c{display:block;cursor:crosshair;touch-action:none}
     <div style="font-size:13px;opacity:.7;margin:4px 0 6px">Evolution highlights play automatically for up to10 seconds. Skip at any time. Longer optional films remain in this library.</div>
     <div id="filmList"></div>
     <button class="btn" id="filmsClose" style="margin-top:10px">Back to the game</button>
+  </div>
+</div>
+<div id="journeyP" class="overlay hidden">
+  <div class="card" style="grid-template-columns:1fr;width:min(600px,95vw)">
+    <div><div id="jEyebrow" class="lbl"></div><h2 id="jTitle" style="font-size:24px;margin:4px 0 8px"></h2><div id="jText" style="font-size:14px;line-height:1.55"></div><ul id="jList" class="jList"></ul><div id="jStats" style="font-size:13px;opacity:.8;margin:6px 0 10px"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="jKeep">Back to the game</button><button class="btn hidden" id="jNew">Start a new life</button></div></div>
   </div>
 </div>
 <div id="filmP" class="hidden">
@@ -227,16 +233,16 @@ canvas#c{display:block;cursor:crosshair;touch-action:none}
 </div>
 <div id="banner"><b id="bT"></b><span id="bS"></span></div>
 <div id="toast"></div>
-<div id="actions" class="hidden"><button id="filmsBtn">Films (F)</button><button id="dashBtn">Dash (Space)</button><button id="evoBtn">Evolve (E)</button><button id="leaveBtn" class="hidden ready">Leave the water</button></div>
+<div id="actions" class="hidden"><button id="filmsBtn">Films (F)</button><button id="journeyBtn">Journey (J)</button><button id="dashBtn">Dash (Space)</button><button id="evoBtn">Evolve (E)</button><button id="leaveBtn" class="hidden ready">Leave the water</button></div>
 <div id="hint" class="hidden">Move: mouse, touch or WASD · Dash: Space · Evolve: E · Tree: T · Films: F</div>
 <button type="button" id="zoeticaAccountEntry" style="position:fixed;right:12px;bottom:32px;z-index:9">My account / Save</button><div id="saveDesk" style="position:fixed;bottom:100px;left:12px;z-index:25;max-width:calc(100vw - 24px);background:#102836;padding:8px;border-radius:10px;font-size:12px"><button id="saveBtn">Save now</button> <button id="backupBtn">Download backup</button> <button id="restoreBtn">Restore file</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><div id="saveStatus" role="status">Autosaves every 8 seconds while playing. Backups use save format 1.</div><div id="restoreConfirm" hidden><span id="restoreName"></span> replaces your current life. <button id="restoreApply">Replace with backup</button> <button id="restoreCancel">Cancel</button></div></div>
-<div id="ver">Zoetica v0.9</div>
+<div id="ver">Zoetica v0.10</div>
 
 <div id="title" class="overlay">
   <div class="card">
     <div data-sand-account-mount></div>
     <h1>Zoetica</h1>
-    <div class="sub">v0.9 · Cell and Creature stages · sound on</div>
+    <div class="sub">v0.10 · Cell and Creature stages · a full journey with an ending · sound on</div>
     <ul>
       <li>Swim with the mouse (or touch / WASD). Eat green plants for DNA.</li>
       <li>Press <b>E</b> to evolve: spend DNA on spikes, flagella, armour, eyes and mouths.</li>
@@ -268,7 +274,7 @@ canvas#c{display:block;cursor:crosshair;touch-action:none}
   </div>
 </div>
 
-<details id="itemGuide"><summary>Special items</summary><p>Mineral crystal: +1.2 DNA/growth. Repair vesicle: up to20 health. Current seed: short speed burst and ready dash. Swim or walk into an item to collect it.</p><p id="itemStatus" role="status">Explore to find three new item types.</p></details><style>#itemGuide{position:fixed;left:12px;bottom:64px;z-index:15;background:#102c30e8;color:#e6f4db;padding:9px 12px;border:1px solid #668d83;border-radius:9px;font:12px/1.6 system-ui;max-width:min(320px,calc(100vw - 24px))}#itemGuide summary{cursor:pointer}#itemGuide p{margin:6px 0}</style><script src="backup.js?v=0.9"></script><script src="items.js?v=0.9"></script><script src="goals.js?v=0.9"></script><script src="adaptations.js?v=0.9"></script>
+<details id="itemGuide"><summary>Special items</summary><p>Mineral crystal: +1.2 DNA/growth. Repair vesicle: up to20 health. Current seed: short speed burst and ready dash. Swim or walk into an item to collect it.</p><p id="itemStatus" role="status">Explore to find three new item types.</p></details><style>#itemGuide{position:fixed;left:12px;bottom:64px;z-index:15;background:#102c30e8;color:#e6f4db;padding:9px 12px;border:1px solid #668d83;border-radius:9px;font:12px/1.6 system-ui;max-width:min(320px,calc(100vw - 24px))}#itemGuide summary{cursor:pointer}#itemGuide p{margin:6px 0}</style><script src="backup.js?v=0.9"></script><script src="items.js?v=0.9"></script><script src="goals.js?v=0.9"></script><script src="adaptations.js?v=0.10"></script>
 <script>
 (()=>{
 'use strict';
@@ -645,6 +651,8 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;
   if(k===' '){e.preventDefault();dash();}
   if(panel==='film'){e.preventDefault();if(k===' ')toggleFilmPause();if(k==='arrowright')$('fNext').click();if(k==='escape')endFilm();return;}
   if(panel==='films'){if(k==='escape'||k==='f')closeFilms();return;}
+  if(panel==='journey'){if(k==='escape'||k==='j')closeJourney();return;}
+  if(k==='j'&&!panel){openJourney();return;}
   if(k==='f'&&!panel){openFilms();return;}
   if(panel==='tree'){if(k==='escape'||k==='t')closeTree();return;}
   if(k==='t'&&!panel)openTree();
@@ -657,6 +665,11 @@ function showGame(){setTimeout(()=>unlockFilm(0),9000);audioInit();$('title').cl
 $('startBtn').onclick=()=>{if(readSave()&&!confirm('Start a new life and replace the saved life? Download a backup first to keep it.'))return;clearSave();init();showGame();banner('A new life begins','Eat the green plants to gather DNA. Then press E to evolve.');};
 $('contBtn').onclick=()=>{const d=readSave();if(!d||!loadGame(d)){toast('Saved game is invalid. Restore a valid backup or start a new life.');return;}showGame();banner('Welcome back','Your species and its whole world have been restored.');};
 $('dashBtn').onclick=()=>dash();
+$('journeyBtn').onclick=()=>openJourney();
+$('journeyChip').onclick=()=>openJourney();
+$('journeyChip').onkeydown=e=>{if(e.key==='Enter')openJourney();};
+$('jKeep').onclick=()=>closeJourney();
+$('jNew').onclick=()=>{closeJourney(true);$('startBtn').onclick();};
 $('lnClose').onclick=()=>closeLearn();
 $('treeBtn').onclick=()=>openTree();
 $('treeClose').onclick=()=>closeTree();
@@ -1498,6 +1511,31 @@ function openFilms(){
   $('filmsP').classList.remove('hidden');
 }
 function closeFilms(quiet){paused=false;panel=null;$('filmsP').classList.add('hidden');if(!quiet)sfx('click');}
+
+// ---- the journey: ONE ordered chapter list with a real ending (0.10) ----
+// To add a chapter later: add one entry to JOURNEY (id, title, goal, done()) before the last one; the last entry is the finale.
+// Everything is derived from the existing game state, so saves and backups are unchanged.
+const JOURNEY=[
+ {id:'grow',title:'A growing cell',goal:'Eat the green plants and reach size 2 in the sea.',done:()=>stage==='land'||curSize()>=2},
+ {id:'hunt',title:'Hunter of the sea',goal:'Grow to size 4. Bigger cells can hunt the smaller ones.',done:()=>stage==='land'||curSize()>=4},
+ {id:'ready',title:'Ready for the land',goal:'Reach size 5, then choose Leave the water.',done:()=>stage==='land'||curSize()>=5},
+ {id:'land',title:'First steps on land',goal:'Leave the water and begin life on land.',done:()=>stage==='land'},
+ {id:'finale',title:'Master of the land',goal:'Grow your land creature to its maximum size.',done:()=>stage==='land'&&!!lp&&lp.g.size>=5}
+];
+const JOURNEY_END={eyebrow:'THE END \u00b7 FOR NOW',title:'Your genes made it.',lines:['From a single cell in a warm sea to a creature that rules the land: every step was paid for in DNA.','Richard Dawkins described living things as survival machines built by their genes. Your creature is one more link in a chain that has kept copying itself for almost four billion years.','You can keep playing, or start a new life and take a different path.']};
+function journeyProg(){const list=JOURNEY.map(c=>({id:c.id,title:c.title,goal:c.goal,done:!!c.done()}));const cur=list.findIndex(c=>!c.done);return{list,cur:cur<0?list.length-1:cur,done:list.filter(c=>c.done).length,total:list.length,complete:list[list.length-1].done};}
+function journeyChip(){const p=journeyProg();$('journeyChip').textContent='Journey '+(p.complete?p.total:p.cur+1)+'/'+p.total+' \u00b7 '+p.list[p.cur].title+(p.complete?' \u2713':'');}
+function openJourney(isEnd){if(panel||!running)return;const p=journeyProg(),fin=!!isEnd||p.complete;paused=true;panel='journey';sfx('click');
+  $('jEyebrow').textContent=fin?JOURNEY_END.eyebrow:'YOUR JOURNEY';$('jTitle').textContent=fin?JOURNEY_END.title:p.list[p.cur].title;
+  $('jText').innerHTML=fin?JOURNEY_END.lines.map(t=>'<p>'+t+'</p>').join(''):'<p>'+p.list[p.cur].goal+'</p>';
+  $('jList').innerHTML=p.list.map((c,i)=>'<li class="'+(c.done?'done':'')+(i===p.cur&&!c.done?' now':'')+'">'+c.title+'</li>').join('');
+  $('jStats').textContent=fin?'Films unlocked: '+filmsUnl.filter(Boolean).length+'/'+filmsUnl.length+' \u00b7 Adaptation path: '+adaptationFocus:'Chapters completed: '+p.done+'/'+p.total;
+  $('jKeep').textContent=fin?'Keep playing':'Back to the game';$('jNew').classList.toggle('hidden',!fin);$('journeyP').classList.remove('hidden');}
+function closeJourney(quiet){paused=false;panel=null;$('journeyP').classList.add('hidden');if(!quiet)sfx('click');}
+let jPrevLand=null,jPending=false;
+setInterval(()=>{if(!running){jPrevLand=null;jPending=false;return;}journeyChip();const land=(stage==='land'&&lp)?lp.g.size:0;
+  if(jPrevLand===null)jPrevLand=land;else{if(jPrevLand<5&&land>=5)jPending=true;jPrevLand=land;}
+  if(jPending&&!panel&&!paused&&!introOn){jPending=false;openJourney(true);}},500);
 
 // ---- player ----
 let film=null,voiceOn=true,filmVoice=null;

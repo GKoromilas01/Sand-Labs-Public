@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.49",
-  "updated": "2026-12-03",
+  "pageVersion": "4.50",
+  "updated": "2026-12-24",
   "projects": [
     {
       "id": "bio",
@@ -72,19 +72,19 @@
       "tint": "#E5C78F",
       "name": "Pavlos O Ellinaras",
       "alias": "Formerly The Grumpy Sphinx",
-      "what": "A comic five-location island adventure. Organise a festival, solve connected puzzles and continue your saved story in Greek or English.",
+      "what": "A comic five-location island adventure with a real ending. Organise a festival, solve connected puzzles and continue your saved story in Greek or English.",
       "st": "dev",
       "stl": "Playable beta",
       "main": {
-        "t": "Pavlos 0.4",
-        "u": "apps/pavlos/index.html?v=0.4&account=1&focus=1",
-        "d": "28 Nov 2026",
+        "t": "Pavlos 0.5",
+        "u": "apps/pavlos/index.html?v=0.5&account=1&focus=1",
+        "d": "24 Dec 2026",
         "label": "Play Pavlos"
       },
       "more": [],
-      "next": "Explore the community hall and backstage, follow three-step hints and keep progress with Save / Continue or a JSON backup.",
+      "next": "Play to the finale; more chapters can be added one entry at a time.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/sphinx.md",
-      "version": "0.4",
+      "version": "0.5",
       "category": "games"
     },
     {
@@ -135,19 +135,19 @@
       "tint": "#8FD3C2",
       "name": "Zoetica",
       "alias": "The Spore-like game · formerly Life AI",
-      "what": "Guide life from water to land. Choose adaptations with real survival benefits and tradeoffs.",
+      "what": "Guide life from water to land and reach the ending. Choose adaptations with real survival benefits and tradeoffs.",
       "st": "live",
       "stl": "Playable beta",
       "main": {
-        "t": "Zoetica 0.9",
-        "u": "apps/zoetica/index.html?v=0.9&account=1&focus=1",
-        "d": "28 Nov 2026",
+        "t": "Zoetica 0.10",
+        "u": "apps/zoetica/index.html?v=0.10&account=1&focus=1",
+        "d": "24 Dec 2026",
         "label": "Play Zoetica"
       },
       "more": [],
-      "next": "Open Evolve to choose Scout, Guardian or Hunter. Each path change costs12 DNA and carries to the Creature stage.",
+      "next": "Follow the Journey chip from a single cell to a master of the land.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/life.md",
-      "version": "0.9",
+      "version": "0.10",
       "category": "games"
     }
   ]
