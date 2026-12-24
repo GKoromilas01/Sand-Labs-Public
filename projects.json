@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.50",
+  "pageVersion": "4.51",
   "updated": "2026-12-24",
   "projects": [
     {
@@ -35,7 +35,7 @@
       "stl": "Working prototype",
       "main": {
         "t": "Coin Intel 10.83.5",
-        "u": "https://coinintel-beta.onrender.com/?focus=1",
+        "u": "https://coinintel-beta.onrender.com/",
         "d": "27 Nov 2026",
         "label": "Open Coin Intel"
       },
