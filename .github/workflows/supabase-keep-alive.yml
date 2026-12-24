@@ -1,0 +1,22 @@
+name: Keep Sand Labs Supabase alive
+# Free Supabase projects are paused after about 7 days without activity. This makes one
+# small public read request per day with the PUBLIC publishable key (already in
+# apps/shared/online-config.js). No secrets are used and nothing is written.
+on:
+  schedule:
+    - cron: "43 6 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read request to the Sand Labs project
+        run: |
+          URL=https://ybixywvtgnwbyadkejbj.supabase.co
+          KEY=sb_publishable_TiI-aobJmy8hPYYeLFcgxA_7tq1hbdj
+          for path in "/rest/v1/pitchlab_device_archives?select=id&limit=1" "/auth/v1/settings"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 -H "apikey: $KEY" "$URL$path" || true)
+            echo "$path -> HTTP $code"
+          done
