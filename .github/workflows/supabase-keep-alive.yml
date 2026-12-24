@@ -4,7 +4,7 @@ name: Keep Sand Labs Supabase alive
 # apps/shared/online-config.js). No secrets are used and nothing is written.
 on:
   schedule:
-    - cron: "43 6 * * *"
+    - cron: "43 6 */3 * *"
   workflow_dispatch:
 permissions: {}
 jobs:
