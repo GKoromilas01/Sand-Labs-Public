@@ -19,7 +19,7 @@ function validateBackup(d){
   return Object.entries(parts).every(([k,max])=>(!land&&['toxin','chloro'].includes(k)&&g[k]===undefined)||int(g[k],['eye','eyes','legs'].includes(k)?1:0,max))&&(land?['herb','carn','omni']:['filter','jaw','omni']).includes(g.mouth);
  };
  const budget=b=>obj(b)&&['grazer','hunter','apex'].every(k=>int(b[k],0,100));
- const player=(p,land=false)=>obj(p)&&genome(p.g,land)&&['x','y'].every(k=>num(p[k],0,land?2800:2300))&&['dna','growth','kills','deaths'].every(k=>num(p[k]));
+ const player=(p,land=false)=>obj(p)&&genome(p.g,land)&&['x','y'].every(k=>num(p[k],0,land?2800:2300))&&['dna','growth','kills','deaths'].every(k=>num(p[k]))&&(p.calls===undefined||int(p.calls,0,100000));
  if(!player(d.player)||!['plantDNA','meatDNA','sporesEaten','apexKills'].every(k=>num(d.player[k]))||!Array.isArray(d.player.forms)||d.player.forms.length>10000||!d.player.forms.every(f=>obj(f)&&num(f.t)&&text(f.txt)))fail();
  if(!num(d.time)||!int(d.spId,1)||!num(d.dirT,-100,10000)||!num(d.pressured)||!num(d.random)||!bool(d.apexDone)||!bool(d.stageShown)||!budget(d.budget)||!['cell','land'].includes(d.stage))fail();
  if(!Array.isArray(d.patches)||d.patches.length!==7||!d.patches.every(p=>Array.isArray(p)&&p.length===3&&num(p[0],0,2300)&&num(p[1],0,2300)&&num(p[2],0,10)))fail();
