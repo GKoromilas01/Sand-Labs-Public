@@ -1,0 +1,2 @@
+(()=>{const st=document.createElement('style');st.textContent='.stats{display:flex!important;gap:18px;flex-wrap:wrap;padding:6px 4px;margin:6px 0}.stats article{flex:none!important;display:flex;gap:8px;align-items:baseline;border:0!important;box-shadow:none!important;background:none!important;padding:0!important}.stats article b{font-size:16px!important}';document.head.appendChild(st);
+document.querySelectorAll('h2').forEach(h=>{if(/Build the knowledge base/i.test(h.textContent)){const c=h.closest('article,section');if(c)c.style.display='none'}})})();
