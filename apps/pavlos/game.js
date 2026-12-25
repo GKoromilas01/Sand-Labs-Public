@@ -3,8 +3,8 @@
  const $=id=>document.getElementById(id);let state=PavlosPuzzle.initial(),selected=null,started=false,room='cafe',hintLevel=0,savedAdventure=null,pendingRestore=null,restoreGeneration=0,recoveryRaw=null;const main=document.querySelector('.cabinet');main.inert=true;
  const svg=$('scene').querySelector('svg'),cafeArt=svg.innerHTML,hero=$('pavlos-art').outerHTML;
  const labels={mitsos:'Talk to Mitsos',radio:'Use Radio',spoon:'Pick up Spoon',ledger:'Inspect Ledger',speech:'Make a speech',grinder:'Coffee grinder',poster:'Read Poster',clerk:'Talk to the clerk',fountain:'The fountain',key:'Pick up brass key',boat:'Talk to the captain',gull:'The gull'};
- Object.assign(labels,{tools:'Borrow tools',cable:'Pick up cable',microphone:'Repair microphone',rope:'Pick up rope',curtain:'Open curtain',lectern:'Post programme',supplies:'Arrange supplies',festival:'Start festival'});
- const items={spoon:'🥄 Spoon',key:'Brass key',coffee:'Coffee',permit:'Festival permit',tools:'Tool kit',cable:'Audio cable',rope:'Rope',programme:'Festival programme'};
+ Object.assign(labels,{tools:'Borrow tools',cable:'Pick up cable',microphone:'Repair microphone',rope:'Pick up rope',curtain:'Open curtain',lectern:'Post programme',supplies:'Arrange supplies',festival:'Start festival',megaphone:'Borrow megaphone',drawer:'Open drawer',forms:'Form desk',submit:'Submit signed form',mayor:'Talk to the mayor',easter:'Sound the Easter megaphone'});
+ const items={spoon:'🥄 Spoon',key:'Brass key',coffee:'Coffee',permit:'Festival permit',tools:'Tool kit',cable:'Audio cable',rope:'Rope',programme:'Festival programme',megaphone:'Easter megaphone',stamp:'Approval stamp',form:'Form P-17',stampedform:'Stamped form',signedform:'Signed form'};
  document.querySelectorAll('.guide-copy').forEach(host=>host.append($('guideTemplate').content.cloneNode(true)));
  $('gameLanguage').addEventListener('change',()=>PavlosLanguage.set($('gameLanguage').value));
  $('inventoryToggle').onclick=()=>{const open=$('inventoryDrawer').hidden;$('inventoryDrawer').hidden=!open;$('inventoryToggle').setAttribute('aria-expanded',String(open));};

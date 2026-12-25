@@ -3,7 +3,7 @@
 <head><script src="../shared/profile-core.js?v=1"></script><script src="../shared/profile-config.js?v=2"></script><script src="../shared/profile-bootstrap.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Zoetica — v0.10</title>
+<title>Zoetica — v0.11</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#03121c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#dff6ff;user-select:none;-webkit-user-select:none}
@@ -234,15 +234,15 @@ canvas#c{display:block;cursor:crosshair;touch-action:none}
 <div id="banner"><b id="bT"></b><span id="bS"></span></div>
 <div id="toast"></div>
 <div id="actions" class="hidden"><button id="filmsBtn">Films (F)</button><button id="journeyBtn">Journey (J)</button><button id="dashBtn">Dash (Space)</button><button id="evoBtn">Evolve (E)</button><button id="leaveBtn" class="hidden ready">Leave the water</button></div>
-<div id="hint" class="hidden">Move: mouse, touch or WASD · Dash: Space · Evolve: E · Tree: T · Films: F</div>
+<div id="hint" class="hidden">Move: mouse, touch or WASD · Dash: Space · Evolve: E · Tree: T · Films: F · Call kin: C (on land)</div>
 <button type="button" id="zoeticaAccountEntry" style="position:fixed;right:12px;bottom:32px;z-index:9">My account / Save</button><div id="saveDesk" style="position:fixed;bottom:100px;left:12px;z-index:25;max-width:calc(100vw - 24px);background:#102836;padding:8px;border-radius:10px;font-size:12px"><button id="saveBtn">Save now</button> <button id="backupBtn">Download backup</button> <button id="restoreBtn">Restore file</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><div id="saveStatus" role="status">Autosaves every 8 seconds while playing. Backups use save format 1.</div><div id="restoreConfirm" hidden><span id="restoreName"></span> replaces your current life. <button id="restoreApply">Replace with backup</button> <button id="restoreCancel">Cancel</button></div></div>
-<div id="ver">Zoetica v0.10</div>
+<div id="ver">Zoetica v0.11</div>
 
 <div id="title" class="overlay">
   <div class="card">
     <div data-sand-account-mount></div>
     <h1>Zoetica</h1>
-    <div class="sub">v0.10 · Cell and Creature stages · a full journey with an ending · sound on</div>
+    <div class="sub">v0.11 · Cell and Creature stages · a full journey with an ending · sound on</div>
     <ul>
       <li>Swim with the mouse (or touch / WASD). Eat green plants for DNA.</li>
       <li>Press <b>E</b> to evolve: spend DNA on spikes, flagella, armour, eyes and mouths.</li>
@@ -653,6 +653,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;
   if(panel==='films'){if(k==='escape'||k==='f')closeFilms();return;}
   if(panel==='journey'){if(k==='escape'||k==='j')closeJourney();return;}
   if(k==='j'&&!panel){openJourney();return;}
+  if(k==='c'&&!e.repeat&&!panel&&!paused&&stage==='land'&&lp){landCall();return;}
   if(k==='f'&&!panel){openFilms();return;}
   if(panel==='tree'){if(k==='escape'||k==='t')closeTree();return;}
   if(k==='t'&&!panel)openTree();
@@ -1520,7 +1521,9 @@ const JOURNEY=[
  {id:'hunt',title:'Hunter of the sea',goal:'Grow to size 4. Bigger cells can hunt the smaller ones.',done:()=>stage==='land'||curSize()>=4},
  {id:'ready',title:'Ready for the land',goal:'Reach size 5, then choose Leave the water.',done:()=>stage==='land'||curSize()>=5},
  {id:'land',title:'First steps on land',goal:'Leave the water and begin life on land.',done:()=>stage==='land'},
- {id:'finale',title:'Master of the land',goal:'Grow your land creature to its maximum size.',done:()=>stage==='land'&&!!lp&&lp.g.size>=5}
+ {id:'pack',title:'Your first pack',goal:'Grow to size 3, then press C to call your kin.',done:()=>stage==='land'&&!!lp&&(lp.calls||0)>=1},
+ {id:'call',title:'Learn to call',goal:'Call your kin 5 times (press C, about every 4 seconds).',done:()=>stage==='land'&&!!lp&&(lp.calls||0)>=5},
+ {id:'finale',title:'Master of the land',goal:'Grow your land creature to its maximum size.',done:()=>stage==='land'&&!!lp&&lp.g.size>=5&&(lp.calls||0)>=5}
 ];
 const JOURNEY_END={eyebrow:'THE END \u00b7 FOR NOW',title:'Your genes made it.',lines:['From a single cell in a warm sea to a creature that rules the land: every step was paid for in DNA.','Richard Dawkins described living things as survival machines built by their genes. Your creature is one more link in a chain that has kept copying itself for almost four billion years.','You can keep playing, or start a new life and take a different path.']};
 function journeyProg(){const list=JOURNEY.map(c=>({id:c.id,title:c.title,goal:c.goal,done:!!c.done()}));const cur=list.findIndex(c=>!c.done);return{list,cur:cur<0?list.length-1:cur,done:list.filter(c=>c.done).length,total:list.length,complete:list[list.length-1].done};}
@@ -1533,8 +1536,8 @@ function openJourney(isEnd){if(panel||!running)return;const p=journeyProg(),fin=
   $('jKeep').textContent=fin?'Keep playing':'Back to the game';$('jNew').classList.toggle('hidden',!fin);$('journeyP').classList.remove('hidden');}
 function closeJourney(quiet){paused=false;panel=null;$('journeyP').classList.add('hidden');if(!quiet)sfx('click');}
 let jPrevLand=null,jPending=false;
-setInterval(()=>{if(!running){jPrevLand=null;jPending=false;return;}journeyChip();const land=(stage==='land'&&lp)?lp.g.size:0;
-  if(jPrevLand===null)jPrevLand=land;else{if(jPrevLand<5&&land>=5)jPending=true;jPrevLand=land;}
+setInterval(()=>{if(!running){jPrevLand=null;jPending=false;return;}journeyChip();const land=journeyProg().complete?1:0;
+  if(jPrevLand===null)jPrevLand=land;else{if(jPrevLand<1&&land>=1)jPending=true;jPrevLand=land;}
   if(jPending&&!panel&&!paused&&!introOn){jPending=false;openJourney(true);}},500);
 
 // ---- player ----
@@ -1677,7 +1680,7 @@ function landInit(){
   const g={size:1,legs:1,tail:0,horns:0,claws:0,shell:0,eyes:1,mouth:trait==='Herbivore'?'herb':trait==='Carnivore'?'carn':'omni'};
   if(trait==='Herbivore')g.shell=1;if(trait==='Carnivore')g.claws=1;if(trait==='Omnivore')g.legs=2;
   lp=lNew({id:0,name:'Your species',hue:PLAYER_HUE,role:'player'},g,nest.x+80,nest.y,true);
-  Object.assign(lp,{dna:0,growth:0,inv:2,calm:0,kills:0,deaths:0,trait,photoAcc:0});
+  Object.assign(lp,{dna:0,growth:0,inv:2,calm:0,kills:0,deaths:0,trait,photoAcc:0,calls:0,callCd:0});
   LE.push(lp);
   lMakeSpecies({name:'Mossback',hue:96,role:'grazer',w:1.4,genome:{size:1,legs:1,tail:1,horns:0,claws:0,shell:1,eyes:1,mouth:'herb'}});
   lMakeSpecies({name:'Longstride',hue:44,role:'grazer',w:0.8,genome:{size:2,legs:3,tail:0,horns:1,claws:0,shell:0,eyes:2,mouth:'herb'}});
@@ -1685,11 +1688,16 @@ function landInit(){
   lTargets();for(const s of landSpecies)for(let i=0;i<s.target;i++)lSpawn(s,s.role==='grazer'?250:650);
   player.forms.push({t:Math.floor(time),txt:'Left the water as a '+trait.toLowerCase()+' creature'});
 }
-function landSerialize(){if(!lp)return null;return {lp:{g:lp.g,x:lp.x,y:lp.y,dna:lp.dna,growth:lp.growth,kills:lp.kills,deaths:lp.deaths,trait:lp.trait},
+function landCall(){if(lp.callCd>0){toast('Wait a moment before calling again.');return;}
+  if(lp.g.size<3){toast('Your kin only answer a creature of size 3 or more.');return;}
+  lp.callCd=4;lp.calls=(lp.calls||0)+1;burst(lp.x,lp.y,PLAYER_HUE,26,140);sfx('grow');
+  if(lp.calls===1)banner('Your first call','Far away, others of your kind lift their heads. This is how a pack begins.','land');
+  else if(lp.calls===5)banner('A call they know','Your kin now answer from further away. Learning to call is the first step of a tribe.','land');}
+function landSerialize(){if(!lp)return null;return {lp:{g:lp.g,x:lp.x,y:lp.y,dna:lp.dna,growth:lp.growth,kills:lp.kills,deaths:lp.deaths,trait:lp.trait,calls:lp.calls||0},
   sp:landSpecies.map(s=>s.id),apex:lApex,budget:Object.assign({},LBUDGET),dirT:ldir.t};}
 function landRestore(L){
   LE=[];lmeat=[];makeTrees();landSpecies=(L.sp||[]).map(id=>allSp[id]).filter(Boolean);lApex=!!L.apex;Object.assign(LBUDGET,L.budget||{});ldir.t=L.dirT||170;
-  const P=L.lp;lp=lNew({id:0,name:'Your species',hue:PLAYER_HUE,role:'player'},P.g,P.x,P.y,true);Object.assign(lp,{dna:P.dna,growth:P.growth,inv:2,calm:0,kills:P.kills||0,deaths:P.deaths||0,trait:P.trait||'Omnivore'});
+  const P=L.lp;lp=lNew({id:0,name:'Your species',hue:PLAYER_HUE,role:'player'},P.g,P.x,P.y,true);Object.assign(lp,{dna:P.dna,growth:P.growth,inv:2,calm:0,kills:P.kills||0,deaths:P.deaths||0,trait:P.trait||'Omnivore',calls:P.calls||0,callCd:0});
   LE.push(lp);lTargets();for(const s of landSpecies)for(let i=0;i<s.target;i++)lSpawn(s,s.role==='grazer'?250:650);
 }
 
@@ -1749,7 +1757,7 @@ function landDie(){
   banner('You hatched again at your nest','You lost only '+lost+' DNA. Your nest keeps your species safe: return to it to heal and to evolve.','eggs');
 }
 function landUpdate(dt){
-  itemTick(lp,dt,LW);
+  itemTick(lp,dt,LW);lp.callCd=Math.max(0,(lp.callCd||0)-dt);
   time+=dt;lInput();
   for(const c of LE)if(!c.isPlayer)lAI(c,dt);
   for(const c of LE)lMove(c,dt);
@@ -1779,7 +1787,7 @@ function landUpdate(dt){
   const g=lp.g;
   if(g.size<5&&lp.growth>=LSIZE_AT[g.size]){g.size++;lRefresh(lp);lp.hp=lp.st.maxHp;burst(lp.x,lp.y,PLAYER_HUE,24,120);sfx('grow');
     if(g.size<5)banner('Your creature grew!','Size '+g.size+'. Bigger and stronger: fewer hunters dare to chase you.','legs');
-    else banner('Size 5: the top of the food chain','Your species is ready to live in groups. The Tribe stage comes in a later version.','land');}
+    else banner('Size 5: the top of the food chain','Your species is ready to live in groups. Now press C to call your kin and begin a tribe.','land');}
   if(!lApex&&g.size>=3){lApex=true;const ap=lMakeSpecies({name:'Dreadhorn',hue:282,role:'apex',w:1,genome:{size:6,legs:2,tail:1,horns:3,claws:2,shell:2,eyes:2,mouth:'carn'}});
     LBUDGET.apex=2;lTargets();for(let i=0;i<ap.target;i++)lSpawn(ap,800);banner('The ground shakes','A Dreadhorn, an apex predator, roams the forest. It hunts everything. Stay near your nest or grow horns and a shell to face it.','apex');sfx('apex');}
   // populations, ecosystem, director, music danger, autosave
