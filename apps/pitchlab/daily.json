@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "0.7",
- "updatedAt": "2026-12-24T07:12:49.126Z",
+ "updatedAt": "2026-12-25T07:31:29.387Z",
  "timezone": "Europe/Athens",
  "notice": "On-demand data: refresh occurs only while this app is opened or when you press Refresh. Saved on this device; the shared published record and private SQLite are separate. No scheduled collection, AI news interpretation or real betting. Eligible pre-match headlines are screened for team-news uncertainty; probabilities are not adjusted by keyword matches.",
  "entries": [
@@ -34052,9 +34052,9 @@
   "enabled": true,
   "mode": "GitHub Actions, plain program, no AI",
   "selectTime": "first run after 03:00 Europe/Athens",
-  "lastRunAt": "2026-12-24T07:12:49.126Z",
+  "lastRunAt": "2026-12-25T07:31:29.387Z",
   "lastPhase": "select",
-  "lastSelectDay": "2026-12-24",
+  "lastSelectDay": "2026-12-25",
   "note": "At the first run after 03:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results."
  },
  "paperExperiments": [
@@ -34798,7 +34798,7 @@
   }
  ],
  "liveRefresh": {
-  "checkedAt": "2026-12-24T07:12:49.126Z",
+  "checkedAt": "2026-12-25T07:31:29.387Z",
   "status": "success",
   "errors": [],
   "storage": "this device",
@@ -34806,7 +34806,7 @@
   "mode": "on-open/manual only"
  },
  "paperDayStatus": {
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "status": "waiting",
   "reason": "EUR10 remains unallocated: two eligible upcoming fixtures with fresh prices and positive unvalidated model hypotheses are required.",
   "budget": 10
