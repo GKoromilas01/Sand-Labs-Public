@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.54",
+  "pageVersion": "4.55",
   "updated": "2026-12-25",
   "projects": [
     {
@@ -76,15 +76,15 @@
       "st": "dev",
       "stl": "Playable beta",
       "main": {
-        "t": "Pavlos 0.6",
-        "u": "apps/pavlos/index.html?v=0.6&account=1&focus=1",
+        "t": "Pavlos 0.7",
+        "u": "apps/pavlos/index.html?v=0.7&account=1&focus=1",
         "d": "25 Dec 2026",
         "label": "Play Pavlos"
       },
       "more": [],
       "next": "Play to the finale; more chapters can be added one entry at a time.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/sphinx.md",
-      "version": "0.5.1",
+      "version": "0.7",
       "category": "games"
     },
     {
@@ -139,15 +139,15 @@
       "st": "live",
       "stl": "Playable beta",
       "main": {
-        "t": "Zoetica 0.11",
-        "u": "apps/zoetica/index.html?v=0.11&account=1&focus=1",
+        "t": "Zoetica 0.12",
+        "u": "apps/zoetica/index.html?v=0.12&account=1&focus=1",
         "d": "25 Dec 2026",
         "label": "Play Zoetica"
       },
       "more": [],
       "next": "Follow the Journey chip from a single cell to a master of the land.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/life.md",
-      "version": "0.10",
+      "version": "0.12",
       "category": "games"
     }
   ]

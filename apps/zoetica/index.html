@@ -3,7 +3,7 @@
 <head><script src="../shared/profile-core.js?v=1"></script><script src="../shared/profile-config.js?v=2"></script><script src="../shared/profile-bootstrap.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Zoetica — v0.11</title>
+<title>Zoetica — v0.12</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#03121c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#dff6ff;user-select:none;-webkit-user-select:none}
@@ -234,15 +234,15 @@ canvas#c{display:block;cursor:crosshair;touch-action:none}
 <div id="banner"><b id="bT"></b><span id="bS"></span></div>
 <div id="toast"></div>
 <div id="actions" class="hidden"><button id="filmsBtn">Films (F)</button><button id="journeyBtn">Journey (J)</button><button id="dashBtn">Dash (Space)</button><button id="evoBtn">Evolve (E)</button><button id="leaveBtn" class="hidden ready">Leave the water</button></div>
-<div id="hint" class="hidden">Move: mouse, touch or WASD · Dash: Space · Evolve: E · Tree: T · Films: F · Call kin: C (on land)</div>
+<div id="hint" class="hidden">Move: mouse, touch or WASD · Dash: Space · Evolve: E · Tree: T · Films: F · Call kin: C · Carry stones to your nest (on land)</div>
 <button type="button" id="zoeticaAccountEntry" style="position:fixed;right:12px;bottom:32px;z-index:9">My account / Save</button><div id="saveDesk" style="position:fixed;bottom:100px;left:12px;z-index:25;max-width:calc(100vw - 24px);background:#102836;padding:8px;border-radius:10px;font-size:12px"><button id="saveBtn">Save now</button> <button id="backupBtn">Download backup</button> <button id="restoreBtn">Restore file</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><div id="saveStatus" role="status">Autosaves every 8 seconds while playing. Backups use save format 1.</div><div id="restoreConfirm" hidden><span id="restoreName"></span> replaces your current life. <button id="restoreApply">Replace with backup</button> <button id="restoreCancel">Cancel</button></div></div>
-<div id="ver">Zoetica v0.11</div>
+<div id="ver">Zoetica v0.12</div>
 
 <div id="title" class="overlay">
   <div class="card">
     <div data-sand-account-mount></div>
     <h1>Zoetica</h1>
-    <div class="sub">v0.11 · Cell and Creature stages · a full journey with an ending · sound on</div>
+    <div class="sub">v0.12 · Cell and Creature stages · a full journey with an ending · sound on</div>
     <ul>
       <li>Swim with the mouse (or touch / WASD). Eat green plants for DNA.</li>
       <li>Press <b>E</b> to evolve: spend DNA on spikes, flagella, armour, eyes and mouths.</li>
@@ -1523,7 +1523,9 @@ const JOURNEY=[
  {id:'land',title:'First steps on land',goal:'Leave the water and begin life on land.',done:()=>stage==='land'},
  {id:'pack',title:'Your first pack',goal:'Grow to size 3, then press C to call your kin.',done:()=>stage==='land'&&!!lp&&(lp.calls||0)>=1},
  {id:'call',title:'Learn to call',goal:'Call your kin 5 times (press C, about every 4 seconds).',done:()=>stage==='land'&&!!lp&&(lp.calls||0)>=5},
- {id:'finale',title:'Master of the land',goal:'Grow your land creature to its maximum size.',done:()=>stage==='land'&&!!lp&&lp.g.size>=5&&(lp.calls||0)>=5}
+ {id:'tool',title:'Your first tool',goal:'Pick up a glowing stone and carry it to your nest.',done:()=>stage==='land'&&!!lp&&(lp.tools||0)>=1},
+ {id:'camp',title:'The nest becomes a camp',goal:'Bring 3 stones to your nest, then stay near it for 60 seconds.',done:()=>stage==='land'&&!!lp&&(lp.camp||0)>=60},
+ {id:'finale',title:'Master of the land',goal:'Grow your land creature to its maximum size.',done:()=>stage==='land'&&!!lp&&lp.g.size>=5&&(lp.calls||0)>=5&&(lp.camp||0)>=60}
 ];
 const JOURNEY_END={eyebrow:'THE END \u00b7 FOR NOW',title:'Your genes made it.',lines:['From a single cell in a warm sea to a creature that rules the land: every step was paid for in DNA.','Richard Dawkins described living things as survival machines built by their genes. Your creature is one more link in a chain that has kept copying itself for almost four billion years.','You can keep playing, or start a new life and take a different path.']};
 function journeyProg(){const list=JOURNEY.map(c=>({id:c.id,title:c.title,goal:c.goal,done:!!c.done()}));const cur=list.findIndex(c=>!c.done);return{list,cur:cur<0?list.length-1:cur,done:list.filter(c=>c.done).length,total:list.length,complete:list[list.length-1].done};}
@@ -1644,7 +1646,7 @@ $('watchIntro').onclick=()=>startIntro();
 (function(){let seen=false;try{seen=(globalThis.SandProfileStorage||localStorage).getItem('lifeai-intro')==='seen';}catch(e){}if(!seen){$('splash').classList.remove('hidden');$('title').classList.add('hidden');}})();
 
 // ======================= CREATURE STAGE (land) =======================
-let stage='cell',lp=null,LE=[],landSpecies=[],trees=[],lmeat=[],nest={x:620,y:1400},ldir={t:170,kills:{},dealt:{},escapes:0},lApex=false,lSave=0,lPop=0,lEco=0,lFruitAcc=0;
+let stage='cell',lp=null,LE=[],landSpecies=[],trees=[],lmeat=[],lstones=[],nest={x:620,y:1400},ldir={t:170,kills:{},dealt:{},escapes:0},lApex=false,lSave=0,lPop=0,lEco=0,lFruitAcc=0;
 const LW=2800,SHORE=300;
 const LPARTS={
   legs:{name:'Legs',cost:20,max:3,min:1,desc:'More pairs of legs: walk faster.'},
@@ -1675,12 +1677,12 @@ function landTrait(){
   const p=player;if(!p)return 'Omnivore';const tot=(p.plantDNA+p.meatDNA)||1,ms=p.meatDNA/tot;return ms<0.25?'Herbivore':ms>0.75?'Carnivore':'Omnivore';
 }
 function landInit(){
-  LE=[];landSpecies=[];lmeat=[];makeTrees();lApex=false;ldir.t=170;ldir.kills={};ldir.dealt={};ldir.escapes=0;LBUDGET.apex=0;LBUDGET.grazer=22;LBUDGET.hunter=5;
+  LE=[];landSpecies=[];lmeat=[];lstones=[];makeTrees();lApex=false;ldir.t=170;ldir.kills={};ldir.dealt={};ldir.escapes=0;LBUDGET.apex=0;LBUDGET.grazer=22;LBUDGET.hunter=5;
   const trait=landTrait();
   const g={size:1,legs:1,tail:0,horns:0,claws:0,shell:0,eyes:1,mouth:trait==='Herbivore'?'herb':trait==='Carnivore'?'carn':'omni'};
   if(trait==='Herbivore')g.shell=1;if(trait==='Carnivore')g.claws=1;if(trait==='Omnivore')g.legs=2;
   lp=lNew({id:0,name:'Your species',hue:PLAYER_HUE,role:'player'},g,nest.x+80,nest.y,true);
-  Object.assign(lp,{dna:0,growth:0,inv:2,calm:0,kills:0,deaths:0,trait,photoAcc:0,calls:0,callCd:0});
+  Object.assign(lp,{dna:0,growth:0,inv:2,calm:0,kills:0,deaths:0,trait,photoAcc:0,calls:0,callCd:0,tools:0,camp:0,carry:false});
   LE.push(lp);
   lMakeSpecies({name:'Mossback',hue:96,role:'grazer',w:1.4,genome:{size:1,legs:1,tail:1,horns:0,claws:0,shell:1,eyes:1,mouth:'herb'}});
   lMakeSpecies({name:'Longstride',hue:44,role:'grazer',w:0.8,genome:{size:2,legs:3,tail:0,horns:1,claws:0,shell:0,eyes:2,mouth:'herb'}});
@@ -1688,16 +1690,23 @@ function landInit(){
   lTargets();for(const s of landSpecies)for(let i=0;i<s.target;i++)lSpawn(s,s.role==='grazer'?250:650);
   player.forms.push({t:Math.floor(time),txt:'Left the water as a '+trait.toLowerCase()+' creature'});
 }
+function landTools(dt){
+  while(lstones.length<4){const a=rnd(0,TAU),d=rnd(380,950);lstones.push({x:clamp(nest.x+Math.cos(a)*d,SHORE+80,LW-80),y:clamp(nest.y+Math.sin(a)*d,80,LW-80),ph:rnd(0,TAU)});}
+  if(!lp.carry){for(let i=lstones.length-1;i>=0;i--){const t=lstones[i];if(Math.hypot(t.x-lp.x,t.y-lp.y)<lp.r+14){lstones.splice(i,1);lp.carry=true;sfx('click');toast('You picked up a stone. Carry it to your nest.');break;}}}
+  else if(Math.hypot(lp.x-nest.x,lp.y-nest.y)<150){lp.carry=false;lp.tools=(lp.tools||0)+1;burst(nest.x,nest.y,PLAYER_HUE,22,120);sfx('grow');
+    if(lp.tools===1)banner('Your first tool','A stone at the nest. Your kin watch how you use it. Bring 3 stones to start a camp.','land');
+    else if(lp.tools===3)banner('A camp is born','Three stones make a ring. Stay close to your camp for a minute to make it yours.','land');}
+  if((lp.tools||0)>=3&&(lp.camp||0)<60&&Math.hypot(lp.x-nest.x,lp.y-nest.y)<200){lp.camp=Math.min(60,(lp.camp||0)+dt);if(lp.camp>=60){banner('The camp holds','You kept your camp through the evening. A tribe has a home.','land');sfx('apex');}}}
 function landCall(){if(lp.callCd>0){toast('Wait a moment before calling again.');return;}
   if(lp.g.size<3){toast('Your kin only answer a creature of size 3 or more.');return;}
   lp.callCd=4;lp.calls=(lp.calls||0)+1;burst(lp.x,lp.y,PLAYER_HUE,26,140);sfx('grow');
   if(lp.calls===1)banner('Your first call','Far away, others of your kind lift their heads. This is how a pack begins.','land');
   else if(lp.calls===5)banner('A call they know','Your kin now answer from further away. Learning to call is the first step of a tribe.','land');}
-function landSerialize(){if(!lp)return null;return {lp:{g:lp.g,x:lp.x,y:lp.y,dna:lp.dna,growth:lp.growth,kills:lp.kills,deaths:lp.deaths,trait:lp.trait,calls:lp.calls||0},
+function landSerialize(){if(!lp)return null;return {lp:{g:lp.g,x:lp.x,y:lp.y,dna:lp.dna,growth:lp.growth,kills:lp.kills,deaths:lp.deaths,trait:lp.trait,calls:lp.calls||0,tools:lp.tools||0,camp:Math.round(lp.camp||0)},
   sp:landSpecies.map(s=>s.id),apex:lApex,budget:Object.assign({},LBUDGET),dirT:ldir.t};}
 function landRestore(L){
-  LE=[];lmeat=[];makeTrees();landSpecies=(L.sp||[]).map(id=>allSp[id]).filter(Boolean);lApex=!!L.apex;Object.assign(LBUDGET,L.budget||{});ldir.t=L.dirT||170;
-  const P=L.lp;lp=lNew({id:0,name:'Your species',hue:PLAYER_HUE,role:'player'},P.g,P.x,P.y,true);Object.assign(lp,{dna:P.dna,growth:P.growth,inv:2,calm:0,kills:P.kills||0,deaths:P.deaths||0,trait:P.trait||'Omnivore',calls:P.calls||0,callCd:0});
+  LE=[];lmeat=[];lstones=[];makeTrees();landSpecies=(L.sp||[]).map(id=>allSp[id]).filter(Boolean);lApex=!!L.apex;Object.assign(LBUDGET,L.budget||{});ldir.t=L.dirT||170;
+  const P=L.lp;lp=lNew({id:0,name:'Your species',hue:PLAYER_HUE,role:'player'},P.g,P.x,P.y,true);Object.assign(lp,{dna:P.dna,growth:P.growth,inv:2,calm:0,kills:P.kills||0,deaths:P.deaths||0,trait:P.trait||'Omnivore',calls:P.calls||0,callCd:0,tools:P.tools||0,camp:P.camp||0,carry:false});
   LE.push(lp);lTargets();for(const s of landSpecies)for(let i=0;i<s.target;i++)lSpawn(s,s.role==='grazer'?250:650);
 }
 
@@ -1757,7 +1766,7 @@ function landDie(){
   banner('You hatched again at your nest','You lost only '+lost+' DNA. Your nest keeps your species safe: return to it to heal and to evolve.','eggs');
 }
 function landUpdate(dt){
-  itemTick(lp,dt,LW);lp.callCd=Math.max(0,(lp.callCd||0)-dt);
+  itemTick(lp,dt,LW);lp.callCd=Math.max(0,(lp.callCd||0)-dt);landTools(dt);
   time+=dt;lInput();
   for(const c of LE)if(!c.isPlayer)lAI(c,dt);
   for(const c of LE)lMove(c,dt);
@@ -1883,6 +1892,9 @@ function landDraw(){
   ctx.restore();
   drawItems(ctx,vis);
   // meat
+  for(const t of lstones){if(!vis(t))continue;const g=0.5+0.5*Math.sin(time*3+t.ph);ctx.fillStyle='rgba(255,230,150,'+(0.12+0.12*g)+')';ctx.beginPath();ctx.arc(t.x,t.y,16+4*g,0,TAU);ctx.fill();ctx.fillStyle='#8d8678';ctx.beginPath();ctx.ellipse(t.x,t.y,8,6,t.ph,0,TAU);ctx.fill();ctx.fillStyle='#b9b2a2';ctx.beginPath();ctx.ellipse(t.x-2,t.y-2,4,3,t.ph,0,TAU);ctx.fill();}
+  if(lp&&lp.carry){ctx.fillStyle='#8d8678';ctx.beginPath();ctx.ellipse(lp.x,lp.y-lp.r-8,7,5,0,0,TAU);ctx.fill();}
+  if(lp&&(lp.tools||0)>0){ctx.fillStyle='#8d8678';for(let i=0;i<Math.min(3,lp.tools);i++){const a=i*2.09+0.5;ctx.beginPath();ctx.ellipse(nest.x+Math.cos(a)*26,nest.y+Math.sin(a)*26,7,5,a,0,TAU);ctx.fill();}}
   for(const m of lmeat){if(!vis(m))continue;ctx.fillStyle=`rgba(200,70,70,${Math.min(1,m.life/4)})`;ctx.beginPath();ctx.ellipse(m.x,m.y,m.r*1.3,m.r,m.ph,0,TAU);ctx.fill();}
   // bushes under creatures, trees above
   for(const tr of trees){if(tr.big||!vis(tr))continue;drawTree(ctx,tr,t);}
@@ -1978,7 +1990,7 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 window.ZoeticaAccount={capture:()=>{if(player&&running&&!saveGame())throw Error("Device save failed; export a backup.");return readSave()}};
-window.__life={get adaptationFocus(){return adaptationFocus},setTrack,get mStep(){return mStep},set mStep(v){mStep=v},get lp(){return lp},get LE(){return LE},get landSpecies(){return landSpecies},get stage(){return stage},ldir,landEvolve,nest,AU,get items(){return specialItems},get itemStats(){return itemStats},get player(){return player},get cells(){return cells},get species(){return species},dir,evolveStep,openEditor};
+window.__life={get adaptationFocus(){return adaptationFocus},setTrack,get mStep(){return mStep},set mStep(v){mStep=v},get lp(){return lp},get stones(){return lstones},get LE(){return LE},get landSpecies(){return landSpecies},get stage(){return stage},ldir,landEvolve,nest,AU,get items(){return specialItems},get itemStats(){return itemStats},get player(){return player},get cells(){return cells},get species(){return species},dir,evolveStep,openEditor};
 })();
 </script>
 <script defer src="../shared/account-ui.js?v=auth-7&account=1"></script><script defer src="../shared/profile-adapters.js?v=2"></script><script defer src="../shared/profile-ui.js?v=3"></script><script defer src="../shared/focus-ui.js?v=1"></script></body>
