@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.56",
+  "pageVersion": "4.57",
   "updated": "2026-12-25",
   "projects": [
     {
@@ -76,8 +76,8 @@
       "st": "dev",
       "stl": "Playable beta",
       "main": {
-        "t": "Pavlos 0.7",
-        "u": "apps/pavlos/index.html?v=0.7&account=1&focus=1",
+        "t": "Pavlos 0.8",
+        "u": "apps/pavlos/index.html?v=0.8&account=1&focus=1",
         "d": "25 Dec 2026",
         "label": "Play Pavlos"
       },
@@ -139,8 +139,8 @@
       "st": "live",
       "stl": "Playable beta",
       "main": {
-        "t": "Zoetica 0.12",
-        "u": "apps/zoetica/index.html?v=0.12&account=1&focus=1",
+        "t": "Zoetica 0.13",
+        "u": "apps/zoetica/index.html?v=0.13&account=1&focus=1",
         "d": "25 Dec 2026",
         "label": "Play Zoetica"
       },

@@ -3,7 +3,7 @@
 <head><script src="../shared/profile-core.js?v=1"></script><script src="../shared/profile-config.js?v=2"></script><script src="../shared/profile-bootstrap.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Zoetica — v0.12</title>
+<title>Zoetica — v0.13</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#03121c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#dff6ff;user-select:none;-webkit-user-select:none}
@@ -236,13 +236,13 @@ canvas#c{display:block;cursor:crosshair;touch-action:none}
 <div id="actions" class="hidden"><button id="filmsBtn">Films (F)</button><button id="journeyBtn">Journey (J)</button><button id="dashBtn">Dash (Space)</button><button id="evoBtn">Evolve (E)</button><button id="leaveBtn" class="hidden ready">Leave the water</button></div>
 <div id="hint" class="hidden">Move: mouse, touch or WASD · Dash: Space · Evolve: E · Tree: T · Films: F · Call kin: C · Carry stones to your nest (on land)</div>
 <button type="button" id="zoeticaAccountEntry" style="position:fixed;right:12px;bottom:32px;z-index:9">My account / Save</button><div id="saveDesk" style="position:fixed;bottom:100px;left:12px;z-index:25;max-width:calc(100vw - 24px);background:#102836;padding:8px;border-radius:10px;font-size:12px"><button id="saveBtn">Save now</button> <button id="backupBtn">Download backup</button> <button id="restoreBtn">Restore file</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><div id="saveStatus" role="status">Autosaves every 8 seconds while playing. Backups use save format 1.</div><div id="restoreConfirm" hidden><span id="restoreName"></span> replaces your current life. <button id="restoreApply">Replace with backup</button> <button id="restoreCancel">Cancel</button></div></div>
-<div id="ver">Zoetica v0.12</div>
+<div id="ver">Zoetica v0.13</div>
 
 <div id="title" class="overlay">
   <div class="card">
     <div data-sand-account-mount></div>
     <h1>Zoetica</h1>
-    <div class="sub">v0.12 · Cell and Creature stages · a full journey with an ending · sound on</div>
+    <div class="sub">v0.13 · Cell and Creature stages · a full journey with an ending · sound on</div>
     <ul>
       <li>Swim with the mouse (or touch / WASD). Eat green plants for DNA.</li>
       <li>Press <b>E</b> to evolve: spend DNA on spikes, flagella, armour, eyes and mouths.</li>
@@ -1525,7 +1525,8 @@ const JOURNEY=[
  {id:'call',title:'Learn to call',goal:'Call your kin 5 times (press C, about every 4 seconds).',done:()=>stage==='land'&&!!lp&&(lp.calls||0)>=5},
  {id:'tool',title:'Your first tool',goal:'Pick up a glowing stone and carry it to your nest.',done:()=>stage==='land'&&!!lp&&(lp.tools||0)>=1},
  {id:'camp',title:'The nest becomes a camp',goal:'Bring 3 stones to your nest, then stay near it for 60 seconds.',done:()=>stage==='land'&&!!lp&&(lp.camp||0)>=60},
- {id:'finale',title:'Master of the land',goal:'Grow your land creature to its maximum size.',done:()=>stage==='land'&&!!lp&&lp.g.size>=5&&(lp.calls||0)>=5&&(lp.camp||0)>=60}
+ {id:'vigil',title:'The first night',goal:'Hunters prowl at dusk. Stay near your camp for 45 seconds and hold it.',done:()=>stage==='land'&&!!lp&&(lp.vigil||0)>=45},
+ {id:'finale',title:'Master of the land',goal:'Grow your land creature to its maximum size.',done:()=>stage==='land'&&!!lp&&lp.g.size>=5&&(lp.calls||0)>=5&&(lp.camp||0)>=60&&(lp.vigil||0)>=45}
 ];
 const JOURNEY_END={eyebrow:'THE END \u00b7 FOR NOW',title:'Your genes made it.',lines:['From a single cell in a warm sea to a creature that rules the land: every step was paid for in DNA.','Richard Dawkins described living things as survival machines built by their genes. Your creature is one more link in a chain that has kept copying itself for almost four billion years.','You can keep playing, or start a new life and take a different path.']};
 function journeyProg(){const list=JOURNEY.map(c=>({id:c.id,title:c.title,goal:c.goal,done:!!c.done()}));const cur=list.findIndex(c=>!c.done);return{list,cur:cur<0?list.length-1:cur,done:list.filter(c=>c.done).length,total:list.length,complete:list[list.length-1].done};}
@@ -1682,7 +1683,7 @@ function landInit(){
   const g={size:1,legs:1,tail:0,horns:0,claws:0,shell:0,eyes:1,mouth:trait==='Herbivore'?'herb':trait==='Carnivore'?'carn':'omni'};
   if(trait==='Herbivore')g.shell=1;if(trait==='Carnivore')g.claws=1;if(trait==='Omnivore')g.legs=2;
   lp=lNew({id:0,name:'Your species',hue:PLAYER_HUE,role:'player'},g,nest.x+80,nest.y,true);
-  Object.assign(lp,{dna:0,growth:0,inv:2,calm:0,kills:0,deaths:0,trait,photoAcc:0,calls:0,callCd:0,tools:0,camp:0,carry:false});
+  Object.assign(lp,{dna:0,growth:0,inv:2,calm:0,kills:0,deaths:0,trait,photoAcc:0,calls:0,callCd:0,tools:0,camp:0,vigil:0,carry:false});
   LE.push(lp);
   lMakeSpecies({name:'Mossback',hue:96,role:'grazer',w:1.4,genome:{size:1,legs:1,tail:1,horns:0,claws:0,shell:1,eyes:1,mouth:'herb'}});
   lMakeSpecies({name:'Longstride',hue:44,role:'grazer',w:0.8,genome:{size:2,legs:3,tail:0,horns:1,claws:0,shell:0,eyes:2,mouth:'herb'}});
@@ -1696,17 +1697,21 @@ function landTools(dt){
   else if(Math.hypot(lp.x-nest.x,lp.y-nest.y)<150){lp.carry=false;lp.tools=(lp.tools||0)+1;burst(nest.x,nest.y,PLAYER_HUE,22,120);sfx('grow');
     if(lp.tools===1)banner('Your first tool','A stone at the nest. Your kin watch how you use it. Bring 3 stones to start a camp.','land');
     else if(lp.tools===3)banner('A camp is born','Three stones make a ring. Stay close to your camp for a minute to make it yours.','land');}
-  if((lp.tools||0)>=3&&(lp.camp||0)<60&&Math.hypot(lp.x-nest.x,lp.y-nest.y)<200){lp.camp=Math.min(60,(lp.camp||0)+dt);if(lp.camp>=60){banner('The camp holds','You kept your camp through the evening. A tribe has a home.','land');sfx('apex');}}}
+  if((lp.tools||0)>=3&&(lp.camp||0)<60&&Math.hypot(lp.x-nest.x,lp.y-nest.y)<200){lp.camp=Math.min(60,(lp.camp||0)+dt);if(lp.camp>=60){banner('The camp holds','You kept your camp through the evening. A tribe has a home.','land');sfx('apex');}}
+  if((lp.camp||0)>=60&&(lp.vigil||0)<45&&Math.hypot(lp.x-nest.x,lp.y-nest.y)<260){const v0=lp.vigil||0;lp.vigil=Math.min(45,v0+dt);
+   if(v0===0)banner('Dusk falls','Hunters are coming. Stay near your camp and hold it for 45 seconds.','land');
+   if(Math.floor(lp.vigil/15)>Math.floor(v0/15)&&lp.vigil<45){const hs=landSpecies.find(x=>x.role==='hunter');if(hs){const an=rnd(0,TAU),c=lNew(hs,Object.assign({},hs.genome),clamp(nest.x+Math.cos(an)*420,SHORE+60,LW-60),clamp(nest.y+Math.sin(an)*420,60,LW-60),false);LE.push(c);toast('A hunter circles your camp.');}}
+   if(lp.vigil>=45){banner('The night is over','Your camp held until dawn. Your kin will remember it.','land');sfx('apex');}}}
 function landCall(){if(lp.callCd>0){toast('Wait a moment before calling again.');return;}
   if(lp.g.size<3){toast('Your kin only answer a creature of size 3 or more.');return;}
   lp.callCd=4;lp.calls=(lp.calls||0)+1;burst(lp.x,lp.y,PLAYER_HUE,26,140);sfx('grow');
   if(lp.calls===1)banner('Your first call','Far away, others of your kind lift their heads. This is how a pack begins.','land');
   else if(lp.calls===5)banner('A call they know','Your kin now answer from further away. Learning to call is the first step of a tribe.','land');}
-function landSerialize(){if(!lp)return null;return {lp:{g:lp.g,x:lp.x,y:lp.y,dna:lp.dna,growth:lp.growth,kills:lp.kills,deaths:lp.deaths,trait:lp.trait,calls:lp.calls||0,tools:lp.tools||0,camp:Math.round(lp.camp||0)},
+function landSerialize(){if(!lp)return null;return {lp:{g:lp.g,x:lp.x,y:lp.y,dna:lp.dna,growth:lp.growth,kills:lp.kills,deaths:lp.deaths,trait:lp.trait,calls:lp.calls||0,tools:lp.tools||0,camp:Math.round(lp.camp||0),vigil:Math.round(lp.vigil||0)},
   sp:landSpecies.map(s=>s.id),apex:lApex,budget:Object.assign({},LBUDGET),dirT:ldir.t};}
 function landRestore(L){
   LE=[];lmeat=[];lstones=[];makeTrees();landSpecies=(L.sp||[]).map(id=>allSp[id]).filter(Boolean);lApex=!!L.apex;Object.assign(LBUDGET,L.budget||{});ldir.t=L.dirT||170;
-  const P=L.lp;lp=lNew({id:0,name:'Your species',hue:PLAYER_HUE,role:'player'},P.g,P.x,P.y,true);Object.assign(lp,{dna:P.dna,growth:P.growth,inv:2,calm:0,kills:P.kills||0,deaths:P.deaths||0,trait:P.trait||'Omnivore',calls:P.calls||0,callCd:0,tools:P.tools||0,camp:P.camp||0,carry:false});
+  const P=L.lp;lp=lNew({id:0,name:'Your species',hue:PLAYER_HUE,role:'player'},P.g,P.x,P.y,true);Object.assign(lp,{dna:P.dna,growth:P.growth,inv:2,calm:0,kills:P.kills||0,deaths:P.deaths||0,trait:P.trait||'Omnivore',calls:P.calls||0,callCd:0,tools:P.tools||0,camp:P.camp||0,vigil:P.vigil||0,carry:false});
   LE.push(lp);lTargets();for(const s of landSpecies)for(let i=0;i<s.target;i++)lSpawn(s,s.role==='grazer'?250:650);
 }
 
