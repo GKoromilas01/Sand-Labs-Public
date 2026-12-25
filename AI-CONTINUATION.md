@@ -2,7 +2,7 @@
 - Pavlos 0.5.1: bigger scene, few buttons; sound/volume/voice/video/help/restart/save live behind one Menu button (apps/pavlos/layout.js). Welcome screen now has one Play button and one Music on/off toggle (ids #start, #musicToggle; old #startSilent removed). Tests that click menu items open #pvMenuBtn first.
 - IT Consultant: Manual creation, General directions, Business plan (and their children AI by department, People) archived: hidden from the tabs, saved notes kept under Archived.
 - Bios: memory cards open for reading/editing when clicked; unsaved editor text asks before being replaced.
-- Coin Intel forgot-password mail needs BREVO_API_KEY, BREVO_SENDER_EMAIL, BREVO_SENDER_NAME on Render (owner action, names only).
+- Coin Intel forgot-password mail needs BREVO_API_KEY, BREVO_SENDER_EMAIL, BREVO_SENDER_NAME on Render (owner action, names only). OPEN: owner will do it later; ask him again next session and test Forgot password.
 
 # Sand Labs 4.52 — Shattered Crowns account pills
 On the hosted game page, Sign in / Sign up (or My account / Sign out) are now round buttons at the top-right of the game, the same look and place as the other apps. The old row under the start-menu buttons is hidden. Full screen and the gear moved just below them (Full screen highlighted in gold). Implemented in apps/shattered-crowns/account-placement.js by injecting into the same-origin game frame; no game file changed, no game push needed. ZIP builds played from disk have no account (nothing shown).
