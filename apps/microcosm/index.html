@@ -80,16 +80,17 @@ addEventListener('mousemove',e=>{if(!drag)return;const d=devicePixelRatio||1;if(
 cv.onwheel=e=>{e.preventDefault();cam.z=Math.max(.7,Math.min(4,cam.z*(e.deltaY<0?1.12:.89)))};
 
 const audio=(()=>{let ac=null,master=null,on=true,started=false,n=0;
- function start(){if(started){return}started=true;try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=on?.5:0;master.connect(ac.destination);
+ function start(){if(started){return}started=true;try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=on?.8:0;master.connect(ac.destination);
   // ambient pad: slow evolving soft chords (no recordings, generated live)
   const scale=[220,246.9,277.2,329.6,370,440,493.9];const chords=[[0,2,4],[3,5,0],[4,6,2],[1,3,5]];let ci=0;
-  const pad=()=>{if(!ac)return;const t=ac.currentTime,ch=chords[ci++%4];for(const d of ch){const o=ac.createOscillator(),gn=ac.createGain(),f=ac.createBiquadFilter();o.type='sine';o.frequency.value=scale[d]/(d>3?2:1);f.type='lowpass';f.frequency.value=900;gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(.06,t+3);gn.gain.linearRampToValueAtTime(0,t+9);o.connect(f);f.connect(gn);gn.connect(master);o.start(t);o.stop(t+9.5)}setTimeout(pad,6000)};pad();
+  const pad=()=>{if(!ac)return;const t=ac.currentTime,ch=chords[ci++%4];for(const d of ch){const o=ac.createOscillator(),gn=ac.createGain(),f=ac.createBiquadFilter();o.type='sine';o.frequency.value=scale[d]/(d>3?2:1);f.type='lowpass';f.frequency.value=900;gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(.11,t+3);gn.gain.linearRampToValueAtTime(0,t+9);o.connect(f);f.connect(gn);gn.connect(master);o.start(t);o.stop(t+9.5)}setTimeout(pad,6000)};pad();
   // soft wind
   const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),da=buf.getChannelData(0);for(let i=0;i<da.length;i++)da[i]=Math.random()*2-1;const ns=ac.createBufferSource();ns.buffer=buf;ns.loop=true;const wf=ac.createBiquadFilter();wf.type='lowpass';wf.frequency.value=380;const wg=ac.createGain();wg.gain.value=.035;ns.connect(wf);wf.connect(wg);wg.connect(master);ns.start();
  }catch(e){ac=null}}
  function blip(f,d,v,type){if(!ac||!on)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
- return{start,toggle(){on=!on;if(master)master.gain.value=on?.5:0;return on},birth(){blip(520,.6,.05)},death(){blip(150,.9,.05,'triangle')},hunt(){blip(110,.3,.08,'sawtooth')},drink(){blip(900,.12,.015)}}})();
+ return{start,toggle(){on=!on;if(master)master.gain.value=on?.8:0;return on},birth(){blip(520,.6,.05)},death(){blip(150,.9,.05,'triangle')},hunt(){blip(110,.3,.08,'sawtooth')},drink(){blip(900,.12,.015)}}})();
 $('mute').onclick=()=>{$('mute').textContent='Sound: '+(audio.toggle()?'on':'off')};
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>audio.start(),{once:true,capture:true}));
 let follow=false;$('follow').onclick=()=>{follow=!follow;$('follow').classList.toggle('on',follow)};
 let lastB=0,lastD=0,lastK=0;
 const hsl=(h,s,l,a)=>'hsla('+h+','+s+'%,'+l+'%,'+(a==null?1:a)+')';
