@@ -40,14 +40,14 @@ input[type=number]{width:90px;background:#0d1a14;color:#eaf3e6;border:1px solid 
 <div id="acad"><div class="in"><button id="acadx" style="float:right">Back</button><h2>Academy</h2><p style="color:#a9c7ad;margin:0">Where the numbers in the game come from. The simulation reads its values from one file that carries these sources.</p><div id="acadbody"></div></div></div>
 </div>
 <aside><div id="stats"></div><h2>People and food</h2><canvas id="graph" width="290" height="90"></canvas>
-<h2>Selected person</h2><div id="insp">Click a person to see needs, personality and thoughts.</div>
+<h2>Selected person</h2><div id="insp">Mothers have a pink ring and label; babies ride on their mother. Click a person to see needs, personality and thoughts.</div>
 <h2>Chronicle</h2><div id="log"></div>
-<small style="color:#a9c7ad">Mouse wheel zooms, drag moves the view. Speed keys 1–4, Space pauses.</small></aside></main>
+<small style="color:#a9c7ad">Mouse wheel zooms, drag moves the view. Speed keys 1–4 (default Slow), Space pauses.</small></aside></main>
 <script src="params.js?v=0.3"></script><script src="sim.js?v=0.3"></script>
 <script>
 (()=>{'use strict';const {World,W,H,YEAR,DAY}=Microcosm;const PM=MicrocosmParams;const $=id=>document.getElementById(id);
 const KEY='microcosm-save-v3',cv=$('c'),g=cv.getContext('2d');let world=null,paused=false,speed=1,sel=null,cam={x:W/2,y:H/2,z:1};
-const SP=[1,3,8,30];$('spd').innerHTML=SP.map((s,i)=>'<button data-s="'+i+'">'+s+'×</button>').join(' ');
+const SP=[0.1,0.25,1,4],SPL=['Slow','Calm','Fast','Very fast'];$('spd').innerHTML=SP.map((s,i)=>'<button data-s="'+i+'">'+SPL[i]+'</button>').join(' ');
 function setSpeed(i){speed=SP[i];document.querySelectorAll('#spd button').forEach((b,j)=>b.classList.toggle('on',j===i))}setSpeed(0);
 $('spd').onclick=e=>{if(e.target.dataset.s)setSpeed(+e.target.dataset.s)};
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause'};
@@ -62,7 +62,7 @@ function academy(){let h='<h3>How to read the labels</h3><p><span class="tag t-v
  h+='</table><h3>Not modelled yet</h3><div class="src">'+PM.NOT_MODELLED.map(x=>'• '+esc(x)).join('<br>')+'</div>';$('acadbody').innerHTML=h}
 academy();const openAc=()=>{$('acad').style.display='block'},closeAc=()=>{$('acad').style.display='none'};$('acad0').onclick=openAc;$('acadb').onclick=openAc;$('acadx').onclick=closeAc;
 $('advb').onclick=()=>$('adv').classList.toggle('open');
-function begin(){try{localStorage.removeItem(KEY)}catch(e){}world=new World({seed:+$('seed').value||1,mode:'families',instinct:+$('inst').value,imitation:+$('imi').value});audio.start();lastB=lastD=lastK=0;$('start').style.display='none';sel=null;cam={x:W/2,y:H/2,z:1};save()}
+function begin(){try{localStorage.removeItem(KEY)}catch(e){}world=new World({seed:+$('seed').value||1,mode:'families',instinct:+$('inst').value,imitation:+$('imi').value});audio.start();lastB=lastD=lastK=0;$('start').style.display='none';sel=null;cam={x:world.hearth.x,y:world.hearth.y,z:1.9};save()}
 $('go').onclick=begin;$('sideTog').onclick=()=>document.querySelector('main').classList.toggle('hidepanel');
 $('newb').onclick=()=>{if(confirm('Leave this game? The saved game stays until you start a new one.')){$('start').style.display='flex';try{if(localStorage.getItem(KEY))$('cont').style.display=''}catch(e){}}};
 function load(){audio.start();lastB=lastD=lastK=0;try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.v===3){world=World.unpack(d);lastB=world.births;lastD=world.deaths;lastK=world.kills;$('start').style.display='none';sel=null;return true}}catch(e){}return false}
@@ -98,10 +98,13 @@ function person(c,t,seas){const ageY=c.age/YEAR,k=ageY<3?.5:ageY<15?.55+ageY/15*
  g.fillStyle='#00000030';g.beginPath();g.ellipse(x,c.y+r*1.15,r*.9,r*.35,0,0,7);g.fill();
  const fur=c.sex==='f'?hsl(c.hue,38,34):hsl(c.hue,45,28);g.fillStyle=fur;g.strokeStyle=c===sel?'#fff':'#00000066';g.lineWidth=c===sel?2.4:1.2;
  g.beginPath();g.moveTo(x-r*.8,y+r*1.1);g.quadraticCurveTo(x-r*.9,y-r*.1,x,y-r*.35);g.quadraticCurveTo(x+r*.9,y-r*.1,x+r*.8,y+r*1.1);g.closePath();g.fill();g.stroke();
+ const isMom=c.sex==='f'&&ageY>=15&&c.kids.some(id=>world.cr.some(o=>o.id===id&&o.age<8*YEAR));
+ if(isMom){g.strokeStyle='#ff8fc2';g.lineWidth=2;g.beginPath();g.ellipse(x,c.y+r*1.15,r*1.5,r*.55,0,0,7);g.stroke()}
  if(c.preg){g.fillStyle=fur;g.beginPath();g.arc(x+r*.2,y+r*.45,r*.55,0,7);g.fill()}
  g.fillStyle='#e6b98c';g.beginPath();g.arc(x,y-r*.75,r*.5,0,7);g.fill();g.stroke();
  g.fillStyle=c.sex==='f'?hsl(30,40,20):hsl(25,35,16);g.beginPath();g.arc(x,y-r*.9,r*.52,3.3,6.1);g.fill();if(c.sex==='f'&&ageY>8){g.fillRect(x-r*.55,y-r*.9,r*.2,r*.8);g.fillRect(x+r*.35,y-r*.9,r*.2,r*.8)}
- if(c.act==='nursing'){g.fillStyle='#ffd98a';g.font='11px sans-serif';g.fillText('·',x+r,y)}
+ if(c.act==='nursing'){g.fillStyle='#e6b98c';g.beginPath();g.arc(x+r*.9,y+r*.1,r*.42,0,7);g.fill();g.stroke();g.fillStyle='#fff';g.font='bold 10px sans-serif';g.fillText('baby',x+r*1.4,y+r*.3)}
+ if(isMom&&!(c===sel||cam.z>2.6)){g.fillStyle='#ffb3d9';g.font='bold 11px system-ui';g.textAlign='center';g.strokeStyle='#000a';g.lineWidth=3;g.strokeText('Mother '+c.name,x,y-r*1.9);g.fillText('Mother '+c.name,x,y-r*1.9);g.textAlign='left'}
  if(c.act==='sharing'){g.fillStyle='#ff6fae';g.font='15px sans-serif';g.fillText('♥',x-5,y-r*1.6)}
  if(c.asleep){g.fillStyle='#fff';g.font='bold 13px sans-serif';g.fillText('z',x+r*.7,y-r*1.4)}
  if(c===sel||cam.z>2.6){g.fillStyle='#fff';g.font='bold 12px system-ui';g.textAlign='center';g.strokeStyle='#000a';g.lineWidth=3;g.strokeText(c.name,x,y-r*1.9);g.fillText(c.name,x,y-r*1.9);g.textAlign='left'}}
@@ -123,6 +126,7 @@ function draw(){const w=world,d=devicePixelRatio||1,s=base();g.setTransform(1,0,
   if(tr.k===0){g.fillStyle=sea==='Winter'?'#e4eee8':sea==='Autumn'?'#a8872f':'#2f7a3a';g.beginPath();g.arc(x,y-12*k,15*k,0,7);g.fill();g.fillStyle=sea==='Winter'?'#f2f7f4':sea==='Autumn'?'#c79b36':'#3f9a4a';g.beginPath();g.arc(x-4*k,y-16*k,9*k,0,7);g.fill()}
   else{g.fillStyle=sea==='Winter'?'#d5e3dd':'#1f5e35';g.beginPath();g.moveTo(x-13*k,y-2*k);g.lineTo(x,y-34*k);g.lineTo(x+13*k,y-2*k);g.fill();g.fillStyle=sea==='Winter'?'#eef5f1':'#2a7342';g.beginPath();g.moveTo(x-10*k,y-14*k);g.lineTo(x,y-38*k);g.lineTo(x+10*k,y-14*k);g.fill()}}
  for(const an of w.animals||[]){const x=an.x,y=an.y,fl=Math.atan2(an.vy,an.vx),dir=Math.cos(fl)>=0?1:-1;g.fillStyle='#00000030';g.beginPath();g.ellipse(x,y+9,12,4,0,0,7);g.fill();g.fillStyle='#9a6b3f';g.beginPath();g.ellipse(x,y,12,7,0,0,7);g.fill();g.fillRect(x+dir*8,y-12,3,10);g.beginPath();g.ellipse(x+dir*13,y-13,5,3.5,0,0,7);g.fill();g.fillStyle='#5a3d22';const lg=Math.sin(w.tick*.3)*(an.run?3:1);g.fillRect(x-8,y+4,2.5,7+lg);g.fillRect(x+5,y+4,2.5,7-lg);g.strokeStyle='#5a3d22';g.lineWidth=1.5;g.beginPath();g.moveTo(x+dir*13,y-16);g.lineTo(x+dir*10,y-23);g.moveTo(x+dir*14,y-16);g.lineTo(x+dir*17,y-22);g.stroke();if(an.run){g.fillStyle='#fff8';g.fillRect(x-dir*16,y-2,4,2)}}
+ for(const c of w.cr){if(c.age>=3*YEAR&&c.age<8*YEAR){const m=w.byId(c.mom);if(m&&Math.hypot(m.x-c.x,m.y-c.y)<120){g.strokeStyle='#ffb3d977';g.lineWidth=1.5;g.setLineDash([4,4]);g.beginPath();g.moveTo(c.x,c.y);g.lineTo(m.x,m.y);g.stroke();g.setLineDash([])}}}
  for(const c of w.cr.slice().sort((a,b)=>a.y-b.y))person(c,t,sea);
  g.setTransform(1,0,0,1,0,0);const night=w.isNight();if(night){g.fillStyle='rgba(8,14,50,.36)';g.fillRect(0,0,cv.width,cv.height)}
  if(sea==='Winter'){g.fillStyle='rgba(235,245,255,.06)';g.fillRect(0,0,cv.width,cv.height)}
@@ -141,7 +145,7 @@ function panel(){const w=world;if(!w)return;const L=w.cr,ad=L.filter(c=>c.age>=1
   bar('Hunger',c.h,'#d8603a')+bar('Thirst',c.th,'#3f93d1')+bar('Warmth',c.wm,'#e8a23a')+bar('Sleepiness',c.sl,'#8a7fd0')+bar('Loneliness',c.so,'#e86fae')+bar('Health',c.hp,'#6fd16f')+bar('Standing in the band',(c.rep+1)/2,'#c9c26f')+
   'Bold '+Math.round(c.p.bold*100)+'% · Social '+Math.round(c.p.social*100)+'% · Curious '+Math.round(c.p.curious*100)+'% · Generous '+Math.round(c.p.generous*100)+'% · Dominant '+Math.round(c.p.dom*100)+'%<br>'+(mo?'Mother: '+esc(mo.name)+' · ':'')+'children '+c.kids.length+
   '<br>Rewards felt: '+c.nr+' '+spark(tr)+(half==null?'':'<br><small>Life quality '+(half>.01?'is improving':half<-.01?'is getting worse':'is steady')+' (compared with earlier in this life).</small>')}
- else $('insp').textContent='Click a person to see needs, personality and thoughts.'}
+ else $('insp').textContent='Mothers have a pink ring and label; babies ride on their mother. Click a person to see needs, personality and thoughts.'}
 let last=performance.now(),acc=0,pt=0;function frame(now){requestAnimationFrame(frame);const dt=now-last;last=now;if(world&&!paused&&$('start').style.display==='none'&&$('acad').style.display!=='block'){acc+=Math.min(dt,100)/16.7*speed;let n=Math.floor(acc);acc-=n;n=Math.min(n,220);while(n--)world.step();if(world.births>lastB){audio.birth();lastB=world.births}if(world.deaths>lastD){audio.death();lastD=world.deaths}if(world.kills>lastK){audio.hunt();lastK=world.kills}if(follow&&sel&&world.cr.includes(sel)){cam.x+=(sel.x-cam.x)*.08;cam.y+=(sel.y-cam.y)*.08;if(cam.z<1.8)cam.z=1.8}}
  draw();if(now-pt>250){pt=now;panel()}}
 window.__mc={get world(){return world},get cam(){return cam},begin,setSpeed};requestAnimationFrame(frame);
