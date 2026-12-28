@@ -14,9 +14,10 @@ aside h2{font-size:13px;margin:0;color:#9fd6a8;text-transform:uppercase;letter-s
 #log div{padding:1px 0;border-bottom:1px solid #1b3326}#insp{background:#0d1a14;border-radius:8px;padding:8px;font-size:13px;min-height:90px}
 .bar{height:7px;background:#1b3326;border-radius:4px;margin:2px 0 5px}.bar i{display:block;height:100%;border-radius:4px}
 #graph{width:100%;height:90px;background:#0d1a14;border-radius:8px}
-#start{position:absolute;inset:0;background:#0d1a14f2;display:flex;align-items:center;justify-content:center;z-index:5;padding:14px;overflow:auto}
-#start .box{max-width:520px;background:#12261c;border:1px solid #3c7a59;border-radius:14px;padding:20px}
+#start{position:absolute;inset:0;background:linear-gradient(#0d1a14b0,#0d1a14e0),url(media/landing.jpg) center/cover #0d1a14;display:flex;align-items:center;justify-content:center;z-index:5;padding:14px;overflow:auto}
+#start .box{max-width:520px;background:#12261cdd;backdrop-filter:blur(2px);box-shadow:0 10px 40px #000a;border:1px solid #3c7a59;border-radius:14px;padding:20px}
 #start h2{margin:0 0 6px;color:#ffd98a;font-size:24px}#start label{display:block;margin:10px 0 2px}#start input[type=range]{width:100%}
+main:not(:has(#start[style*="none"])) aside{background:linear-gradient(#0d1a1480,#0d1a14d0),url(media/banner.jpg) center/cover #0d1a14}main:not(:has(#start[style*="none"])) aside>*{visibility:hidden}
 #start small{color:#a9c7ad}#start .row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
 input[type=number]{width:90px;background:#0d1a14;color:#eaf3e6;border:1px solid #3c7a59;border-radius:6px;padding:4px}
 @media(max-width:800px){main{flex-direction:column}aside{width:auto;max-height:42vh;border-left:0;border-top:1px solid #2e5a43}}
@@ -25,7 +26,7 @@ input[type=number]{width:90px;background:#0d1a14;color:#eaf3e6;border:1px solid 
 <button id="pause">Pause</button><span id="spd"></span><button id="fit" title="Reset camera">Center</button><button id="save">Save now</button><button id="exp">Export run (JSON)</button><button id="newb">New world</button>
 <span style="flex:1"></span><div data-sand-account-mount></div></header>
 <main><div id="stage"><canvas id="c"></canvas>
-<div id="start"><div class="box"><h2>Microcosm</h2>
+<div id="start"><div class="box"><h2 style="display:flex;align-items:center;gap:12px"><img src="media/logo-128.png" alt="" width="56" height="56" style="border-radius:12px">Microcosm</h2>
 <p>A small world, a handful of creatures with tiny neural brains. They are born knowing almost nothing and learn to find food and water, make friends and survive winter. <b>You only watch.</b></p>
 <p><small>Before you begin, choose what matters to them. After this you cannot intervene.</small></p>
 <label>Survival – eating, drinking, staying healthy <b id="vs"></b><input id="i1" type="range" min="0" max="2" step=".1" value="1"></label>
