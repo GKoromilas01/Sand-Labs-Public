@@ -7,8 +7,8 @@
 header{display:flex;gap:10px;align-items:center;padding:6px 12px;background:#12261c;border-bottom:1px solid #2e5a43;flex-wrap:wrap}
 header h1{font-size:18px;margin:0 8px 0 0;color:#ffd98a;letter-spacing:.04em}
 button{background:#1f4a35;color:#eaf3e6;border:1px solid #3c7a59;border-radius:8px;padding:6px 11px;font:inherit;cursor:pointer}button:hover{background:#2a6247}button.on{background:#c98f2a;color:#1a1204;border-color:#ffd98a}
-main{flex:1;display:flex;min-height:0}#stage{flex:1;position:relative;min-width:0}canvas#c{width:100%;height:100%;display:block;background:#2f5d33}
-aside{width:310px;background:#12261c;border-left:1px solid #2e5a43;padding:10px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+main{flex:1;display:flex;min-height:0;position:relative}#stage{flex:1;position:relative;min-width:0}canvas#c{width:100%;height:100%;display:block;background:#2f5d33}
+aside{position:absolute;right:12px;top:48px;bottom:12px;width:296px;z-index:4;background:#12261ce0;backdrop-filter:blur(3px);border:1px solid #2e5a43;border-radius:12px;padding:10px;overflow:auto;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 24px #0008}
 aside h2{font-size:13px;margin:0;color:#9fd6a8;text-transform:uppercase;letter-spacing:.08em}
 #stats span{display:inline-block;margin-right:12px}#log{font-size:12.5px;max-height:190px;overflow:auto;background:#0d1a14;border-radius:8px;padding:6px}
 #log div{padding:1px 0;border-bottom:1px solid #1b3326}#insp{background:#0d1a14;border-radius:8px;padding:8px;font-size:13px;min-height:90px}
@@ -17,7 +17,7 @@ aside h2{font-size:13px;margin:0;color:#9fd6a8;text-transform:uppercase;letter-s
 #start{position:absolute;inset:0;background:linear-gradient(#0d1a1466,#0d1a1499),url(media/landing.jpg) center/cover #0d1a14;display:flex;align-items:center;justify-content:center;z-index:5;padding:14px;overflow:auto}
 #start .box{max-width:520px;background:#12261cdd;backdrop-filter:blur(2px);box-shadow:0 10px 40px #000a;border:1px solid #3c7a59;border-radius:14px;padding:20px}
 #start h2{margin:0 0 6px;color:#ffd98a;font-size:24px}#start label{display:block;margin:10px 0 2px}#start input[type=range]{width:100%}
-main:not(:has(#start[style*="none"])) aside{background:url(media/logo.png) center 38%/78% no-repeat #0d1a14}main:not(:has(#start[style*="none"])) aside>*{visibility:hidden}
+main:not(:has(#start[style*="none"])) aside,main:not(:has(#start[style*="none"])) #sideTog{display:none}main.hidepanel aside{display:none}#sideTog{position:absolute;right:12px;top:10px;z-index:6;padding:4px 10px;font-size:13px;opacity:.9}
 #start small{color:#a9c7ad}#start .row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
 input[type=number]{width:90px;background:#0d1a14;color:#eaf3e6;border:1px solid #3c7a59;border-radius:6px;padding:4px}
 @media(max-width:800px){main{flex-direction:column}aside{width:auto;max-height:42vh;border-left:0;border-top:1px solid #2e5a43}}
@@ -25,7 +25,7 @@ input[type=number]{width:90px;background:#0d1a14;color:#eaf3e6;border:1px solid 
 <header><h1><img src="media/logo-128.png" alt="" width="26" height="26" style="vertical-align:-6px;border-radius:50%;margin-right:6px">Microcosm</h1>
 <button id="pause">Pause</button><span id="spd"></span><button id="fit" title="Reset camera">Center</button><button id="save">Save now</button><button id="exp">Export run (JSON)</button><button id="newb">New world</button>
 <span style="flex:1"></span><div data-sand-account-mount></div></header>
-<main><div id="stage"><canvas id="c"></canvas>
+<main><div id="stage"><canvas id="c"></canvas><button id="sideTog" type="button" title="Show or hide the info panel">Info panel</button>
 <div id="start"><div class="box"><h2 style="display:flex;align-items:center;gap:12px"><img src="media/logo-128.png" alt="" width="56" height="56" style="border-radius:12px">Microcosm</h2>
 <p>A small world, a handful of creatures with tiny neural brains. They are born knowing almost nothing and learn to find food and water, make friends and survive winter. <b>You only watch.</b></p>
 <p><small>Before you begin, choose what matters to them. After this you cannot intervene.</small></p>
@@ -51,7 +51,7 @@ $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'P
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key===' '){e.preventDefault();$('pause').click()}if('1234'.includes(e.key)&&e.key)setSpeed(+e.key-1)});
 for(const [a,b] of [['i1','vs'],['i2','vb'],['i3','ve']]){const f=()=>$(b).textContent=' '+(+$(a).value).toFixed(1);$(a).oninput=f;f()}
 function begin(){world=new World({seed:+$('seed').value||1,n:Math.max(6,Math.min(20,+$('n').value||12)),instinct:{survive:+$('i1').value,bond:+$('i2').value,explore:+$('i3').value}});$('start').style.display='none';sel=null;cam={x:W/2,y:H/2,z:1}}
-$('go').onclick=begin;$('newb').onclick=()=>{if(confirm('Leave this world and start a new one? Save it first if you want to keep it.')){$('start').style.display='flex'}};
+$('go').onclick=begin;$('sideTog').onclick=()=>document.querySelector('main').classList.toggle('hidepanel');$('newb').onclick=()=>{if(confirm('Leave this world and start a new one? Save it first if you want to keep it.')){$('start').style.display='flex'}};
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.v===1){world=World.unpack(d);$('start').style.display='none';return true}}catch(e){}return false}
 function save(){if(!world)return;try{localStorage.setItem(KEY,JSON.stringify(world.pack()));$('save').textContent='Saved ✓';setTimeout(()=>$('save').textContent='Save now',1200)}catch(e){$('save').textContent='Save failed'}}
 $('save').onclick=save;setInterval(()=>{if(world&&!paused&&!document.hidden)try{localStorage.setItem(KEY,JSON.stringify(world.pack()))}catch(e){}},8000);
