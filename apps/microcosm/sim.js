@@ -4,7 +4,7 @@
    eligibility trace) and by copying others who just got a reward (imitation). Nothing tells them that water quenches thirst. */
 (function(root){'use strict';
 const PM=(typeof module!=='undefined'&&module.exports)?require('./params.js'):root.MicrocosmParams;const V=PM.v;
-const W=1600,H=1000,DAY=V('dayTicks'),YEAR=V('yearTicks'),[NIN,NHID,NOUT]=V('netShape'),NW=NIN*NHID+NHID+NHID*NOUT+NOUT;
+const W=2000,H=1250,DAY=V('dayTicks'),YEAR=V('yearTicks'),[NIN,NHID,NOUT]=V('netShape'),NW=NIN*NHID+NHID+NHID*NOUT+NOUT;
 const OB1=NIN*NHID,OW2=OB1+NHID,OB2=OW2+NHID*NOUT;
 const SIL=V('siler'),LACT=V('lactation')*YEAR,GEST=V('gestation')*YEAR,POST=V('postpartumInfecund')*YEAR,ADULT=V('adultAge')*YEAR;
 const FFROM=V('fertileFrom')*YEAR,FTO=V('fertileTo')*YEAR,CONC=V('conceptionPerYear'),LEARN=V('learnEvery');
@@ -58,20 +58,20 @@ class World{
  assignCountry(c,cn,used){const C=COUNTRIES[cn%COUNTRIES.length],pool=c.sex==='f'?C.f:C.m;let nm=pool[this.rnd()*pool.length|0];if(used)for(let k=0;k<6&&used.has(nm);k++)nm=pool[this.rnd()*pool.length|0];if(used)used.add(nm);c.cn=cn%COUNTRIES.length;c.name=nm;c.hue=C.h}
  sexes(n){const s=[];let f=0;for(let i=0;i<n;i++){const x=this.rnd()<.5?'f':'m';s.push(x);if(x==='f')f++}const minEach=Math.min(4,n>>1);while(f<minEach){const i=this.rnd()*n|0;if(s[i]==='m'){s[i]='f';f++}}while(n-f<minEach){const i=this.rnd()*n|0;if(s[i]==='f'){s[i]='m';f--}}return s}
  build(n){const hx=W/2+this.range(-80,80),hy=H/2+this.range(-60,60);this.hearth={x:hx,y:hy};
-  this.water=[];for(let i=0;i<2;i++){const a=this.rnd()*6.283,d=this.range(170,300);this.water.push({x:clamp(hx+Math.cos(a)*d,150,W-150),y:clamp(hy+Math.sin(a)*d,130,H-130),r:this.range(55,85)})}
+  this.water=[];for(let i=0;i<3;i++){const a=this.rnd()*6.283,d=this.range(170,330);this.water.push({x:clamp(hx+Math.cos(a)*d,150,W-150),y:clamp(hy+Math.sin(a)*d,130,H-130),r:this.range(55,85)})}
   {const p0=this.water[0];let ra=Math.atan2(p0.y-hy,p0.x-hx),rx=p0.x,ry=p0.y;for(let i=0;i<46;i++){ra+=Math.sin(i*.5+hx*.013)*.2;rx+=Math.cos(ra)*30;ry+=Math.sin(ra)*30;if(rx<-30||rx>W+30||ry<-30||ry>H+30)break;if(Math.hypot(rx-hx,ry-hy)<190)break;this.water.push({x:rx,y:ry,r:19,rv:1})}}
-  this.food=[];const place=(t,cnt,cap,rate)=>{let k=0,g=0;while(k<cnt&&g++<900){const a=this.rnd()*6.283,d=this.range(70,520),x=hx+Math.cos(a)*d,y=hy+Math.sin(a)*d;if(x<40||x>W-40||y<40||y>H-40)continue;if(this.water.some(w=>Math.hypot(w.x-x,w.y-y)<w.r*1.3))continue;this.food.push({t,x,y,n:cap*.6,cap,rate});k++}};
-  place('b',44,8,.008);place('r',30,5,.004);
+  this.food=[];const place=(t,cnt,cap,rate)=>{let k=0,g=0;while(k<cnt&&g++<900){const a=this.rnd()*6.283,d=this.range(70,640),x=hx+Math.cos(a)*d,y=hy+Math.sin(a)*d;if(x<40||x>W-40||y<40||y>H-40)continue;if(this.water.some(w=>Math.hypot(w.x-x,w.y-y)<w.r*1.3))continue;this.food.push({t,x,y,n:cap*.6,cap,rate});k++}};
+  place('b',66,8,.008);place('r',46,5,.004);
   // trees and bushes are scenery (no gameplay): placed once so the world looks like a real landscape
-  this.trees=[];for(let k=0,g=0;k<46&&g++<900;){const x=this.range(40,W-40),y=this.range(40,H-40);if(Math.hypot(x-hx,y-hy)<150)continue;if(this.water.some(w=>Math.hypot(w.x-x,w.y-y)<w.r*1.4))continue;this.trees.push({x,y,s:.8+this.rnd()*.6,k:this.rnd()<.6?0:1});k++}
-  for(let i=0;i<8;i++)this.spawnAnimal(true);
+  this.trees=[];for(let k=0,g=0;k<72&&g++<1200;){const x=this.range(40,W-40),y=this.range(40,H-40);if(Math.hypot(x-hx,y-hy)<150)continue;if(this.water.some(w=>Math.hypot(w.x-x,w.y-y)<w.r*1.4))continue;this.trees.push({x,y,s:.8+this.rnd()*.6,k:this.rnd()<.6?0:1});k++}
+  for(let i=0;i<12;i++)this.spawnAnimal(true);
   if(this.mode==='families')this.buildFamilies();else this.buildAmoebas(n);
   this.say(this.mode==='families'?'Four mothers and their children settle by the fire.':'A band of '+n+' adults with no knowledge settles by the fire.')}
  buildAmoebas(n){this._off=this.rnd()*12|0;this._used=new Set();const hx=this.hearth.x,hy=this.hearth.y,sx=this.sexes(n);for(let i=0;i<n;i++){const a=this.range(18,34),ang=this.rnd()*6.283,d=this.range(20,90);const c=this.person(sx[i],a,hx+Math.cos(ang)*d,hy+Math.sin(ang)*d,this.net(),null,null,1);c.kind=sx[i];this.assignCountry(c,(i+this._off)%12,this._used);this.cr.push(c)}}
  buildFamilies(){this._off=this.rnd()*12|0;this._used=new Set();let ci=0;const hx=this.hearth.x,hy=this.hearth.y,ages=[[1.0,1.6],[3.6,5],[6.5,8]];
   for(let m=0;m<this.mothers;m++){const ang=m*(6.2832/this.mothers)+this.range(-.2,.2),cx=hx+Math.cos(ang)*60,cy=hy+Math.sin(ang)*60;const mo=this.person('f',this.range(23,31),cx,cy,this.net(),null,null,1);mo.kind='f';this.assignCountry(mo,this._off+(ci++),this._used);this.cr.push(mo);
    for(const ar of ages){const sx=this.rnd()<.5?'f':'m',c=this.person(sx,this.range(ar[0],ar[1]),cx+this.range(-14,14),cy+this.range(-14,14),this.net(),null,null,1);c.mom=mo.id;mo.kids.push(c.id);c.af[mo.id]=.8;mo.af[c.id]=.8;c.kind=sx;this.assignCountry(c,this._off+(ci++),this._used);if(c.age<LACT)mo.lastBirth=this.tick-c.age;this.cr.push(c)}}}
- spawnAnimal(init){const hx=this.hearth.x,hy=this.hearth.y;for(let g=0;g<40;g++){const a=this.rnd()*6.283,d=init?this.range(260,620):this.range(500,760),x=hx+Math.cos(a)*d,y=hy+Math.sin(a)*d;if(x<50||x>W-50||y<50||y>H-50)continue;if(this.water.some(w=>Math.hypot(w.x-x,w.y-y)<w.r*1.3))continue;this.animals.push({x,y,vx:0,vy:0,st:150,dir:this.rnd()*6.283,id:this.nid++});return}}
+ spawnAnimal(init){const hx=this.hearth.x,hy=this.hearth.y;for(let g=0;g<40;g++){const a=this.rnd()*6.283,d=init?this.range(260,760):this.range(560,900),x=hx+Math.cos(a)*d,y=hy+Math.sin(a)*d;if(x<50||x>W-50||y<50||y>H-50)continue;if(this.water.some(w=>Math.hypot(w.x-x,w.y-y)<w.r*1.3))continue;this.animals.push({x,y,vx:0,vy:0,st:150,dir:this.rnd()*6.283,id:this.nid++});return}}
  say(m){this.log.push({t:this.tick,m});if(this.log.length>400)this.log.shift()}
  first(key,msg){if(this.firsts[key]==null){this.firsts[key]=this.tick;this.say(msg)}}
  byId(id){for(const c of this.cr)if(c.id===id)return c;return null}
@@ -131,7 +131,7 @@ class World{
    if(first&&((an.st<=0&&k>=1)||k>=2)){this.animals.splice(i,1);this.meat.push({t:'m',x:an.x,y:an.y,n:10,age:0});this.kills++;this.say(first.name+(k>1?' and others':'')+' brought down a deer.');this.first('kill',first.name+' killed an animal for the first time. The band had no knowledge of hunting.')}}}
  step(){if(this.extinct)return;const t=++this.tick,hd=this.hardness(),T=this.temp(),night=this.isNight(),winter=this.season()==='Winter',hx=this.hearth.x,hy=this.hearth.y;
   if(t%10===0){const mb=this.mult('b'),mr=this.mult('r');for(const f of this.food){if(f.t==='b'){if(mb>0)f.n=Math.min(f.cap,f.n+f.rate*10*mb);else f.n=Math.max(0,f.n-.4)}else f.n=Math.min(f.cap,f.n+f.rate*10*mr)}
-   if(this.animals.length<8&&this.rnd()<.04)this.spawnAnimal(false);
+   if(this.animals.length<12&&this.rnd()<.04)this.spawnAnimal(false);
    for(const m of this.meat)m.age+=10;this.meat=this.meat.filter(m=>m.n>=1&&m.age<800)}
   this.stepAnimals();
   if(t%90===0){let fs=0;for(const f of this.food)fs+=f.n;for(const f of this.meat)fs+=f.n;this.hist.push({n:this.cr.length,f:fs,t});if(this.hist.length>400)this.hist.shift()}
