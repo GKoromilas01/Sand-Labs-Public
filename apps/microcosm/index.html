@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="../shared/profile-core.js?v=1"></script><script src="../shared/profile-config.js?v=3"></script><script src="../shared/profile-bootstrap.js?v=1"></script>
-<link rel="icon" href="media/logo-128.png"><title>Microcosm 0.2 · Sand Labs</title>
+<link rel="icon" href="media/logo-128.png"><title>Microcosm 0.3 · Sand Labs</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d1a14;color:#eaf3e6;font:15px/1.4 system-ui,Segoe UI,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;gap:8px;align-items:center;padding:6px 12px;background:#12261c;border-bottom:1px solid #2e5a43;flex-wrap:wrap}
@@ -28,26 +28,26 @@ input[type=number]{width:90px;background:#0d1a14;color:#eaf3e6;border:1px solid 
 @media(max-width:800px){aside{width:auto;left:12px;max-height:42vh;top:auto;bottom:70px}}
 </style></head><body>
 <header><h1><img src="media/logo-128.png" alt="" width="26" height="26" style="vertical-align:-6px;border-radius:50%;margin-right:6px">Microcosm</h1>
-<button id="pause">Pause</button><span id="spd"></span><button id="fit" title="Reset camera">Center</button><button id="save">Save now</button><button id="exp">Export run (JSON)</button><button id="acadb">Academy</button><button id="newb">New game</button>
+<button id="pause">Pause</button><span id="spd"></span><button id="follow">Follow</button><button id="mute">Sound: on</button><button id="fit" title="Reset camera">Center</button><button id="save">Save now</button><button id="exp">Export run (JSON)</button><button id="acadb">Academy</button><button id="newb">New game</button>
 <span style="flex:1"></span><div data-sand-account-mount></div></header>
 <main><div id="stage"><canvas id="c"></canvas><button id="sideTog" type="button" title="Show or hide the info panel">Info panel</button>
 <div id="start"><div class="box"><h2 style="display:flex;align-items:center;gap:12px"><img src="media/logo-128.png" alt="" width="56" height="56" style="border-radius:12px">Microcosm</h2>
-<p>A small hunter-gatherer band lives through the Ice Age of temperate Europe. Each person has a tiny neural brain that learns during their life. People are born, grow, find food and water, keep warm, sleep, make friends, have children, and die. <b>You only watch.</b></p>
-<p><small>The numbers behind them (lifespan, births, sleep and so on) come from published research. The <b>Academy</b> shows every source and which values are verified, fitted or still our own estimate.</small></p>
-<div class="row"><button id="go" style="font-size:17px;padding:9px 20px">New game</button><button id="cont" style="display:none;font-size:17px;padding:9px 20px">Continue previous game</button><button id="acad0">Academy</button><button id="advb">Advanced</button></div>
-<div id="adv"><span>People at start <input id="n" type="number" min="6" max="24" value="12"></span> &nbsp; <span>Seed <input id="seed" type="number" value="7"></span><br><small>Same seed and same number of people give the same world.</small></div>
-<p><small><b>New game</b> starts everyone with fresh random brains and forgets the earlier game. <b>Continue</b> keeps what they had learned. No AI chat model and no paid service is used.</small></p></div></div>
+<p>Four mothers and their children settle beside a fire in the Ice Age of Europe. <b>Nobody is told what to do.</b> Each person only has needs (thirst, hunger, cold, sleep, company) and a tiny brain that slowly learns what feels good. They are born, grow, learn from each other, hunt, and die. <b>You only watch.</b></p>
+<p><small>This is the balance I chose as the starting point: mothers feed and carry their small children, everything else is learned or lightly instinctive. The strength of that inborn pull is the <b>Instinct</b> setting under Advanced (0 = pure learning, which currently ends in extinction). Lifespans and births follow published research: see the <b>Academy</b>.</small></p>
+<div class="row"><button id="go" style="font-size:18px;padding:10px 26px">New game</button><button id="cont" style="display:none;font-size:18px;padding:10px 26px">Continue</button><button id="acad0">Academy</button><button id="advb">Advanced</button></div>
+<div id="adv"><span>Instinct <input id="inst" type="number" min="0" max="1" step="0.1" value="0.6"></span> &nbsp; <span>Imitation <input id="imi" type="number" min="0" max="2" step="0.1" value="0"></span> &nbsp; <span>Seed <input id="seed" type="number" value="7"></span><br><small>Instinct 0 to 1: weak inborn pull toward what relieves the strongest need. Imitation: copying neighbours who were just rewarded (0 = off, experimental). Same seed and settings give the same world.</small></div>
+<p><small><b>New game</b> forgets the earlier game. <b>Continue</b> keeps the people and what they learned. No AI chat model, no paid service.</small></p></div></div>
 <div id="acad"><div class="in"><button id="acadx" style="float:right">Back</button><h2>Academy</h2><p style="color:#a9c7ad;margin:0">Where the numbers in the game come from. The simulation reads its values from one file that carries these sources.</p><div id="acadbody"></div></div></div>
 </div>
 <aside><div id="stats"></div><h2>People and food</h2><canvas id="graph" width="290" height="90"></canvas>
 <h2>Selected person</h2><div id="insp">Click a person to see needs, personality and thoughts.</div>
 <h2>Chronicle</h2><div id="log"></div>
 <small style="color:#a9c7ad">Mouse wheel zooms, drag moves the view. Speed keys 1–4, Space pauses.</small></aside></main>
-<script src="params.js?v=0.2"></script><script src="sim.js?v=0.2"></script>
+<script src="params.js?v=0.3"></script><script src="sim.js?v=0.3"></script>
 <script>
 (()=>{'use strict';const {World,W,H,YEAR,DAY}=Microcosm;const PM=MicrocosmParams;const $=id=>document.getElementById(id);
-const KEY='microcosm-save-v2',cv=$('c'),g=cv.getContext('2d');let world=null,paused=false,speed=1,sel=null,cam={x:W/2,y:H/2,z:1};
-const SP=[1,5,20,100];$('spd').innerHTML=SP.map((s,i)=>'<button data-s="'+i+'">'+s+'×</button>').join(' ');
+const KEY='microcosm-save-v3',cv=$('c'),g=cv.getContext('2d');let world=null,paused=false,speed=1,sel=null,cam={x:W/2,y:H/2,z:1};
+const SP=[1,3,8,30];$('spd').innerHTML=SP.map((s,i)=>'<button data-s="'+i+'">'+s+'×</button>').join(' ');
 function setSpeed(i){speed=SP[i];document.querySelectorAll('#spd button').forEach((b,j)=>b.classList.toggle('on',j===i))}setSpeed(0);
 $('spd').onclick=e=>{if(e.target.dataset.s)setSpeed(+e.target.dataset.s)};
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause'};
@@ -62,10 +62,10 @@ function academy(){let h='<h3>How to read the labels</h3><p><span class="tag t-v
  h+='</table><h3>Not modelled yet</h3><div class="src">'+PM.NOT_MODELLED.map(x=>'• '+esc(x)).join('<br>')+'</div>';$('acadbody').innerHTML=h}
 academy();const openAc=()=>{$('acad').style.display='block'},closeAc=()=>{$('acad').style.display='none'};$('acad0').onclick=openAc;$('acadb').onclick=openAc;$('acadx').onclick=closeAc;
 $('advb').onclick=()=>$('adv').classList.toggle('open');
-function begin(){try{localStorage.removeItem(KEY)}catch(e){}world=new World({seed:+$('seed').value||1,n:Math.max(6,Math.min(24,+$('n').value||12))});$('start').style.display='none';sel=null;cam={x:W/2,y:H/2,z:1};save()}
+function begin(){try{localStorage.removeItem(KEY)}catch(e){}world=new World({seed:+$('seed').value||1,mode:'families',instinct:+$('inst').value,imitation:+$('imi').value});audio.start();lastB=lastD=lastK=0;$('start').style.display='none';sel=null;cam={x:W/2,y:H/2,z:1};save()}
 $('go').onclick=begin;$('sideTog').onclick=()=>document.querySelector('main').classList.toggle('hidepanel');
 $('newb').onclick=()=>{if(confirm('Leave this game? The saved game stays until you start a new one.')){$('start').style.display='flex';try{if(localStorage.getItem(KEY))$('cont').style.display=''}catch(e){}}};
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.v===2){world=World.unpack(d);$('start').style.display='none';sel=null;return true}}catch(e){}return false}
+function load(){audio.start();lastB=lastD=lastK=0;try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.v===3){world=World.unpack(d);lastB=world.births;lastD=world.deaths;lastK=world.kills;$('start').style.display='none';sel=null;return true}}catch(e){}return false}
 function save(){if(!world)return;try{localStorage.setItem(KEY,JSON.stringify(world.pack()));$('save').textContent='Saved ✓';setTimeout(()=>$('save').textContent='Save now',1200)}catch(e){$('save').textContent='Save failed'}}
 $('save').onclick=save;setInterval(()=>{if(world&&!paused&&!document.hidden&&$('start').style.display==='none')try{localStorage.setItem(KEY,JSON.stringify(world.pack()))}catch(e){}},8000);
 try{if(localStorage.getItem(KEY))$('cont').style.display=''}catch(e){}$('cont').onclick=load;
@@ -78,6 +78,20 @@ let drag=null;cv.onmousedown=e=>{drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y
 addEventListener('mouseup',e=>{if(drag&&!drag.m&&world){const r=cv.getBoundingClientRect(),[x,y]=toW(e.clientX-r.left,e.clientY-r.top);let b=null,bd=28;for(const c of world.cr){const d=Math.hypot(c.x-x,c.y-y);if(d<bd){bd=d;b=c}}sel=b}drag=null});
 addEventListener('mousemove',e=>{if(!drag)return;const d=devicePixelRatio||1;if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4)drag.m=1;if(drag.m){const s=base();cam.x=drag.cx-(e.clientX-drag.x)*d/s;cam.y=drag.cy-(e.clientY-drag.y)*d/s}});
 cv.onwheel=e=>{e.preventDefault();cam.z=Math.max(.7,Math.min(4,cam.z*(e.deltaY<0?1.12:.89)))};
+
+const audio=(()=>{let ac=null,master=null,on=true,started=false,n=0;
+ function start(){if(started){return}started=true;try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=on?.5:0;master.connect(ac.destination);
+  // ambient pad: slow evolving soft chords (no recordings, generated live)
+  const scale=[220,246.9,277.2,329.6,370,440,493.9];const chords=[[0,2,4],[3,5,0],[4,6,2],[1,3,5]];let ci=0;
+  const pad=()=>{if(!ac)return;const t=ac.currentTime,ch=chords[ci++%4];for(const d of ch){const o=ac.createOscillator(),gn=ac.createGain(),f=ac.createBiquadFilter();o.type='sine';o.frequency.value=scale[d]/(d>3?2:1);f.type='lowpass';f.frequency.value=900;gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(.06,t+3);gn.gain.linearRampToValueAtTime(0,t+9);o.connect(f);f.connect(gn);gn.connect(master);o.start(t);o.stop(t+9.5)}setTimeout(pad,6000)};pad();
+  // soft wind
+  const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),da=buf.getChannelData(0);for(let i=0;i<da.length;i++)da[i]=Math.random()*2-1;const ns=ac.createBufferSource();ns.buffer=buf;ns.loop=true;const wf=ac.createBiquadFilter();wf.type='lowpass';wf.frequency.value=380;const wg=ac.createGain();wg.gain.value=.035;ns.connect(wf);wf.connect(wg);wg.connect(master);ns.start();
+ }catch(e){ac=null}}
+ function blip(f,d,v,type){if(!ac||!on)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+ return{start,toggle(){on=!on;if(master)master.gain.value=on?.5:0;return on},birth(){blip(520,.6,.05)},death(){blip(150,.9,.05,'triangle')},hunt(){blip(110,.3,.08,'sawtooth')},drink(){blip(900,.12,.015)}}})();
+$('mute').onclick=()=>{$('mute').textContent='Sound: '+(audio.toggle()?'on':'off')};
+let follow=false;$('follow').onclick=()=>{follow=!follow;$('follow').classList.toggle('on',follow)};
+let lastB=0,lastD=0,lastK=0;
 const hsl=(h,s,l,a)=>'hsla('+h+','+s+'%,'+l+'%,'+(a==null?1:a)+')';
 function person(c,t,seas){const ageY=c.age/YEAR,k=ageY<3?.5:ageY<15?.55+ageY/15*.45:1,r=11*k,sp=Math.hypot(c.vx,c.vy),bob=Math.sin(t*.3+c.id)*1.3*(sp>.3?1:0),x=c.x,y=c.y+bob;
  g.fillStyle='#00000030';g.beginPath();g.ellipse(x,c.y+r*1.15,r*.9,r*.35,0,0,7);g.fill();
@@ -103,6 +117,11 @@ function draw(){const w=world,d=devicePixelRatio||1,s=base();g.setTransform(1,0,
  const fl=1+Math.sin(t*.4)*.12;g.fillStyle='#ff8a2a';g.beginPath();g.moveTo(h.x-9,h.y+3);g.quadraticCurveTo(h.x-6,h.y-18*fl,h.x,h.y-24*fl);g.quadraticCurveTo(h.x+7,h.y-12,h.x+9,h.y+3);g.closePath();g.fill();g.fillStyle='#ffd24a';g.beginPath();g.moveTo(h.x-4,h.y+3);g.quadraticCurveTo(h.x,h.y-12*fl,h.x+4,h.y+3);g.closePath();g.fill();
  const gl=g.createRadialGradient(h.x,h.y,5,h.x,h.y,120);gl.addColorStop(0,'rgba(255,170,60,.28)');gl.addColorStop(1,'rgba(255,170,60,0)');g.fillStyle=gl;g.beginPath();g.arc(h.x,h.y,120,0,7);g.fill();
  for(const a of w.cr)for(const b of w.cr)if(a.id<b.id&&(a.af[b.id]||0)>.55&&Math.hypot(a.x-b.x,a.y-b.y)<60){g.strokeStyle='#ffb3d966';g.lineWidth=1.6;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+
+ for(const tr of w.trees||[]){const x=tr.x,y=tr.y,k=tr.s;g.fillStyle='#00000025';g.beginPath();g.ellipse(x+4,y+10*k,16*k,6*k,0,0,7);g.fill();g.fillStyle='#5b4228';g.fillRect(x-2.5*k,y-4*k,5*k,14*k);
+  if(tr.k===0){g.fillStyle=sea==='Winter'?'#e4eee8':sea==='Autumn'?'#a8872f':'#2f7a3a';g.beginPath();g.arc(x,y-12*k,15*k,0,7);g.fill();g.fillStyle=sea==='Winter'?'#f2f7f4':sea==='Autumn'?'#c79b36':'#3f9a4a';g.beginPath();g.arc(x-4*k,y-16*k,9*k,0,7);g.fill()}
+  else{g.fillStyle=sea==='Winter'?'#d5e3dd':'#1f5e35';g.beginPath();g.moveTo(x-13*k,y-2*k);g.lineTo(x,y-34*k);g.lineTo(x+13*k,y-2*k);g.fill();g.fillStyle=sea==='Winter'?'#eef5f1':'#2a7342';g.beginPath();g.moveTo(x-10*k,y-14*k);g.lineTo(x,y-38*k);g.lineTo(x+10*k,y-14*k);g.fill()}}
+ for(const an of w.animals||[]){const x=an.x,y=an.y,fl=Math.atan2(an.vy,an.vx),dir=Math.cos(fl)>=0?1:-1;g.fillStyle='#00000030';g.beginPath();g.ellipse(x,y+9,12,4,0,0,7);g.fill();g.fillStyle='#9a6b3f';g.beginPath();g.ellipse(x,y,12,7,0,0,7);g.fill();g.fillRect(x+dir*8,y-12,3,10);g.beginPath();g.ellipse(x+dir*13,y-13,5,3.5,0,0,7);g.fill();g.fillStyle='#5a3d22';const lg=Math.sin(w.tick*.3)*(an.run?3:1);g.fillRect(x-8,y+4,2.5,7+lg);g.fillRect(x+5,y+4,2.5,7-lg);g.strokeStyle='#5a3d22';g.lineWidth=1.5;g.beginPath();g.moveTo(x+dir*13,y-16);g.lineTo(x+dir*10,y-23);g.moveTo(x+dir*14,y-16);g.lineTo(x+dir*17,y-22);g.stroke();if(an.run){g.fillStyle='#fff8';g.fillRect(x-dir*16,y-2,4,2)}}
  for(const c of w.cr.slice().sort((a,b)=>a.y-b.y))person(c,t,sea);
  g.setTransform(1,0,0,1,0,0);const night=w.isNight();if(night){g.fillStyle='rgba(8,14,50,.36)';g.fillRect(0,0,cv.width,cv.height)}
  if(sea==='Winter'){g.fillStyle='rgba(235,245,255,.06)';g.fillRect(0,0,cv.width,cv.height)}
@@ -111,7 +130,7 @@ function draw(){const w=world,d=devicePixelRatio||1,s=base();g.setTransform(1,0,
 const bar=(l,v,col)=>l+'<div class="bar"><i style="width:'+Math.round(Math.max(0,Math.min(1,v))*100)+'%;background:'+col+'"></i></div>';
 function spark(a){if(!a||a.length<2)return'';const mn=Math.min(...a),mx=Math.max(...a),r=(mx-mn)||1;return'<svg width="120" height="24" style="vertical-align:middle"><polyline fill="none" stroke="#9fd6a8" stroke-width="2" points="'+a.map((v,i)=>(i/(a.length-1)*118+1)+','+(22-(v-mn)/r*20)).join(' ')+'"/></svg>'}
 function panel(){const w=world;if(!w)return;const L=w.cr,ad=L.filter(c=>c.age>=15*YEAR).length,inf=L.filter(c=>c.age<3*YEAR).length;
- $('stats').innerHTML='<span>People <b>'+L.length+'</b></span><span>Adults <b>'+ad+'</b></span><span>Children <b>'+(L.length-ad)+'</b></span><span>Born <b>'+w.births+'</b></span><span>Died <b>'+w.deaths+'</b></span><span>Food shared <b>'+(w.shared||0)+'</b></span><span>Generations <b>'+w.maxGen+'</b></span>';
+ $('stats').innerHTML='<span>People <b>'+L.length+'</b></span><span>Adults <b>'+ad+'</b></span><span>Children <b>'+(L.length-ad)+'</b></span><span>Born <b>'+w.births+'</b></span><span>Died <b>'+w.deaths+'</b></span><span>Hunts <b>'+(w.kills||0)+'</b></span><span>Food shared <b>'+(w.shared||0)+'</b></span><span>Generations <b>'+w.maxGen+'</b></span>';
  const gc=$('graph').getContext('2d');gc.clearRect(0,0,290,90);const hh=w.hist;if(hh.length>1){const mx=Math.max(10,...hh.map(p=>Math.max(p.n,p.f/12)));const line=(k,col,sc)=>{gc.strokeStyle=col;gc.lineWidth=2;gc.beginPath();hh.forEach((p,i)=>{const x=i/(hh.length-1)*288+1,y=88-(p[k]*sc)/mx*84;i?gc.lineTo(x,y):gc.moveTo(x,y)});gc.stroke()};line('f','#e0504d',1/12);line('n','#ffd98a',1)}
  gc.fillStyle='#ffd98a';gc.fillText('people',4,10);gc.fillStyle='#e0504d';gc.fillText('food',50,10);
  $('log').innerHTML=w.log.slice(-40).reverse().map(x=>'<div><small>Y'+(1+Math.floor(x.t/YEAR))+'</small> '+esc(x.m)+'</div>').join('');
@@ -120,9 +139,9 @@ function panel(){const w=world;if(!w)return;const L=w.cr,ad=L.filter(c=>c.age>=1
   $('insp').innerHTML='<b style="font-size:16px">'+esc(c.name)+'</b> · '+(c.sex==='f'?'woman':'man')+' · '+(c.age/YEAR).toFixed(1)+' y · gen '+c.gen+(c.preg?' · pregnant':'')+'<br><i>“'+esc(c.thought||'…')+'”</i> ('+c.act+')'+
   bar('Hunger',c.h,'#d8603a')+bar('Thirst',c.th,'#3f93d1')+bar('Warmth',c.wm,'#e8a23a')+bar('Sleepiness',c.sl,'#8a7fd0')+bar('Loneliness',c.so,'#e86fae')+bar('Health',c.hp,'#6fd16f')+bar('Standing in the band',(c.rep+1)/2,'#c9c26f')+
   'Bold '+Math.round(c.p.bold*100)+'% · Social '+Math.round(c.p.social*100)+'% · Curious '+Math.round(c.p.curious*100)+'% · Generous '+Math.round(c.p.generous*100)+'% · Dominant '+Math.round(c.p.dom*100)+'%<br>'+(mo?'Mother: '+esc(mo.name)+' · ':'')+'children '+c.kids.length+
-  '<br>Learning: '+c.good+' changes kept, '+c.fail+' undone '+spark(tr)+(half==null?'':'<br><small>Life quality '+(half>.01?'is improving':half<-.01?'is getting worse':'is steady')+' (compared with earlier in this life).</small>')}
+  '<br>Rewards felt: '+c.nr+' '+spark(tr)+(half==null?'':'<br><small>Life quality '+(half>.01?'is improving':half<-.01?'is getting worse':'is steady')+' (compared with earlier in this life).</small>')}
  else $('insp').textContent='Click a person to see needs, personality and thoughts.'}
-let last=performance.now(),acc=0,pt=0;function frame(now){requestAnimationFrame(frame);const dt=now-last;last=now;if(world&&!paused&&$('start').style.display==='none'&&$('acad').style.display!=='block'){acc+=Math.min(dt,100)/16.7*speed;let n=Math.floor(acc);acc-=n;n=Math.min(n,220);while(n--)world.step()}
+let last=performance.now(),acc=0,pt=0;function frame(now){requestAnimationFrame(frame);const dt=now-last;last=now;if(world&&!paused&&$('start').style.display==='none'&&$('acad').style.display!=='block'){acc+=Math.min(dt,100)/16.7*speed;let n=Math.floor(acc);acc-=n;n=Math.min(n,220);while(n--)world.step();if(world.births>lastB){audio.birth();lastB=world.births}if(world.deaths>lastD){audio.death();lastD=world.deaths}if(world.kills>lastK){audio.hunt();lastK=world.kills}if(follow&&sel&&world.cr.includes(sel)){cam.x+=(sel.x-cam.x)*.08;cam.y+=(sel.y-cam.y)*.08;if(cam.z<1.8)cam.z=1.8}}
  draw();if(now-pt>250){pt=now;panel()}}
 window.__mc={get world(){return world},get cam(){return cam},begin,setSpeed};requestAnimationFrame(frame);
 })();
