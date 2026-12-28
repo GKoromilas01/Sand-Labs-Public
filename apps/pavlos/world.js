@@ -110,9 +110,9 @@ const backstage=`<rect width="1200" height="620" fill="#cbbb91"/><rect y="445" w
 const rooms={
  hall:{name:'Community hall',actions:['microphone','lectern','drawer','easter','invites','wedding','photo','certificate','festival','verdict'],spots:{},spawn:{x:379,y:558},art:hall},
  backstage:{name:'Backstage',actions:['cable','curtain'],spots:{},spawn:{x:379,y:558},art:backstage},
- cafe:{name:'Το καφενείο του Μήτσου',actions:['letter','mitsos','radio','spoon','grinder','ledger','speech','tools','megaphone','cake','poseMitsos','witnessMitsos'],spots:{radio:{x:470,y:249,w:167,h:120},mitsos:{x:790,y:140,w:170,h:180},spoon:{x:710,y:300,w:95,h:55},ledger:{x:1020,y:280,w:110,h:80}},spawn:{x:379,y:558},art:null},
- square:{name:'Η πλατεία του χωριού',actions:['poster','clerk','forms','submit','mailbox','camera','fountain'],spots:{poster:{x:328,y:244,w:108,h:150},fountain:{x:760,y:278,w:230,h:188}},spawn:{x:379,y:558},art:square},
- harbor:{name:'Το μικρό λιμάνι',actions:['inspector','key','boat','mayor','ring','poseCaptain','poseMayor','witnessCaptain','gull','rope','supplies'],spots:{boat:{x:579,y:122,w:317,h:310},gull:{x:1034,y:282,w:116,h:76}},spawn:{x:379,y:558},art:harbor}
+ cafe:{name:'Το καφενείο του Μήτσου',actions:['letter','mitsos','radio','spoon','grinder','ledger','speech','tools','megaphone','cake','poseMitsos','witnessMitsos','clock'],spots:{radio:{x:470,y:249,w:167,h:120},mitsos:{x:790,y:140,w:170,h:180},spoon:{x:710,y:300,w:95,h:55},ledger:{x:1020,y:280,w:110,h:80}},spawn:{x:379,y:558},art:null},
+ square:{name:'Η πλατεία του χωριού',actions:['poster','clerk','forms','submit','mailbox','camera','fountain','calendar'],spots:{poster:{x:328,y:244,w:108,h:150},fountain:{x:760,y:278,w:230,h:188}},spawn:{x:379,y:558},art:square},
+ harbor:{name:'Το μικρό λιμάνι',actions:['inspector','timetable','lateferry','key','boat','mayor','ring','poseCaptain','poseMayor','witnessCaptain','gull','rope','supplies'],spots:{boat:{x:579,y:122,w:317,h:310},gull:{x:1034,y:282,w:116,h:76}},spawn:{x:379,y:558},art:harbor}
 };
 const api={rooms};root.PavlosWorld=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(globalThis);
