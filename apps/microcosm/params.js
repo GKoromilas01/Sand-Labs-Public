@@ -1,4 +1,4 @@
-/* Microcosm 0.2 - every number the simulation takes from the literature lives here, with its source.
+/* Microcosm 0.3 - every number the simulation takes from the literature lives here, with its source.
    conf: "verified" = value read in the cited source while building 0.2; "textbook" = standard biology, source to attach;
          "estimate" = my own game-engineering value, NOT from a source (to be replaced when a source is found);
          "fitted"   = fitted by us so the game reproduces verified summary values (method in note). */
@@ -36,8 +36,8 @@ const P={
  sleepHours:{v:6.4,unit:'h/day',src:'yetish2015',conf:'verified',note:'Range 5.7-7.1.'},
  sleepWinterExtra:{v:1.0,unit:'h',src:'yetish2015',conf:'verified',note:'About one hour more sleep in winter.'},
  // --- needs (compressed daily scale)
- hungerFullDays:{v:2.5,unit:'days to starving-hungry',src:'',conf:'estimate',note:'Game scale.'},
- thirstFullDays:{v:2.0,unit:'days',src:'',conf:'estimate',note:'Game scale.'},
+ hungerFullDays:{v:5,unit:'days to starving-hungry',src:'',conf:'estimate',note:'Game scale.'},
+ thirstFullDays:{v:6,unit:'days',src:'',conf:'estimate',note:'Game scale.'},
  // --- climate (Late Pleistocene temperate Europe)
  tempSummer:{v:14,unit:'C',src:'vanandel2003',conf:'estimate',note:'Qualitative picture from the Stage 3 Project (cold, snowy, windy winters); the exact degrees are our estimate.'},
  tempWinter:{v:-8,unit:'C',src:'tallavaara2015',conf:'estimate',note:'Coldest-month temperature matters for winter mortality (Tallavaara 2015); the number is our estimate.'},
@@ -46,10 +46,26 @@ const P={
  sharingMean:{v:0.6,unit:'0-1',src:'boehm1999',conf:'estimate',note:'Food sharing is the norm in foragers; the level is our estimate.'},
  kinExogamy:{v:1,unit:'rule',src:'hill2011',conf:'estimate',note:'Parents, children and siblings never mate (most band members are unrelated: Hill 2011).'},
  // --- learning
- learnEvery:{v:300,unit:'ticks',src:'',conf:'estimate',note:'Brain adjusts 8 weights each cycle and keeps the change only if life got better.'},
- netShape:{v:[24,14,5],unit:'in,hidden,out',src:'',conf:'estimate',note:'425 weights per person.'}
+ learnEvery:{v:300,unit:'ticks',src:'',conf:'estimate',note:'Only used to log life quality for the chart.'},
+ netShape:{v:[29,12,3],unit:'in,hidden,out',src:'',conf:'estimate',note:'29 senses, 12 hidden, 3 outputs (move x, move y, sleep). No survival knowledge is built in.'},
+ thirstDeathDays:{v:4,unit:'days',src:'',conf:'estimate',note:'Days from fully thirsty to death (game scale, compressed day).'},
+ hungerDeathDays:{v:6,unit:'days',src:'',conf:'estimate',note:'Days from fully hungry to death (game scale).'},
+ coldDeathDays:{v:4,unit:'days',src:'',conf:'estimate',note:'Days from fully cold to death (game scale).'},
+ calmYears:{v:3,unit:'years',src:'',conf:'estimate',note:'Gentle start: hunger, thirst and cold grow gradually to full strength over this many game years, so minds with zero knowledge get a chance to learn (a learning curriculum). 0 = full hardship from day one.'},
+ calmStart:{v:0.2,unit:'fraction',src:'',conf:'estimate',note:'Fraction of full hardship on day one.'},
+ noisePersistence:{v:0.9,unit:'0-1',src:'',conf:'estimate',note:'Exploration is smooth, not jittery: a wandering being keeps going roughly the same way for a while.'},
+ instinct:{v:0.6,unit:'0-1',src:'',conf:'estimate',note:'Advanced slider. Strength of a weak inborn pull toward whatever relieves the strongest need (like a newborn mammal rooting for milk). 0 = pure learning from zero knowledge: tested to end in extinction within weeks at current learning speed.'},
+ learnRate:{v:0.01,unit:'step',src:'',conf:'estimate',note:'Reward-modulated policy gradient (REINFORCE with eligibility trace; Williams 1992). Tuned in tests.'},
+ rewardGain:{v:6,unit:'x',src:'',conf:'estimate',note:'Scale of pleasure (a need got better) and pain (health got worse).'},
+ traceDecay:{v:0.95,unit:'per decision',src:'',conf:'estimate',note:'How long a movement stays eligible for credit.'},
+ exploreStart:{v:0.7,unit:'sd',src:'',conf:'estimate',note:'Random wandering of a newborn mind.'},
+ exploreEnd:{v:0.25,unit:'sd',src:'',conf:'estimate',note:'Wandering left after many rewards.'},
+ exploreDecayEvents:{v:80,unit:'rewards',src:'',conf:'estimate',note:'Number of rewards over which wandering shrinks.'},
+ imitation:{v:0,unit:'0-2',src:'',conf:'estimate',note:'How strongly a being copies the movement of a nearby being that was just rewarded (observational learning).'},
+ imitationRate:{v:0.004,unit:'step',src:'',conf:'estimate',note:'Size of one imitation nudge.'},
+ inheritNet:{v:0,unit:'0-0.6',src:'',conf:'estimate',note:'Share of the mother brain a baby inherits. Default 0: babies are born knowing nothing.'}
 };
-const NOT_MODELLED=['Hunting skill and tool making (meat appears as abstract carcass patches)','Making fire (a hearth exists; fuel is not modelled)','Language and teaching beyond copying the mother\u2019s brain','Violence and warfare between bands (Hill et al. 2007 suggest it can matter)','Specific diseases and injuries (one background hazard covers them)','Other bands'];
+const NOT_MODELLED=['Tool making (animals are caught by contact when tired or surrounded; no weapons)','Making fire (a hearth exists; fuel is not modelled)','Language (planned for 0.4) and deliberate teaching; only imitation exists','Violence and warfare between bands (Hill et al. 2007 suggest it can matter)','Specific diseases and injuries (one background hazard covers them)','Other bands'];
 const out={SOURCES,P,NOT_MODELLED,v:function(k){return P[k].v}};
 if(typeof module!=='undefined'&&module.exports)module.exports=out;else root.MicrocosmParams=out;
 })(typeof self!=='undefined'?self:this);

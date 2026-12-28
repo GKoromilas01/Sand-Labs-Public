@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.62",
+  "pageVersion": "4.63",
   "updated": "2026-12-28",
   "projects": [
     {
@@ -156,19 +156,19 @@
       "tint": "#9FD67A",
       "name": "Microcosm",
       "alias": "Working title · an observer simulation",
-      "what": "Watch a small hunter-gatherer band live through the Ice Age of temperate Europe: they find food and water, keep warm, sleep, make friends, have children and die. Every number comes from published research (see the Academy). You only observe.",
+      "what": "Watch a small hunter-gatherer band live through the Ice Age of temperate Europe: born knowing nothing, they learn from feelings and from each other, hunt, have children and die. Every number comes from published research (see the Academy). You only observe.",
       "st": "dev",
       "stl": "Playable prototype",
       "main": {
-        "t": "Microcosm 0.2",
-        "u": "apps/microcosm/index.html?v=0.2&account=1&focus=1",
+        "t": "Microcosm 0.3",
+        "u": "apps/microcosm/index.html?v=0.3&account=1&focus=1",
         "d": "28 Dec 2026",
         "label": "Open Microcosm"
       },
       "more": [],
       "next": "Start a new game, speed it up and watch generations. Open the Academy to see the sources behind every value.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/microcosm.md",
-      "version": "0.2",
+      "version": "0.3",
       "category": "games"
     }
   ]
