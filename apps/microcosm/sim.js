@@ -59,6 +59,7 @@ class World{
  sexes(n){const s=[];let f=0;for(let i=0;i<n;i++){const x=this.rnd()<.5?'f':'m';s.push(x);if(x==='f')f++}const minEach=Math.min(4,n>>1);while(f<minEach){const i=this.rnd()*n|0;if(s[i]==='m'){s[i]='f';f++}}while(n-f<minEach){const i=this.rnd()*n|0;if(s[i]==='f'){s[i]='m';f--}}return s}
  build(n){const hx=W/2+this.range(-80,80),hy=H/2+this.range(-60,60);this.hearth={x:hx,y:hy};
   this.water=[];for(let i=0;i<2;i++){const a=this.rnd()*6.283,d=this.range(170,300);this.water.push({x:clamp(hx+Math.cos(a)*d,150,W-150),y:clamp(hy+Math.sin(a)*d,130,H-130),r:this.range(55,85)})}
+  {const p0=this.water[0];let ra=Math.atan2(p0.y-hy,p0.x-hx),rx=p0.x,ry=p0.y;for(let i=0;i<46;i++){ra+=Math.sin(i*.5+hx*.013)*.2;rx+=Math.cos(ra)*30;ry+=Math.sin(ra)*30;if(rx<-30||rx>W+30||ry<-30||ry>H+30)break;if(Math.hypot(rx-hx,ry-hy)<190)break;this.water.push({x:rx,y:ry,r:19,rv:1})}}
   this.food=[];const place=(t,cnt,cap,rate)=>{let k=0,g=0;while(k<cnt&&g++<900){const a=this.rnd()*6.283,d=this.range(70,520),x=hx+Math.cos(a)*d,y=hy+Math.sin(a)*d;if(x<40||x>W-40||y<40||y>H-40)continue;if(this.water.some(w=>Math.hypot(w.x-x,w.y-y)<w.r*1.3))continue;this.food.push({t,x,y,n:cap*.6,cap,rate});k++}};
   place('b',44,8,.008);place('r',30,5,.004);
   // trees and bushes are scenery (no gameplay): placed once so the world looks like a real landscape
