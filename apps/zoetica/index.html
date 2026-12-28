@@ -102,7 +102,7 @@ canvas#c{display:block;cursor:crosshair;touch-action:none}
 #saveDesk button{background:#153d4c;color:#dff6ff;border:1px solid #528c91;border-radius:6px;min-height:44px;padding:6px 9px;cursor:pointer}#saveStatus{margin-top:5px;max-width:420px}
 #ver{position:fixed;bottom:10px;right:12px;font-size:11px;opacity:.4;pointer-events:none}
 #hint{position:fixed;bottom:12px;left:14px;font-size:12px;opacity:.5;pointer-events:none}
-#guideBtn{position:fixed;left:12px;bottom:150px;z-index:9;width:34px;height:34px;border-radius:50%;font:700 17px system-ui;background:#102836;color:#8ff0c8;border:1px solid rgba(143,240,200,.5);cursor:pointer}#guideBtn.hidden{display:none}#guideP{z-index:60}.guideList{list-style:none;padding:0;margin:0;font-size:14px;line-height:1.45}.guideList li{padding:7px 0;border-top:1px solid rgba(143,240,200,.15)}.guideList b{color:#ffd36b;display:block;font-size:13px;letter-spacing:.04em}.jList{list-style:none;padding:0;margin:10px 0;font-size:14px;line-height:1.8}.jList li::before{content:"\25CB  ";opacity:.6}.jList li.done::before{content:"\2713  ";color:#6ee7a0;opacity:1}.jList li.now{font-weight:700}#journeyChip{opacity:.9;cursor:pointer;pointer-events:auto}@media(max-width:520px){#journeyBtn{display:none}#zoeticaAccountEntry{bottom:84px!important}}#journeyP{z-index:60}#jText p{margin:0 0 8px}.overlay{position:fixed;inset:0;background:rgba(1,10,16,.8);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:10}
+#guideBtn{position:fixed;left:12px;bottom:150px;z-index:9;width:34px;height:34px;border-radius:50%;font:700 17px system-ui;background:#102836;color:#8ff0c8;border:1px solid rgba(143,240,200,.5);cursor:pointer}#guideBtn.hidden{display:none}#guideP{z-index:60}.guideList{list-style:none;padding:0;margin:0;font-size:14px;line-height:1.45}.guideList li{padding:7px 0;border-top:1px solid rgba(143,240,200,.15)}.guideList b{color:#ffd36b;display:block;font-size:13px;letter-spacing:.04em}.jList{list-style:none;padding:0;margin:10px 0;font-size:14px;line-height:1.8}.jList li::before{content:"\25CB  ";opacity:.6}.jList li.done::before{content:"\2713  ";color:#6ee7a0;opacity:1}.jList li.now{font-weight:700}#journeyChip{opacity:.9;cursor:pointer;pointer-events:auto}@media(max-width:520px){#journeyBtn{display:none}#zoeticaAccountEntry{bottom:84px!important}}#journeyP{z-index:60}#journeyP .card{max-height:88vh;overflow:auto}#jText p{margin:0 0 8px}.overlay{position:fixed;inset:0;background:rgba(1,10,16,.8);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:10}
 .card{background:linear-gradient(160deg,#0a2a3a,#061a26);border:1px solid rgba(143,240,200,.2);border-radius:18px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 #title .card{max-width:480px;text-align:center}
 #title h1{font-size:54px;letter-spacing:.02em;background:linear-gradient(90deg,#5fd3ff,#8ff0c8);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1570,7 +1570,8 @@ const JOURNEY=[
  {id:'camp',title:'The nest becomes a camp',goal:'Bring 3 stones to your nest, then stay near it for 60 seconds.',done:()=>stage==='land'&&!!lp&&(lp.camp||0)>=60},
  {id:'vigil',title:'The first night',goal:'Hunters prowl at dusk. Stay near your camp for 45 seconds and hold it.',done:()=>stage==='land'&&!!lp&&(lp.vigil||0)>=45},
  {id:'teach',title:'Kin that copy you',goal:'After the night, bring a stone to your nest, then press C within 8 seconds to show your kin. Do it 3 times.',done:()=>stage==='land'&&!!lp&&(lp.taught||0)>=3},
- {id:'finale',title:'Master of the land',goal:'Grow your land creature to its maximum size.',done:()=>stage==='land'&&!!lp&&lp.g.size>=5&&(lp.calls||0)>=5&&(lp.camp||0)>=60&&(lp.vigil||0)>=45&&(lp.taught||0)>=3}
+ {id:'wear',title:'Tools that wear out',goal:'A stone cracks every 30 seconds. Keep 3 stones in your nest for 40 seconds in total.',done:()=>stage==='land'&&!!lp&&(lp.kept||0)>=40},
+ {id:'finale',title:'Master of the land',goal:'Grow your land creature to its maximum size.',done:()=>stage==='land'&&!!lp&&lp.g.size>=5&&(lp.calls||0)>=5&&(lp.camp||0)>=60&&(lp.vigil||0)>=45&&(lp.taught||0)>=3&&(lp.kept||0)>=40}
 ];
 const JOURNEY_END={eyebrow:'THE END \u00b7 FOR NOW',title:'Your genes made it.',lines:['From a single cell in a warm sea to a creature that rules the land: every step was paid for in DNA.','Richard Dawkins described living things as survival machines built by their genes. Your creature is one more link in a chain that has kept copying itself for almost four billion years.','You can keep playing, or start a new life and take a different path.']};
 function journeyProg(){const list=JOURNEY.map(c=>({id:c.id,title:c.title,goal:c.goal,done:!!c.done()}));const cur=list.findIndex(c=>!c.done);return{list,cur:cur<0?list.length-1:cur,done:list.filter(c=>c.done).length,total:list.length,complete:list[list.length-1].done};}
@@ -1745,7 +1746,7 @@ function landInit(){
   const g={size:1,legs:1,tail:0,horns:0,claws:0,shell:0,eyes:1,mouth:trait==='Herbivore'?'herb':trait==='Carnivore'?'carn':'omni'};
   if(trait==='Herbivore')g.shell=1;if(trait==='Carnivore')g.claws=1;if(trait==='Omnivore')g.legs=2;
   lp=lNew({id:0,name:'Your species',hue:PLAYER_HUE,role:'player'},g,nest.x+80,nest.y,true);
-  Object.assign(lp,{dna:0,growth:0,inv:2,calm:0,kills:0,deaths:0,trait,photoAcc:0,calls:0,callCd:0,tools:0,camp:0,vigil:0,taught:0,showT:0,carry:false});
+  Object.assign(lp,{dna:0,growth:0,inv:2,calm:0,kills:0,deaths:0,trait,photoAcc:0,calls:0,callCd:0,tools:0,camp:0,vigil:0,taught:0,showT:0,carry:false,stock:0,kept:0,wearT:0});
   LE.push(lp);
   lMakeSpecies({name:'Mossback',hue:96,role:'grazer',w:1.4,genome:{size:1,legs:1,tail:1,horns:0,claws:0,shell:1,eyes:1,mouth:'herb'}});
   lMakeSpecies({name:'Longstride',hue:44,role:'grazer',w:0.8,genome:{size:2,legs:3,tail:0,horns:1,claws:0,shell:0,eyes:2,mouth:'herb'}});
@@ -1756,9 +1757,11 @@ function landInit(){
 function landTools(dt){if(lp.showT>0)lp.showT=Math.max(0,lp.showT-dt);
   while(lstones.length<4){const a=rnd(0,TAU),d=rnd(380,950);lstones.push({x:clamp(nest.x+Math.cos(a)*d,SHORE+80,LW-80),y:clamp(nest.y+Math.sin(a)*d,80,LW-80),ph:rnd(0,TAU)});}
   if(!lp.carry){for(let i=lstones.length-1;i>=0;i--){const t=lstones[i];if(Math.hypot(t.x-lp.x,t.y-lp.y)<lp.r+14){lstones.splice(i,1);lp.carry=true;sfx('click');toast('You picked up a stone. Carry it to your nest.');break;}}}
-  else if(Math.hypot(lp.x-nest.x,lp.y-nest.y)<150){lp.carry=false;lp.tools=(lp.tools||0)+1;burst(nest.x,nest.y,PLAYER_HUE,22,120);sfx('grow');if((lp.vigil||0)>=45&&(lp.taught||0)<3){lp.showT=8;toast('Now press C to show your kin.');}
+  else if(Math.hypot(lp.x-nest.x,lp.y-nest.y)<150){lp.carry=false;lp.tools=(lp.tools||0)+1;lp.stock=Math.min(99,(lp.stock||0)+1);burst(nest.x,nest.y,PLAYER_HUE,22,120);sfx('grow');if((lp.vigil||0)>=45&&(lp.taught||0)<3){lp.showT=8;toast('Now press C to show your kin.');}
     if(lp.tools===1)unlockFilm(5);if(lp.tools===1)banner('Your first tool','A stone at the nest. Your kin watch how you use it. Bring 3 stones to start a camp.','land');
     else if(lp.tools===3)banner('A camp is born','Three stones make a ring. Stay close to your camp for a minute to make it yours.','land');}
+  if((lp.taught||0)>=3){lp.wearT=(lp.wearT||0)+dt;if(lp.wearT>=30){lp.wearT=0;if((lp.stock||0)>0){lp.stock--;toast('A stone cracked. Stock: '+lp.stock+'. Bring another.');sfx('click');}}
+   if((lp.stock||0)>=3&&(lp.kept||0)<40){const k0=lp.kept||0;lp.kept=Math.min(40,k0+dt);if(lp.kept>=40){banner('A lasting stock','You keep your tools ready. Tools wear out, so a clever animal keeps making more.','land');sfx('apex');}}}
   if((lp.tools||0)>=3&&(lp.camp||0)<60&&Math.hypot(lp.x-nest.x,lp.y-nest.y)<200){lp.camp=Math.min(60,(lp.camp||0)+dt);if(lp.camp>=60){banner('The camp holds','You kept your camp through the evening. A tribe has a home.','land');sfx('apex');}}
   if((lp.camp||0)>=60&&(lp.vigil||0)<45&&Math.hypot(lp.x-nest.x,lp.y-nest.y)<260){const v0=lp.vigil||0;lp.vigil=Math.min(45,v0+dt);
    if(v0===0)banner('Dusk falls','Hunters are coming. Stay near your camp and hold it for 45 seconds.','land');
@@ -1771,11 +1774,11 @@ function landCall(){if(lp.callCd>0){toast('Wait a moment before calling again.')
    if(lp.taught>=3){unlockFilm(7);banner('They copy you','Your kin gather stones the way you do. A skill passed on is the start of culture.','land');sfx('apex');}else toast('Your kin watch closely ('+lp.taught+'/3).');}
   if(lp.calls===1)banner('Your first call','Far away, others of your kind lift their heads. This is how a pack begins.','land');
   else if(lp.calls===5)banner('A call they know','Your kin now answer from further away. Learning to call is the first step of a tribe.','land');}
-function landSerialize(){if(!lp)return null;return {lp:{g:lp.g,x:lp.x,y:lp.y,dna:lp.dna,growth:lp.growth,kills:lp.kills,deaths:lp.deaths,trait:lp.trait,calls:lp.calls||0,tools:lp.tools||0,camp:Math.round(lp.camp||0),vigil:Math.round(lp.vigil||0),taught:lp.taught||0},
+function landSerialize(){if(!lp)return null;return {lp:{g:lp.g,x:lp.x,y:lp.y,dna:lp.dna,growth:lp.growth,kills:lp.kills,deaths:lp.deaths,trait:lp.trait,calls:lp.calls||0,tools:lp.tools||0,camp:Math.round(lp.camp||0),stock:lp.stock||0,kept:Math.round(lp.kept||0),vigil:Math.round(lp.vigil||0),taught:lp.taught||0},
   sp:landSpecies.map(s=>s.id),apex:lApex,budget:Object.assign({},LBUDGET),dirT:ldir.t};}
 function landRestore(L){
   LE=[];lmeat=[];lstones=[];makeTrees();landSpecies=(L.sp||[]).map(id=>allSp[id]).filter(Boolean);lApex=!!L.apex;Object.assign(LBUDGET,L.budget||{});ldir.t=L.dirT||170;
-  const P=L.lp;lp=lNew({id:0,name:'Your species',hue:PLAYER_HUE,role:'player'},P.g,P.x,P.y,true);Object.assign(lp,{dna:P.dna,growth:P.growth,inv:2,calm:0,kills:P.kills||0,deaths:P.deaths||0,trait:P.trait||'Omnivore',calls:P.calls||0,callCd:0,tools:P.tools||0,camp:P.camp||0,vigil:P.vigil||0,taught:P.taught||0,showT:0,carry:false});
+  const P=L.lp;lp=lNew({id:0,name:'Your species',hue:PLAYER_HUE,role:'player'},P.g,P.x,P.y,true);Object.assign(lp,{dna:P.dna,growth:P.growth,inv:2,calm:0,kills:P.kills||0,deaths:P.deaths||0,trait:P.trait||'Omnivore',calls:P.calls||0,callCd:0,tools:P.tools||0,camp:P.camp||0,stock:P.stock||0,kept:P.kept||0,vigil:P.vigil||0,taught:P.taught||0,showT:0,carry:false});
   LE.push(lp);lTargets();for(const s of landSpecies)for(let i=0;i<s.target;i++)lSpawn(s,s.role==='grazer'?250:650);
 }
 
