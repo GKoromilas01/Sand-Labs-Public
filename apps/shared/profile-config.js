@@ -5,6 +5,7 @@
  lens:{id:'lens',keys:[],document:true},
  pavlos:{id:'pavlos',keys:['pavlos-adventure-v1']},
  'ninth-door':{id:'ninth-door',keys:['ninth-door-preview-v1']},
+ microcosm:{id:'microcosm',keys:['microcosm-save-v1']},
  zoetica:{id:'zoetica',keys:['lifeai-save-v1','lifeai-films']},
  chess:{id:'chess',keys:['sandlabs-chess-v1','sandlabs-chess-settings','sandlabs-board-guest-v1']},
  go:{id:'go',keys:['sandlabs-go-v1','sandlabs-go-settings','sandlabs-board-guest-v1']},

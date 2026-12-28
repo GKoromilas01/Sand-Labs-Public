@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.60",
-  "updated": "2026-12-25",
+  "pageVersion": "4.61",
+  "updated": "2026-12-28",
   "projects": [
     {
       "id": "bio",
@@ -148,6 +148,27 @@
       "next": "Follow the Journey chip from a single cell to a master of the land.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/life.md",
       "version": "0.12",
+      "category": "games"
+    },
+    {
+      "id": "microcosm",
+      "mark": "MI",
+      "tint": "#9FD67A",
+      "name": "Microcosm",
+      "alias": "Working title · an observer simulation",
+      "what": "Watch a small world of creatures with tiny learning brains find food, make friends, raise children and survive winter. You choose what matters to them, then only observe.",
+      "st": "dev",
+      "stl": "First version",
+      "main": {
+        "t": "Microcosm 0.1",
+        "u": "apps/microcosm/index.html?v=0.1&account=1&focus=1",
+        "d": "28 Dec 2026",
+        "label": "Open Microcosm"
+      },
+      "more": [],
+      "next": "Watch several generations, then tell us which instincts and behaviours you want to see next.",
+      "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/microcosm.md",
+      "version": "0.1",
       "category": "games"
     }
   ]
