@@ -1,0 +1,39 @@
+{
+ "mortality": {
+  "l15": 0.5737485619918371,
+  "l45": 0.36669793022215397,
+  "e0": 31.687898676599758,
+  "mode": 71.64999999999807
+ },
+ "batch": {
+  "seeds": 40,
+  "years": 30,
+  "extinct": 1,
+  "extinctPct": 2.5,
+  "meanPop": 7.7,
+  "medianPop": 8,
+  "min": 0,
+  "max": 17,
+  "born": 667,
+  "died": 841,
+  "causes": {
+   "infant illness": 134,
+   "childhood illness or accident": 131,
+   "starvation": 141,
+   "old age": 58,
+   "illness or accident": 112,
+   "cold": 105,
+   "orphaned infant": 33,
+   "thirst": 127
+  },
+  "seconds": 115.776
+ },
+ "learning": {
+  "seeds": 16,
+  "years": 20,
+  "qualityLearning": 0.662,
+  "qualityNoLearning": 0.682,
+  "popLearning": 9.5,
+  "popNoLearning": 11.2
+ }
+}
