@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.79",
+  "pageVersion": "4.80",
   "updated": "2026-12-29",
   "projects": [
     {
@@ -139,15 +139,15 @@
       "st": "live",
       "stl": "Playable beta",
       "main": {
-        "t": "Zoetica 0.17",
-        "u": "apps/zoetica/index.html?v=0.17&account=1&focus=1",
+        "t": "Zoetica 0.18",
+        "u": "apps/zoetica/index.html?v=0.18&account=1&focus=1",
         "d": "25 Dec 2026",
         "label": "Play Zoetica"
       },
       "more": [],
       "next": "Follow the Journey chip from a single cell to a master of the land.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/life.md",
-      "version": "0.13",
+      "version": "0.18",
       "category": "games"
     },
     {
@@ -160,15 +160,15 @@
       "st": "dev",
       "stl": "Playable prototype",
       "main": {
-        "t": "Microcosm 0.13",
-        "u": "apps/microcosm/index.html?v=0.13&account=1",
+        "t": "Microcosm 0.14",
+        "u": "apps/microcosm/index.html?v=0.14&account=1",
         "d": "29 Dec 2026",
         "label": "Open Microcosm"
       },
       "more": [],
       "next": "Start a new game, speed it up and watch generations. Open the Academy to see the sources behind every value.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/microcosm.md",
-      "version": "0.13",
+      "version": "0.14",
       "category": "games"
     }
   ]
