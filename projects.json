@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.73",
+  "pageVersion": "4.74",
   "updated": "2026-12-28",
   "projects": [
     {
@@ -160,15 +160,15 @@
       "st": "dev",
       "stl": "Playable prototype",
       "main": {
-        "t": "Microcosm 0.7",
-        "u": "apps/microcosm/index.html?v=0.7&account=1&focus=1",
+        "t": "Microcosm 0.8",
+        "u": "apps/microcosm/index.html?v=0.8&account=1",
         "d": "28 Dec 2026",
         "label": "Open Microcosm"
       },
       "more": [],
       "next": "Start a new game, speed it up and watch generations. Open the Academy to see the sources behind every value.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/microcosm.md",
-      "version": "0.7",
+      "version": "0.8",
       "category": "games"
     }
   ]
