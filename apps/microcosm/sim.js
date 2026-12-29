@@ -36,7 +36,7 @@ function gradLogP(w,I,hid,mu,a,sig,g){const iv=1/sig;for(let q=0;q<NOUT;q++)_d2[
  for(let q=0;q<NOUT;q++){g[OB2+q]=_d2[q];for(let j=0;j<NHID;j++)g[OW2+q*NHID+j]=_d2[q]*hid[j]}
  for(let j=0;j<NHID;j++){g[OB1+j]=_dh[j];const b=j*NIN;for(let i=0;i<NIN;i++)g[b+i]=_dh[j]*I[i]}}
 class World{
- constructor(o){o=o||{};this.seed=(o.seed>>>0)||1;this.rs=this.seed;this.mode=o.mode==='amoebas'?'amoebas':o.mode==='families'?'families':'wild';this.learn=o.learn!=null?!!o.learn:this.mode!=='wild';this.mothers=o.mothers!=null?Math.max(2,Math.min(4,o.mothers|0)):4;this.inherit=o.inherit!=null?clamp(+o.inherit,0,.6):V('inheritNet');this.instinct=o.instinct!=null?clamp(+o.instinct,0,1):V('instinct');this.imit=o.imitation!=null?clamp(+o.imitation,0,2):V('imitation');
+ constructor(o){o=o||{};this.seed=(o.seed>>>0)||1;this.rs=this.seed;this.mode=o.mode==='amoebas'?'amoebas':o.mode==='families'?'families':'wild';this.learn=o.learn!=null?!!o.learn:true;this.mothers=o.mothers!=null?Math.max(2,Math.min(4,o.mothers|0)):4;this.inherit=o.inherit!=null?clamp(+o.inherit,0,.6):V('inheritNet');this.instinct=o.instinct!=null?clamp(+o.instinct,0,1):V('instinct');this.imit=o.imitation!=null?clamp(+o.imitation,0,2):V('imitation');
   this.reg={};this.esc=0;this.stand=0;this.sh={b:0,n:0,i:0};this.tick=0;this.preds=[];this.fallen=[];this.done=false;this.founders=o.founders||null;this.extras=o.extras||[];this.cr=[];this.nid=1;this.births=0;this.deaths=0;this.shared=0;this.log=[];this.hist=[];this.extinct=false;this.causes={};this.maxGen=1;this.meat=[];this.animals=[];this.kills=0;this.gens={};this.firsts={};
   this._g=new Float32Array(NW);if(!o.empty)this.build(clamp(o.n||V('bandStart'),6,24))}
  rnd(){let a=this.rs=(this.rs+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
@@ -81,7 +81,7 @@ class World{
  setBody(c){const mean=a=>(a[0].reduce((x,y)=>x+y,0)+a[1].reduce((x,y)=>x+y,0))/(2*this.LOCI),g=c.bg;c.bd={w:clamp(mean(g.w),.8,1.3),hg:clamp(mean(g.hg)*(c.sex==='m'?1.04:.97),.85,1.15),look:clamp(mean(g.look),0,1)};c.bd.sp=clamp(1-(c.bd.w-1)*.45,.9,1.1);if(this.reg&&this.reg[c.id])this.reg[c.id].lk={s:c.sex,cn:c.cn,h:c.hue,w:+c.bd.w.toFixed(2),hg:+c.bd.hg.toFixed(2),id:c.id}}
  spawnPred(){const hx=this.hearth.x,hy=this.hearth.y;for(let g=0;g<60;g++){const a=this.rnd()*6.283,d=this.range(380,1500),x=hx+Math.cos(a)*d,y=hy+Math.sin(a)*d;if(x<60||x>W-60||y<60||y>H-60)continue;if(this.water.some(w=>Math.hypot(w.x-x,w.y-y)<w.r*1.3))continue;this.preds.push({x,y,vx:0,vy:0,st:120,dir:this.rnd()*6.283,rest:0,tgt:null,chase:false});return}}
  fit(c){return c.kids.length*2+Math.min(c.age/YEAR,40)/8}
- genomes(){const a=this.fallen.concat(this.cr.map(c=>({nn:c.nn,p:c.p,bd:c.bd,fit:this.fit(c),n:c.name,cn:c.cn,kids:c.kids.length,yrs:+(c.age/YEAR).toFixed(1),lk:this.reg[c.id]&&this.reg[c.id].lk})));a.sort((x,y)=>y.fit-x.fit);return a.slice(0,40)}
+ genomes(){const a=this.fallen.concat(this.cr.map(c=>({nn:c.nn0||c.nn,p:c.p,bd:c.bd,fit:this.fit(c),n:c.name,cn:c.cn,kids:c.kids.length,yrs:+(c.age/YEAR).toFixed(1),lk:this.reg[c.id]&&this.reg[c.id].lk})));a.sort((x,y)=>y.fit-x.fit);return a.slice(0,40)}
  report(){const t=this.tick,y=t/YEAR,R=Object.values(this.reg),f=this.firsts,alive=this.cr.length,b=this.sh,tot=(b.b+b.n+b.i)||1;
   const goals=[['Survive 1 year',y>=1],['Survive 5 years',y>=5],['Survive 10 years',y>=10],['Survive '+V('capYears')+' years',y>=V('capYears')],['First hunt',f.kill!=null],['First baby',this.births>0],['Three generations',this.maxGen>=3],['Five generations',this.maxGen>=5],['Stand together against a wolf',this.stand>0],['Share food 10 times',this.shared>=10],['A child grows up',R.some(r=>r.g>1&&((r.x||t)-r.b)/YEAR>=14)]];
   const lines=[];for(const r of R){if(r.m==null&&r.d==null){lines.push({id:+Object.keys(this.reg).find(k=>this.reg[k]===r),n:r.n,lk:r.lk,desc:0})}}
@@ -129,7 +129,7 @@ class World{
   const I=c.in||(c.in=new Float32Array(NIN));
   I[0]=fdv[0];I[1]=fdv[1];I[2]=fdv[2];I[3]=wdv[0];I[4]=wdv[1];I[5]=wdv[2];I[6]=hdv[0];I[7]=hdv[1];I[8]=hdv[2];I[9]=ndv[0];I[10]=ndv[1];I[11]=ndv[2];I[12]=adv[0];I[13]=adv[1];I[14]=adv[2];
   I[15]=c.h;I[16]=c.th;I[17]=1-c.wm;I[18]=c.sl;I[19]=c.so;I[20]=night?1:0;I[21]=sa;I[22]=ca;I[23]=sp;I[24]=cp;I[25]=Math.min(1,c.age/(70*YEAR));I[26]=mdv[0];I[27]=mdv[1];I[28]=mdv[2];I[29]=pv[0];I[30]=pv[1];I[31]=c.fear;I[32]=(c.p.bold-.5)*2;I[33]=(c.p.social-.5)*2;I[34]=(c.p.curious-.5)*2;I[35]=(c.p.generous-.5)*2;I[36]=(c.p.dom-.5)*2;
-  const w=c.nn,hid=c.hid||(c.hid=new Float32Array(NHID)),mu=c.mu||(c.mu=new Float32Array(NOUT));
+  if(!c.nn0)c.nn0=Float32Array.from(c.nn);const w=c.nn,hid=c.hid||(c.hid=new Float32Array(NHID)),mu=c.mu||(c.mu=new Float32Array(NOUT));
   forward(w,I,hid,mu);
   // optional inborn pull (Advanced slider 'Instinct'; 0 = none): a weak push toward whatever would relieve the strongest need. The net learns on top of it.
   let dx=0,dy=0;if(this.instinct>0&&!c.asleep){const need=[[c.h,fdv],[c.th,wdv],[1-c.wm,hdv],[c.so*.7,ndv],[c.fear*1.4,[-pv[0],-pv[1],0]]];let bn=need[0];for(const n of need)if(n[0]>bn[0])bn=n;const u=Math.max(0,bn[0]-.15);dx=bn[1][0]*u*this.instinct*4;dy=bn[1][1]*u*this.instinct*4;if(c.sl>.8&&!c.asleep)c.a[2]=0}
@@ -139,7 +139,7 @@ class World{
   if(this.learn){const e=c.el||(c.el=new Float32Array(NW)),g=this._g;gradLogP(w,I,hid,mu,an,c.sig,g);for(let k=0;k<NW;k++)e[k]=LAMBDA*e[k]+g[k];
    // imitation: copy the movement of someone nearby who was just rewarded (strongest for children and their mother)
    if(this.imit>0){for(const o of this.cr){if(o===c||t-o.rT>40||!o.a)continue;const d=Math.hypot(o.x-c.x,o.y-c.y);if(d>90)continue;
-     const k=V('imitationRate')*this.imit*(c.age<8*YEAR?2:1)*(c.mom===o.id?1.6:1)*(.4+.6*Math.max(0,c.af[o.id]||0));gradLogP(w,I,hid,mu,o.an||o.a,.3,g);for(let q=0;q<NW;q++)w[q]=clamp(w[q]+k*g[q],-3,3)}}}
+     const k=V('imitationRate')*this.imit*(c.age<8*YEAR?2:1)*((c.mom===o.id||c.dad===o.id)?1.6:1)*(.4+.6*Math.max(0,c.af[o.id]||0));gradLogP(w,I,hid,mu,o.an||o.a,.3,g);for(let q=0;q<NW;q++)w[q]=clamp(w[q]+k*g[q],-3,3)}}}
   // what it feels (words only describe the state; they do not drive anything)
   const f=[['hungry',c.h],['thirsty',c.th],['cold',1-c.wm],['sleepy',c.sl],['lonely',c.so]];let m=f[0];for(const x of f)if(x[1]>m[1])m=x;
   c.thought=m[1]>.6?'Feels very '+m[0]+'.':m[1]>.35?'Feels '+m[0]+'.':'Feels fine.';
@@ -149,11 +149,11 @@ class World{
   let s=c.asleep?0:sp*Math.min(1,mag)*(c.busy>this.tick?.08:1);if(mag>.05){ux/=mag;uy/=mag}else{ux=0;uy=0;s=0}
   c.vx+=(ux*s-c.vx)*.25;c.vy+=(uy*s-c.vy)*.25;c.x=clamp(c.x+c.vx,20,W-20);c.y=clamp(c.y+c.vy,20,H-20);
   for(const w of this.water){const ex=c.x-w.x,ey=c.y-w.y,e=Math.hypot(ex,ey);if(e<w.r){c.x=w.x+ex/(e||1)*w.r;c.y=w.y+ey/(e||1)*w.r}}}
- die(c,cause){const i=this.cr.indexOf(c);if(i<0)return;this.cr.splice(i,1);this.deaths++;{const r=this.reg[c.id];if(r){r.x=this.tick;r.cause=cause;r.kids=c.kids.length;r.cn=c.cn;r.p=Object.assign({},c.p);r.age=+(c.age/YEAR).toFixed(1)}}this.fallen.push({nn:c.nn,p:c.p,bd:c.bd,fit:this.fit(c),n:c.name,cn:c.cn,kids:c.kids.length,yrs:+(c.age/YEAR).toFixed(1),lk:this.reg[c.id]&&this.reg[c.id].lk});if(this.fallen.length>240){this.fallen.sort((a,b)=>b.fit-a.fit);this.fallen.length=120}this.causes[cause]=(this.causes[cause]||0)+1;const gs=this.gens[c.gen]||(this.gens[c.gen]={born:0,died:0,age:0,rew:0});gs.died++;gs.age+=c.age/YEAR;gs.rew+=c.nr;
+ die(c,cause){const i=this.cr.indexOf(c);if(i<0)return;this.cr.splice(i,1);this.deaths++;{const r=this.reg[c.id];if(r){r.x=this.tick;r.cause=cause;r.kids=c.kids.length;r.cn=c.cn;r.p=Object.assign({},c.p);r.age=+(c.age/YEAR).toFixed(1)}}this.fallen.push({nn:c.nn0||c.nn,p:c.p,bd:c.bd,fit:this.fit(c),n:c.name,cn:c.cn,kids:c.kids.length,yrs:+(c.age/YEAR).toFixed(1),lk:this.reg[c.id]&&this.reg[c.id].lk});if(this.fallen.length>240){this.fallen.sort((a,b)=>b.fit-a.fit);this.fallen.length=120}this.causes[cause]=(this.causes[cause]||0)+1;const gs=this.gens[c.gen]||(this.gens[c.gen]={born:0,died:0,age:0,rew:0});gs.died++;gs.age+=c.age/YEAR;gs.rew+=c.nr;
   this.say(c.name+' ('+(c.age/YEAR).toFixed(1)+' y, '+(c.sex==='f'?'woman':'man')+') died: '+cause+'.');
   if(this.cr.length===0){this.extinct=true;this.say('The band has died out.')}
   for(const o of this.cr)if(o.age<LACT&&o.mom===c.id){o.orphan=true}}
- birth(m){const f=this.byId(m.preg.dad),sex=this.rnd()<.5?'f':'m',gen=m.gen+1,nn=this.net();if(this.inherit>0)for(let i=0;i<NW;i++)nn[i]=(1-this.inherit)*nn[i]+this.inherit*m.nn[i];
+ birth(m){const f=this.byId(m.preg.dad),sex=this.rnd()<.5?'f':'m',gen=m.gen+1,nn=this.net();{const A=m.nn0||m.nn,B=(f&&(f.nn0||f.nn))||A;for(let i=0;i<NW;i++)nn[i]=clamp(.5*A[i]+.5*B[i]+this.gauss()*.05,-3,3)}
   const c=this.person(sex,0,m.x+this.range(-8,8),m.y+this.range(-8,8),nn,m,f,gen);c.h=.3;this.assignCountry(c,m.cn||0,null);c.bg=this.childBg(m,f);this.setBody(c);this.cr.push(c);m.kids.push(c.id);m.preg=null;m.lastBirth=this.tick;m.af[c.id]=.8;c.af[m.id]=.8;this.births++;this.maxGen=Math.max(this.maxGen,gen);
   (this.gens[gen]||(this.gens[gen]={born:0,died:0,age:0,rew:0})).born++;
   this.say(m.name+' gave birth to '+c.name+(f?' (father '+f.name+')':'')+'.')}
@@ -204,7 +204,7 @@ class World{
    if(c.h<.7&&c.th<.7&&c.wm>.3&&c.hp<1)c.hp=Math.min(1,c.hp+1/(3*DAY));
    // feelings: pleasure = a need just got better, pain = health just got worse. This is the ONLY teaching signal.
    {const dh1=pv.h-c.h,dth=pv.th-c.th,dwm=c.wm-pv.wm,dsl=pv.sl-c.sl,dso=pv.so-c.so;
-    let r=GAIN*(.3*dh1+.3*dth+.2*dwm+.05*dsl+.15*dso)-GAIN*2*Math.max(0,pv.hp-c.hp);
+    let r=GAIN*(.3*dh1+.3*dth+.2*dwm+.05*dsl+.15*dso)-GAIN*2*Math.max(0,pv.hp-c.hp);if(pv.hp-c.hp>.004)c.pT=t;
     if(r>.003&&c.act!=='nursing'){c.rT=t;c.nr++}
     c.rb=(c.rb||0)*.998+r*.002;if(this.learn&&c.el&&!inf){const ad=r-c.rb;if(ad!==0){const e=c.el;for(let k=0;k<NW;k++)nw[k]=clamp(nw[k]+LR*ad*e[k],-3,3)}}
     pv.h=c.h;pv.th=c.th;pv.wm=c.wm;pv.sl=c.sl;pv.so=c.so;pv.hp=c.hp}
