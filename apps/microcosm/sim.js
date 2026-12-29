@@ -24,7 +24,7 @@ const COUNTRIES=[
  {c:'Irish',h:100,f:['Aoife','Siobhan','Niamh','Maeve','Orla'],m:['Cian','Seamus','Padraig','Declan','Finn']},
  {c:'Chinese',h:285,f:['Li Na','Mei Ling','Xiu','Jia','Lan'],m:['Wei','Jun','Bo','Chen','Hao']}];
 const SYL=['ka','ri','mo','te','lu','na','vo','sha','ben','dra','ie','tor','mi','sa','gor','el','an','ur','la','ke'];
-const KEYS=['cn','id','name','sex','age','x','y','vx','vy','h','th','wm','sl','so','hp','p','met','preg','lastBirth','mom','dad','kids','gen','hue','act','thought','rep','af','rw','ct','tr','lastFight','asleep','eatAt','bd','bg','custom','kind','nr','rT','sig','busy','nz','rb'];
+const KEYS=['cn','id','name','sex','age','x','y','vx','vy','h','th','wm','sl','so','hp','p','met','preg','lastBirth','mom','dad','kids','gen','hue','act','thought','rep','af','rw','ct','tr','lastFight','hard','asleep','eatAt','bd','bg','custom','kind','nr','rT','sig','busy','nz','rb'];
 function hazard(ageY){return SIL[0]*Math.exp(-SIL[1]*ageY)+SIL[2]+SIL[3]*Math.exp(SIL[4]*ageY)}
 // ---- the brain: one hidden layer, tanh. weights layout: W1[j*NIN+i], B1[j], W2[q*NHID+j], B2[q]
 function forward(w,I,hid,mu){for(let j=0;j<NHID;j++){let s=w[OB1+j];const b=j*NIN;for(let i=0;i<NIN;i++)s+=I[i]*w[b+i];hid[j]=Math.tanh(s)}
@@ -36,7 +36,7 @@ function gradLogP(w,I,hid,mu,a,sig,g){const iv=1/sig;for(let q=0;q<NOUT;q++)_d2[
  for(let q=0;q<NOUT;q++){g[OB2+q]=_d2[q];for(let j=0;j<NHID;j++)g[OW2+q*NHID+j]=_d2[q]*hid[j]}
  for(let j=0;j<NHID;j++){g[OB1+j]=_dh[j];const b=j*NIN;for(let i=0;i<NIN;i++)g[b+i]=_dh[j]*I[i]}}
 class World{
- constructor(o){o=o||{};this.seed=(o.seed>>>0)||1;this.rs=this.seed;this.mode=o.mode==='amoebas'?'amoebas':o.mode==='families'?'families':'wild';this.learn=o.learn!=null?!!o.learn:true;this.mothers=o.mothers!=null?Math.max(2,Math.min(4,o.mothers|0)):4;this.inherit=o.inherit!=null?clamp(+o.inherit,0,.6):V('inheritNet');this.instinct=o.instinct!=null?clamp(+o.instinct,0,1):V('instinct');this.imit=o.imitation!=null?clamp(+o.imitation,0,2):V('imitation');
+ constructor(o){o=o||{};this.seed=(o.seed>>>0)||1;this.rs=this.seed;this.mode=o.mode==='amoebas'?'amoebas':o.mode==='families'?'families':'wild';this.learn=o.learn!=null?!!o.learn:true;this.mothers=o.mothers!=null?Math.max(2,Math.min(4,o.mothers|0)):4;this.inherit=o.inherit!=null?clamp(+o.inherit,0,.6):V('inheritNet');this.instinct=o.instinct!=null?clamp(+o.instinct,0,1):V('instinct');this.hard0=o.hardiness!=null?clamp(+o.hardiness,1,6):1;this.imit=o.imitation!=null?clamp(+o.imitation,0,2):V('imitation');
   this.reg={};this.esc=0;this.stand=0;this.sh={b:0,n:0,i:0};this.tick=0;this.preds=[];this.fallen=[];this.done=false;this.founders=o.founders||null;this.extras=o.extras||[];this.cr=[];this.nid=1;this.births=0;this.deaths=0;this.shared=0;this.log=[];this.hist=[];this.extinct=false;this.causes={};this.maxGen=1;this.meat=[];this.animals=[];this.kills=0;this.gens={};this.firsts={};
   this._g=new Float32Array(NW);if(!o.empty)this.build(clamp(o.n||V('bandStart'),6,24))}
  rnd(){let a=this.rs=(this.rs+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
@@ -187,7 +187,7 @@ class World{
    const inf=c.age<LACT;
    const pv=c.prev||(c.prev={h:c.h,th:c.th,wm:c.wm,sl:c.sl,so:c.so,hp:c.hp});
    c.h=Math.min(1,c.h+c.met/(V('hungerFullDays')*DAY)*(inf?.7:1)*hd);c.th=Math.min(1,c.th+hd/(V('thirstFullDays')*DAY));
-   const dh=Math.hypot(hx-c.x,hy-c.y);const loss=Math.max(0,(15-T)/23)/420*hd,huddle=Math.min(.6,c.nbN*.15);let wmd=-loss*(1-huddle);if(dh<110)wmd+=1/60;else if(T>=15)wmd+=1/300;c.wm=clamp(c.wm+wmd,0,1);
+   const dh=Math.hypot(hx-c.x,hy-c.y);if(c.hard==null)c.hard=this.hard0;const hdn=c.hard;const loss=Math.max(0,(15-T)/23)/420*hd/hdn,huddle=Math.min(.6,c.nbN*.15);let wmd=-loss*(1-huddle);if(dh<110)wmd+=1/60;else if(T>=15)wmd+=1/300;c.wm=clamp(c.wm+wmd,0,1);
    // sleep is the being's own choice (third output); it is forced awake when very hungry/thirsty or fully rested
    const sh=V('sleepHours')+(winter?V('sleepWinterExtra'):0);
    if(c.asleep){c.sl=Math.max(0,c.sl-1/(sh/24*DAY));if(c.sl<.03||c.a[2]<-.3||c.h>.85||c.th>.85)c.asleep=false}else{c.sl=Math.min(1,c.sl+1/((24-sh)/24*DAY));if(c.a[2]>.35&&c.sl>.15&&!inf)c.asleep=true}
@@ -200,7 +200,8 @@ class World{
     let give=0;if(c.age>=ADULT){const rc=this.near(c,o=>o.h>.5&&(o.age<ADULT||this.isKin(c,o)||(c.af[o.id]||0)>.4||(c.sex==='m'&&o.sex==='f'&&o.age>=FFROM&&!this.isKin(c,o))),45);if(rc&&this.rnd()<c.p.generous){give=val*.5;rc.h=Math.max(0,rc.h-give);c.af[rc.id]=Math.min(1,(c.af[rc.id]||0)+.05);rc.af[c.id]=Math.min(1,(rc.af[c.id]||0)+.05);c.rep=Math.min(1,c.rep+.02);c.p.generous=Math.min(.95,c.p.generous+.004);rc.p.generous=Math.min(.95,rc.p.generous+.02);this.shared++;c.act='sharing'}
      else if(c.p.dom>.6){const hv=this.near(c,o=>o.h>.7&&o.age>=ADULT,30);if(hv){hv.af[c.id]=Math.max(-1,(hv.af[c.id]||0)-.01);c.rep=Math.max(-1,c.rep-.01)}}}
     c.h=Math.max(0,c.h-(val-give))}
-   if(c.h>=1)c.hp-=1/(V('hungerDeathDays')*DAY);if(c.th>=1)c.hp-=1/(V('thirstDeathDays')*DAY);if(c.wm<=0)c.hp-=1/(V('coldDeathDays')*DAY);
+   if(c.h>=1)c.hp-=1/(V('hungerDeathDays')*DAY)/Math.sqrt(c.hard||1);if(c.th>=1)c.hp-=1/(V('thirstDeathDays')*DAY);if(c.wm<=0)c.hp-=1/(V('coldDeathDays')*DAY)/(c.hard||1);
+   {const hh=c.hard||1;if(c.wm<.6||c.h>.7){c.hard=Math.min(this.hard0+1.5,hh+.00006)}else if(c.wm>.9&&c.h<.4&&hh>1){c.hard=Math.max(1,hh-.00002)}}
    if(c.h<.7&&c.th<.7&&c.wm>.3&&c.hp<1)c.hp=Math.min(1,c.hp+1/(3*DAY));
    // feelings: pleasure = a need just got better, pain = health just got worse. This is the ONLY teaching signal.
    {const dh1=pv.h-c.h,dth=pv.th-c.th,dwm=c.wm-pv.wm,dsl=pv.sl-c.sl,dso=pv.so-c.so;
