@@ -47,7 +47,12 @@ const P={
  kinExogamy:{v:1,unit:'rule',src:'hill2011',conf:'estimate',note:'Parents, children and siblings never mate (most band members are unrelated: Hill 2011).'},
  // --- learning
  learnEvery:{v:300,unit:'ticks',src:'',conf:'estimate',note:'Only used to log life quality for the chart.'},
- netShape:{v:[29,12,3],unit:'in,hidden,out',src:'',conf:'estimate',note:'29 senses, 12 hidden, 3 outputs (move x, move y, sleep). No survival knowledge is built in.'},
+ netShape:{v:[32,12,3],unit:'in,hidden,out',src:'',conf:'estimate',note:'32 senses (29 plus the direction and nearness of the closest wild predator), 12 hidden, 3 outputs (move x, move y, sleep). No survival knowledge is built in.'},
+ predCount:{v:5,unit:'animals',src:'',conf:'estimate',note:'Wild predators (wolf-like) on the map. Game-engineering value, tuned in batch tests so a naive tribe lasts a few years.'},
+ predSight:{v:260,unit:'px',src:'',conf:'estimate',note:'How far a predator notices a person (longer at night).'},
+ predBite:{v:0.6,unit:'health',src:'',conf:'estimate',note:'Health lost per mauling. Two maulings within a couple of days are deadly.'},
+ capYears:{v:25,unit:'years',src:'',conf:'estimate',note:'A simulation ends as a success after this many game years.'},
+ rulesVersion:{v:4,unit:'civilization',src:'',conf:'estimate',note:'World-rules version. Changing map, predators, needs, reproduction or the brain shape starts a new civilization; graphics and menus never do.'},
  thirstDeathDays:{v:4,unit:'days',src:'',conf:'estimate',note:'Days from fully thirsty to death (game scale, compressed day).'},
  hungerDeathDays:{v:6,unit:'days',src:'',conf:'estimate',note:'Days from fully hungry to death (game scale).'},
  coldDeathDays:{v:4,unit:'days',src:'',conf:'estimate',note:'Days from fully cold to death (game scale).'},
