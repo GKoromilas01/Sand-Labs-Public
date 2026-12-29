@@ -76,7 +76,7 @@ class World{
  childBody(m,f){const b=(k,lo,hi)=>clamp(((m.bd?m.bd[k]:1)+(f&&f.bd?f.bd[k]:1))/2+this.gauss()*.04,lo,hi);const o={w:b('w',.8,1.25),hg:b('hg',.9,1.1),look:clamp(((m.bd?m.bd.look:.5)+(f&&f.bd?f.bd.look:.5))/2+this.gauss()*.12,0,1)};o.sp=clamp(1-(o.w-1)*.45,.9,1.1);return o}
  spawnPred(){const hx=this.hearth.x,hy=this.hearth.y;for(let g=0;g<60;g++){const a=this.rnd()*6.283,d=this.range(380,800),x=hx+Math.cos(a)*d,y=hy+Math.sin(a)*d;if(x<60||x>W-60||y<60||y>H-60)continue;if(this.water.some(w=>Math.hypot(w.x-x,w.y-y)<w.r*1.3))continue;this.preds.push({x,y,vx:0,vy:0,st:120,dir:this.rnd()*6.283,rest:0,tgt:null,chase:false});return}}
  fit(c){return c.kids.length*2+Math.min(c.age/YEAR,40)/8}
- genomes(){const a=this.fallen.concat(this.cr.map(c=>({nn:c.nn,p:c.p,bd:c.bd,fit:this.fit(c)})));a.sort((x,y)=>y.fit-x.fit);return a.slice(0,40)}
+ genomes(){const a=this.fallen.concat(this.cr.map(c=>({nn:c.nn,p:c.p,bd:c.bd,fit:this.fit(c),n:c.name,cn:c.cn,kids:c.kids.length,yrs:+(c.age/YEAR).toFixed(1)})));a.sort((x,y)=>y.fit-x.fit);return a.slice(0,40)}
  report(){const t=this.tick,y=t/YEAR,R=Object.values(this.reg),f=this.firsts,alive=this.cr.length,b=this.sh,tot=(b.b+b.n+b.i)||1;
   const goals=[['Survive 1 year',y>=1],['Survive 5 years',y>=5],['Survive 10 years',y>=10],['Survive '+V('capYears')+' years',y>=V('capYears')],['First hunt',f.kill!=null],['First baby',this.births>0],['Three generations',this.maxGen>=3],['Five generations',this.maxGen>=5],['Stand together against a wolf',this.stand>0],['Share food 10 times',this.shared>=10],['A child grows up',R.some(r=>r.g>1&&((r.x||t)-r.b)/YEAR>=14)]];
   const lines=[];for(const r of R){if(r.m==null&&r.d==null){lines.push({id:+Object.keys(this.reg).find(k=>this.reg[k]===r),n:r.n,desc:0})}}
@@ -143,7 +143,7 @@ class World{
   let s=c.asleep?0:sp*Math.min(1,mag)*(c.busy>this.tick?.08:1);if(mag>.05){ux/=mag;uy/=mag}else{ux=0;uy=0;s=0}
   c.vx+=(ux*s-c.vx)*.25;c.vy+=(uy*s-c.vy)*.25;c.x=clamp(c.x+c.vx,20,W-20);c.y=clamp(c.y+c.vy,20,H-20);
   for(const w of this.water){const ex=c.x-w.x,ey=c.y-w.y,e=Math.hypot(ex,ey);if(e<w.r){c.x=w.x+ex/(e||1)*w.r;c.y=w.y+ey/(e||1)*w.r}}}
- die(c,cause){const i=this.cr.indexOf(c);if(i<0)return;this.cr.splice(i,1);this.deaths++;{const r=this.reg[c.id];if(r){r.x=this.tick;r.cause=cause;r.kids=c.kids.length;r.cn=c.cn;r.age=+(c.age/YEAR).toFixed(1)}}this.fallen.push({nn:c.nn,p:c.p,bd:c.bd,fit:this.fit(c)});if(this.fallen.length>240){this.fallen.sort((a,b)=>b.fit-a.fit);this.fallen.length=120}this.causes[cause]=(this.causes[cause]||0)+1;const gs=this.gens[c.gen]||(this.gens[c.gen]={born:0,died:0,age:0,rew:0});gs.died++;gs.age+=c.age/YEAR;gs.rew+=c.nr;
+ die(c,cause){const i=this.cr.indexOf(c);if(i<0)return;this.cr.splice(i,1);this.deaths++;{const r=this.reg[c.id];if(r){r.x=this.tick;r.cause=cause;r.kids=c.kids.length;r.cn=c.cn;r.age=+(c.age/YEAR).toFixed(1)}}this.fallen.push({nn:c.nn,p:c.p,bd:c.bd,fit:this.fit(c),n:c.name,cn:c.cn,kids:c.kids.length,yrs:+(c.age/YEAR).toFixed(1)});if(this.fallen.length>240){this.fallen.sort((a,b)=>b.fit-a.fit);this.fallen.length=120}this.causes[cause]=(this.causes[cause]||0)+1;const gs=this.gens[c.gen]||(this.gens[c.gen]={born:0,died:0,age:0,rew:0});gs.died++;gs.age+=c.age/YEAR;gs.rew+=c.nr;
   this.say(c.name+' ('+(c.age/YEAR).toFixed(1)+' y, '+(c.sex==='f'?'woman':'man')+') died: '+cause+'.');
   if(this.cr.length===0){this.extinct=true;this.say('The band has died out.')}
   for(const o of this.cr)if(o.age<LACT&&o.mom===c.id){o.orphan=true}}
