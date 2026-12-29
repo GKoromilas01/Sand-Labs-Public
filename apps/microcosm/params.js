@@ -52,7 +52,7 @@ const P={
  predSight:{v:260,unit:'px',src:'',conf:'estimate',note:'How far a predator notices a person (longer at night).'},
  predBite:{v:0.6,unit:'health',src:'',conf:'estimate',note:'Health lost per mauling. Two maulings within a couple of days are deadly.'},
  capYears:{v:25,unit:'years',src:'',conf:'estimate',note:'A simulation ends as a success after this many game years.'},
- rulesVersion:{v:7,unit:'civilization',src:'',conf:'estimate',note:'World-rules version. Changing map, predators, needs, reproduction or the brain shape starts a new civilization; graphics and menus never do.'},
+ rulesVersion:{v:8,unit:'civilization',src:'',conf:'estimate',note:'World-rules version. Changing map, predators, needs, reproduction or the brain shape starts a new civilization; graphics and menus never do.'},
  thirstDeathDays:{v:4,unit:'days',src:'',conf:'estimate',note:'Days from fully thirsty to death (game scale, compressed day).'},
  hungerDeathDays:{v:6,unit:'days',src:'',conf:'estimate',note:'Days from fully hungry to death (game scale).'},
  coldDeathDays:{v:4,unit:'days',src:'',conf:'estimate',note:'Days from fully cold to death (game scale).'},
