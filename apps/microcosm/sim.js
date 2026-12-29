@@ -8,7 +8,7 @@ const W=4000,H=2500,DAY=V('dayTicks'),YEAR=V('yearTicks'),[NIN,NHID,NOUT]=V('net
 const OB1=NIN*NHID,OW2=OB1+NHID,OB2=OW2+NHID*NOUT;
 const SIL=V('siler'),LACT=V('lactation')*YEAR,GEST=V('gestation')*YEAR,POST=V('postpartumInfecund')*YEAR,ADULT=V('adultAge')*YEAR;
 const FFROM=V('fertileFrom')*YEAR,FTO=V('fertileTo')*YEAR,CONC=V('conceptionPerYear'),LEARN=V('learnEvery');
-const LR=V('learnRate'),GAIN=V('rewardGain'),LAMBDA=V('traceDecay'),SIG0=V('exploreStart'),SIG1=V('exploreEnd'),SIGN=V('exploreDecayEvents');
+const SCENT=V('scent'),LR=V('learnRate'),GAIN=V('rewardGain'),LAMBDA=V('traceDecay'),SIG0=V('exploreStart'),SIG1=V('exploreEnd'),SIGN=V('exploreDecayEvents');
 const clamp=(x,a,b)=>x<a?a:x>b?b:x;
 const COUNTRIES=[
  {c:'Greek',h:210,f:['Eleni','Maria','Katerina','Sofia','Despina'],m:['Giannis','Nikos','Kostas','Dimitris','Stelios']},
@@ -55,7 +55,7 @@ class World{
  person(sex,ageY,x,y,nn,mom,dad,gen){const tr=(mu,sd)=>clamp(mu+this.gauss()*sd,.02,.98);
   const p={bold:.5,social:.5,curious:.5,generous:.5,dom:.5};
   const nm=this.name(sex),id=this.nid++;this.reg[id]={n:nm,s:sex,m:mom?mom.id:null,d:dad?dad.id:null,g:gen||1,b:this.tick,x:null,cause:null,kids:0};
-  return{id,name:nm,sex,age:Math.round(ageY*YEAR),x,y,vx:0,vy:0,h:.2+this.rnd()*.15,th:.15,wm:1,sl:.2,so:.3,hp:1,p,met:1+this.gauss()*.08,preg:null,lastBirth:null,mom:mom?mom.id:null,dad:dad?dad.id:null,kids:[],gen:gen||1,hue:mom?mom.hue+(this.rnd()-.5)*30:this.rnd()*50+15,act:'idle',thought:'',nn,rep:0,af:{},rw:0,ct:0,tr:[],asleep:false,eatAt:0,kind:'',tf:null,nearWater:false,nbN:0,nbA:0,tx:0,ty:0,wd:999,nr:0,rT:-999,sig:SIG0,a:new Float32Array(NOUT),prev:null}}
+  return{id,name:nm,sex,t0:this.tick,age:Math.round(ageY*YEAR),x,y,vx:0,vy:0,h:.2+this.rnd()*.15,th:.15,wm:1,sl:.2,so:.3,hp:1,p,met:1+this.gauss()*.08,preg:null,lastBirth:null,mom:mom?mom.id:null,dad:dad?dad.id:null,kids:[],gen:gen||1,hue:mom?mom.hue+(this.rnd()-.5)*30:this.rnd()*50+15,act:'idle',thought:'',nn,rep:0,af:{},rw:0,ct:0,tr:[],asleep:false,eatAt:0,kind:'',tf:null,nearWater:false,nbN:0,nbA:0,tx:0,ty:0,wd:999,nr:0,rT:-999,sig:SIG0,a:new Float32Array(NOUT),prev:null}}
  assignCountry(c,cn,used){const C=COUNTRIES[cn%COUNTRIES.length],pool=c.sex==='f'?C.f:C.m;let nm=pool[this.rnd()*pool.length|0];if(used)for(let k=0;k<6&&used.has(nm);k++)nm=pool[this.rnd()*pool.length|0];if(used)used.add(nm);c.cn=cn%COUNTRIES.length;c.name=nm;c.hue=C.h;if(this.reg&&this.reg[c.id])this.reg[c.id].n=nm}
  sexes(n){const s=[];let f=0;for(let i=0;i<n;i++){const x=this.rnd()<.5?'f':'m';s.push(x);if(x==='f')f++}const minEach=Math.min(4,n>>1);while(f<minEach){const i=this.rnd()*n|0;if(s[i]==='m'){s[i]='f';f++}}while(n-f<minEach){const i=this.rnd()*n|0;if(s[i]==='f'){s[i]='m';f--}}return s}
  build(n){const hx=W/2+this.range(-80,80),hy=H/2+this.range(-60,60);this.hearth={x:hx,y:hy};
@@ -80,7 +80,7 @@ class World{
  childBg(m,f){const o={};for(const k of['w','hg','look']){const pick=(par)=>{const g=par&&par.bg?par.bg[k]:this.newBg()[k],h=[];for(let i=0;i<this.LOCI;i++){let v=g[this.rnd()<.5?0:1][i];if(this.rnd()<.02)v+=this.gauss()*.08;h.push(v)}return h};o[k]=[pick(m),pick(f)]}return o}
  setBody(c){const mean=a=>(a[0].reduce((x,y)=>x+y,0)+a[1].reduce((x,y)=>x+y,0))/(2*this.LOCI),g=c.bg;c.bd={w:clamp(mean(g.w),.8,1.3),hg:clamp(mean(g.hg)*(c.sex==='m'?1.04:.97),.85,1.15),look:clamp(mean(g.look),0,1)};c.bd.sp=clamp(1-(c.bd.w-1)*.45,.9,1.1);if(this.reg&&this.reg[c.id])this.reg[c.id].lk={s:c.sex,cn:c.cn,h:c.hue,w:+c.bd.w.toFixed(2),hg:+c.bd.hg.toFixed(2),id:c.id}}
  spawnPred(){const hx=this.hearth.x,hy=this.hearth.y;for(let g=0;g<60;g++){const a=this.rnd()*6.283,d=this.range(380,1500),x=hx+Math.cos(a)*d,y=hy+Math.sin(a)*d;if(x<60||x>W-60||y<60||y>H-60)continue;if(this.water.some(w=>Math.hypot(w.x-x,w.y-y)<w.r*1.3))continue;this.preds.push({x,y,vx:0,vy:0,st:120,dir:this.rnd()*6.283,rest:0,tgt:null,chase:false});return}}
- fit(c){return c.kids.length*2+Math.min(c.age/YEAR,40)/8}
+ fit(c){const e=((c.dt!=null?c.dt:this.tick)-(c.t0||0))/YEAR;return c.kids.length*2+e}
  genomes(){const a=this.fallen.concat(this.cr.map(c=>({nn:c.nn0||c.nn,p:c.p,bd:c.bd,fit:this.fit(c),n:c.name,cn:c.cn,kids:c.kids.length,yrs:+(c.age/YEAR).toFixed(1),lk:this.reg[c.id]&&this.reg[c.id].lk})));a.sort((x,y)=>y.fit-x.fit);return a.slice(0,40)}
  report(){const t=this.tick,y=t/YEAR,R=Object.values(this.reg),f=this.firsts,alive=this.cr.length,b=this.sh,tot=(b.b+b.n+b.i)||1;
   const goals=[['Survive 1 year',y>=1],['Survive 5 years',y>=5],['Survive 10 years',y>=10],['Survive '+V('capYears')+' years',y>=V('capYears')],['First hunt',f.kill!=null],['First baby',this.births>0],['Three generations',this.maxGen>=3],['Five generations',this.maxGen>=5],['Stand together against a wolf',this.stand>0],['Share food 10 times',this.shared>=10],['A child grows up',R.some(r=>r.g>1&&((r.x||t)-r.b)/YEAR>=14)]];
@@ -116,7 +116,7 @@ class World{
   let fb=null,fd=1e9;if(c.fc&&c.fc.n>=1&&(t+c.id)%4!==0){fb=c.fc;fd=Math.hypot(fb.x-c.x,fb.y-c.y)}else{for(const f of this.food){if(f.n<1)continue;const d=Math.hypot(f.x-c.x,f.y-c.y);if(d<fd){fd=d;fb=f}}
   for(const f of this.meat){if(f.n<1)continue;const d=Math.hypot(f.x-c.x,f.y-c.y)/1.6;if(d<fd){fd=d;fb=f}}c.fc=fb}
   c.tf=fb;let wb=null,wd=1e9;for(const w of this.water){const d=Math.hypot(w.x-c.x,w.y-c.y)-w.r;if(d<wd){wd=d;wb=w}}
-  c.wd=wd;c.nearWater=wd<18;
+  c.wd=wd;c.nearWater=wd<18;c.dd=[fd,Math.max(0,wd),Math.hypot(hx-c.x,hy-c.y)];
   let ab=null,ad=1e9;for(const a of this.animals){const d=Math.hypot(a.x-c.x,a.y-c.y);if(d<ad){ad=d;ab=a}}
   let nb=null,nd=1e9,n40=0,nA=0;for(const o of this.cr){if(o===c)continue;const d=Math.hypot(o.x-c.x,o.y-c.y);if(d<40)n40++;if(d<70){nA=Math.max(nA,.4+.6*(c.af[o.id]||0));c.af[o.id]=Math.min(1,(c.af[o.id]||0)+.0016)}const sc=d*(1.4-.6*(c.af[o.id]||0));if(sc<nd){nd=sc;nb=o}}
   c.nbN=n40;c.nbA=nA;{const p=c.p,dh=Math.hypot(c.x-hx,c.y-hy);if(c.age>=ADULT){if(n40>=2)p.social=Math.min(.95,p.social+.00004);else if(n40===0)p.social=Math.max(.05,p.social-.00003);if(dh>350)p.curious=Math.min(.95,p.curious+.00005);else p.curious=Math.max(.05,p.curious-.00001)}}
@@ -128,7 +128,7 @@ class World{
   const sa=Math.sin(6.2831853*this.dayPhase()),ca=Math.cos(6.2831853*this.dayPhase()),sp=Math.sin(6.2831853*this.phase()),cp=Math.cos(6.2831853*this.phase());
   const I=c.in||(c.in=new Float32Array(NIN));
   I[0]=fdv[0];I[1]=fdv[1];I[2]=fdv[2];I[3]=wdv[0];I[4]=wdv[1];I[5]=wdv[2];I[6]=hdv[0];I[7]=hdv[1];I[8]=hdv[2];I[9]=ndv[0];I[10]=ndv[1];I[11]=ndv[2];I[12]=adv[0];I[13]=adv[1];I[14]=adv[2];
-  I[15]=c.h;I[16]=c.th;I[17]=1-c.wm;I[18]=c.sl;I[19]=c.so;I[20]=night?1:0;I[21]=sa;I[22]=ca;I[23]=sp;I[24]=cp;I[25]=Math.min(1,c.age/(70*YEAR));I[26]=mdv[0];I[27]=mdv[1];I[28]=mdv[2];I[29]=pv[0];I[30]=pv[1];I[31]=c.fear;I[32]=(c.p.bold-.5)*2;I[33]=(c.p.social-.5)*2;I[34]=(c.p.curious-.5)*2;I[35]=(c.p.generous-.5)*2;I[36]=(c.p.dom-.5)*2;
+  I[15]=c.h;I[16]=c.th;I[17]=1-c.wm;I[18]=c.sl;I[19]=c.so;I[20]=night?1:0;I[21]=sa;I[22]=ca;I[23]=sp;I[24]=cp;I[25]=Math.min(1,c.age/(70*YEAR));I[26]=mdv[0];I[27]=mdv[1];I[28]=mdv[2];I[29]=pv[0];I[30]=pv[1];I[31]=c.fear;I[32]=(c.p.bold-.5)*2;I[33]=(c.p.social-.5)*2;I[34]=(c.p.curious-.5)*2;I[35]=(c.p.generous-.5)*2;I[36]=(c.p.dom-.5)*2;{const T=this.tick;I[37]=Math.max(0,1-(T-(c.pT==null?-1e9:c.pT))/90);I[38]=c.nau||0;I[39]=c.fat||0;if(c.mw){const q=dirTo(c.mw.x,c.mw.y);I[40]=q[0];I[41]=q[1]}else{I[40]=0;I[41]=0}I[42]=nb&&nb.pT!=null&&nd<130&&T-nb.pT<90?1:0}
   if(!c.nn0)c.nn0=Float32Array.from(c.nn);const w=c.nn,hid=c.hid||(c.hid=new Float32Array(NHID)),mu=c.mu||(c.mu=new Float32Array(NOUT));
   forward(w,I,hid,mu);
   // optional inborn pull (Advanced slider 'Instinct'; 0 = none): a weak push toward whatever would relieve the strongest need. The net learns on top of it.
@@ -146,10 +146,10 @@ class World{
   if(c.preg&&m[1]<.5)c.thought+=' Expecting a child.';
   return}
  move(c){const a=c.a,o=this.cr;let ux=a[0],uy=a[1];const mag=Math.hypot(ux,uy),age=c.age,sp=(age<LACT?0:age<ADULT?1.6:2.2)*(c.bd?c.bd.sp:1);
-  let s=c.asleep?0:sp*Math.min(1,mag)*(c.busy>this.tick?.08:1);if(mag>.05){ux/=mag;uy/=mag}else{ux=0;uy=0;s=0}
+  let s=c.asleep?0:sp*Math.min(1,mag)*(c.busy>this.tick?.08:1)*(1-.35*Math.max(0,((c.fat||0)-.6)/.4))*(1-.3*(c.nau||0));if(mag>.05){ux/=mag;uy/=mag}else{ux=0;uy=0;s=0}
   c.vx+=(ux*s-c.vx)*.25;c.vy+=(uy*s-c.vy)*.25;c.x=clamp(c.x+c.vx,20,W-20);c.y=clamp(c.y+c.vy,20,H-20);
   for(const w of this.water){const ex=c.x-w.x,ey=c.y-w.y,e=Math.hypot(ex,ey);if(e<w.r){c.x=w.x+ex/(e||1)*w.r;c.y=w.y+ey/(e||1)*w.r}}}
- die(c,cause){const i=this.cr.indexOf(c);if(i<0)return;this.cr.splice(i,1);this.deaths++;{const r=this.reg[c.id];if(r){r.x=this.tick;r.cause=cause;r.kids=c.kids.length;r.cn=c.cn;r.p=Object.assign({},c.p);r.age=+(c.age/YEAR).toFixed(1)}}this.fallen.push({nn:c.nn0||c.nn,p:c.p,bd:c.bd,fit:this.fit(c),n:c.name,cn:c.cn,kids:c.kids.length,yrs:+(c.age/YEAR).toFixed(1),lk:this.reg[c.id]&&this.reg[c.id].lk});if(this.fallen.length>240){this.fallen.sort((a,b)=>b.fit-a.fit);this.fallen.length=120}this.causes[cause]=(this.causes[cause]||0)+1;const gs=this.gens[c.gen]||(this.gens[c.gen]={born:0,died:0,age:0,rew:0});gs.died++;gs.age+=c.age/YEAR;gs.rew+=c.nr;
+ die(c,cause){const i=this.cr.indexOf(c);if(i<0)return;c.dt=this.tick;this.cr.splice(i,1);this.deaths++;{const r=this.reg[c.id];if(r){r.x=this.tick;r.cause=cause;r.kids=c.kids.length;r.cn=c.cn;r.p=Object.assign({},c.p);r.age=+(c.age/YEAR).toFixed(1)}}this.fallen.push({nn:c.nn0||c.nn,p:c.p,bd:c.bd,fit:this.fit(c),n:c.name,cn:c.cn,kids:c.kids.length,yrs:+(c.age/YEAR).toFixed(1),lk:this.reg[c.id]&&this.reg[c.id].lk});if(this.fallen.length>240){this.fallen.sort((a,b)=>b.fit-a.fit);this.fallen.length=120}this.causes[cause]=(this.causes[cause]||0)+1;const gs=this.gens[c.gen]||(this.gens[c.gen]={born:0,died:0,age:0,rew:0});gs.died++;gs.age+=c.age/YEAR;gs.rew+=c.nr;
   this.say(c.name+' ('+(c.age/YEAR).toFixed(1)+' y, '+(c.sex==='f'?'woman':'man')+') died: '+cause+'.');
   if(this.cr.length===0){this.extinct=true;this.say('The band has died out.')}
   for(const o of this.cr)if(o.age<LACT&&o.mom===c.id){o.orphan=true}}
@@ -193,7 +193,7 @@ class World{
    if(c.asleep){c.sl=Math.max(0,c.sl-1/(sh/24*DAY));if(c.sl<.03||c.a[2]<-.3||c.h>.85||c.th>.85)c.asleep=false}else{c.sl=Math.min(1,c.sl+1/((24-sh)/24*DAY));if(c.a[2]>.35&&c.sl>.15&&!inf)c.asleep=true}
    if(c.nbN>0)c.so=Math.max(0,c.so-.004*(.4+.6*c.nbA));else c.so=Math.min(1,c.so+(.5+c.p.social)/(1.8*DAY));
    c.act=c.asleep?'sleeping':Math.hypot(c.vx,c.vy)<.3?'standing':'moving';
-   if(c.nearWater&&c.th>.04){c.th=Math.max(0,c.th-.02);c.act='drinking';c.busy=this.tick+6;this.first('drink',c.name+' drank from the water for the first time.')}
+   if(c.nearWater&&c.th>.04){c.th=Math.max(0,c.th-.02);c.act='drinking';c.mw={x:c.x,y:c.y};c.busy=this.tick+6;this.first('drink',c.name+' drank from the water for the first time.')}
    if(inf){const m=this.byId(c.mom);if(m){c.x=m.x+5;c.y=m.y+5;c.vx=0;c.vy=0;c.tx=c.x;c.ty=c.y;c.nearWater=false;c.tf=null;c.th=Math.max(0,c.th-.004);if(c.h>.1){c.h=Math.max(.05,c.h-.003);m.h=Math.min(1,m.h+.00045)}c.act='nursing';c.thought='Carried and nursed by '+m.name+'.'}}
    if(c.age>=LACT&&c.age<8*YEAR){const mo=this.byId(c.mom);if(mo&&Math.hypot(mo.x-c.x,mo.y-c.y)<40){c.th=Math.max(0,c.th-.003);c.h=Math.max(0,c.h-.0012);mo.h=Math.min(1,mo.h+.0003)}}
    if(!inf&&c.tf&&c.h>.12&&t>=c.eatAt&&Math.hypot(c.tf.x-c.x,c.tf.y-c.y)<16&&c.tf.n>=1){const f=c.tf,val=(f.t==='b'?.2:f.t==='r'?.22:.4)*(c.age<ADULT?.6:1);f.n-=1;c.eatAt=t+8;c.act='eating';c.busy=t+10;this.first('eat'+f.t,c.name+(f.t==='m'?' ate meat for the first time.':' ate wild plants for the first time.'));
@@ -205,14 +205,15 @@ class World{
    if(c.h<.7&&c.th<.7&&c.wm>.3&&c.hp<1)c.hp=Math.min(1,c.hp+1/(3*DAY));
    // feelings: pleasure = a need just got better, pain = health just got worse. This is the ONLY teaching signal.
    {const dh1=pv.h-c.h,dth=pv.th-c.th,dwm=c.wm-pv.wm,dsl=pv.sl-c.sl,dso=pv.so-c.so;
-    let r=GAIN*(.3*dh1+.3*dth+.2*dwm+.05*dsl+.15*dso)-GAIN*2*Math.max(0,pv.hp-c.hp);if(pv.hp-c.hp>.004)c.pT=t;
+    let r=GAIN*(.3*dh1+.3*dth+.2*dwm+.05*dsl+.15*dso)-GAIN*2*Math.max(0,pv.hp-c.hp);
+    if(SCENT>0&&c.dd){const q=c.pdd;if(q){const sf=Math.min(60,q[0]-c.dd[0]),sw=Math.min(60,q[1]-c.dd[1]),sh=Math.min(60,q[2]-c.dd[2]);r+=SCENT*GAIN*(c.h*sf+c.th*sw+(1-c.wm)*sh)/60}c.pdd=c.dd.slice()}if(pv.hp-c.hp>.004)c.pT=t;
     if(r>.003&&c.act!=='nursing'){c.rT=t;c.nr++}
     c.rb=(c.rb||0)*.998+r*.002;if(this.learn&&c.el&&!inf){const ad=r-c.rb;if(ad!==0){const e=c.el;for(let k=0;k<NW;k++)nw[k]=clamp(nw[k]+LR*ad*e[k],-3,3)}}
     pv.h=c.h;pv.th=c.th;pv.wm=c.wm;pv.sl=c.sl;pv.so=c.so;pv.hp=c.hp}
    if(c.hp<=0){this.die(c,c.lastWolf&&t-c.lastWolf<2*DAY?'wolf attack':c.lastFight&&t-c.lastFight<2*DAY?'fight over food':c.th>=1?'thirst':c.wm<=0?'cold':'starvation');continue}
    if(c.orphan&&c.age<LACT&&this.rnd()<.002){this.die(c,'orphaned infant');continue}
    if(t%10===0){let nb=0,hungryNear=null;for(const o of this.cr){if(o===c)continue;const dd=Math.hypot(o.x-c.x,o.y-c.y);if(dd<90)nb++;if(dd<14&&o.age>=ADULT&&!hungryNear)hungryNear=o}
-    const crowd=Math.max(0,nb-6)/10;
+    const crowd=Math.max(0,nb-6)/10;c.nau=crowd>.2?Math.min(1,(c.nau||0)+.06):Math.max(0,(c.nau||0)-.01);c.fat=c.asleep?Math.max(0,(c.fat||0)-.04):Math.min(1,Math.max(0,(c.fat||0)+Math.hypot(c.vx,c.vy)*.0045-.003));
     if(c.h>.8&&c.age>=ADULT&&hungryNear&&this.rnd()<.012*(.3+c.p.dom+(1-c.p.generous)+crowd)){hungryNear.hp-=.12;hungryNear.lastFight=t;c.p.dom=Math.min(1,c.p.dom+.01);hungryNear.p.bold=Math.max(0,hungryNear.p.bold-.01);this.fights=(this.fights||0)+1}
     const a=c.age/YEAR,hz=hazard(a)*10/YEAR*(1+crowd*2.5);if(this.rnd()<hz){this.die(c,crowd>.3?'epidemic in a crowded camp':a<1?'infant illness':a<15?'childhood illness or accident':a<55?'illness or accident':'old age');continue}
     if(c.sex==='f'&&!c.preg&&c.age>=FFROM&&c.age<=FTO&&(c.lastBirth==null||t-c.lastBirth>=POST)&&c.h<.75&&this.cr.length<V('maxPop')){const mt=this.near(c,o=>o.sex==='m'&&o.age>=FFROM&&!this.isKin(c,o),420);if(mt&&this.rnd()<CONC/YEAR*10*(0.6+1.2*Math.max(0,c.af[mt.id]||0))*(0.75+0.5*((mt.bd&&mt.bd.look)||.5))){c.preg={dad:mt.id,at:t}}}
@@ -232,8 +233,11 @@ class World{
 World.hazard=hazard;
 // next founders from the best genomes of earlier simulations: tournament selection, mutation, and 20% fresh random minds to keep variety
 World.nextFounders=function(pool,seed,n){n=n||12;let a=(seed>>>0)||1;const r=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296},gs=()=>{let u=0;while(u<1e-9)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2831853*r())};
- const out=[];for(let i=0;i<n;i++){if(!pool||!pool.length||r()<.2){out.push(null);continue}let b=pool[r()*pool.length|0];for(let k=0;k<2;k++){const c=pool[r()*pool.length|0];if(c.fit>b.fit)b=c}
-  const nn=Float32Array.from(b.nn);for(let k=0;k<nn.length;k++)if(r()<.12)nn[k]=clamp(nn[k]+gs()*.12,-3,3);
+ const out=[],E=World.EVO||1,RND=E>1?.08:.2,MR=E>1?+(World.MR||.1):.12,MS=E>1?+(World.MS||.1):.12;const sorted=pool&&pool.length?pool.slice().sort((x,y)=>y.fit-x.fit):[];const pick=()=>{const T=E>1?3:2;let b=sorted[r()*sorted.length|0];for(let k=1;k<T;k++){const c=sorted[r()*sorted.length|0];if(c.fit>b.fit)b=c}return b};
+ for(let i=0;i<n;i++){if(!sorted.length||r()<RND){out.push(null);continue}let b=pick();const nn=Float32Array.from(b.nn);
+  if(E>1&&i<2){out.push({nn:Array.from(nn),p:Object.assign({},b.p),bd:Object.assign({},b.bd||{w:1,hg:1,look:.5})});continue}
+  if(E>1&&r()<.5){const o=pick();if(o.nn.length===nn.length)for(let k=0;k<nn.length;k++)if(r()<.5)nn[k]=o.nn[k]}
+  for(let k=0;k<nn.length;k++)if(r()<MR)nn[k]=clamp(nn[k]+gs()*MS,-3,3);
   const p={};for(const k of Object.keys(b.p))p[k]=clamp(b.p[k]+gs()*.07,.02,.98);const bd=Object.assign({},b.bd||{w:1,hg:1,look:.5});bd.w=clamp(bd.w+gs()*.04,.8,1.25);bd.hg=clamp(bd.hg+gs()*.02,.9,1.1);bd.look=clamp(bd.look+gs()*.08,0,1);out.push({nn:Array.from(nn),p,bd})}
  return out};
 const out={COUNTRIES,World,W,H,DAY,YEAR,NW,NIN,NHID,NOUT,hazard};
