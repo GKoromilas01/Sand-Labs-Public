@@ -58,6 +58,41 @@
       "bytes": 7932
     },
     {
+      "path": "apps/isegoria/app.js",
+      "sha256": "4a6d76758dbe516ec8d342e384037ba67b54cebc85d7cb75bf5804d561b23e8f",
+      "bytes": 3416
+    },
+    {
+      "path": "apps/isegoria/index.html",
+      "sha256": "64729370739badb0e14aa6a52d2a87b616fecd95f49639b1d0e00ed91421ee50",
+      "bytes": 12851
+    },
+    {
+      "path": "apps/isegoria/media/landing.jpg",
+      "sha256": "0574e45d8c0ba6243b866fefe39f3562c2c6001c95775f21ecdd7abb07386e97",
+      "bytes": 304162
+    },
+    {
+      "path": "apps/isegoria/model.js",
+      "sha256": "b39f1ca653f38e261250f34b84df01e0ff27c006184b89549fb9511015857b02",
+      "bytes": 5351
+    },
+    {
+      "path": "apps/isegoria/news.js",
+      "sha256": "998088a148261e6b78029e63e782e8c4cc470224d9c9e10488c114078322ac8c",
+      "bytes": 20165
+    },
+    {
+      "path": "apps/isegoria/news.json",
+      "sha256": "2fdc613da2950047cde98204ffdfb2d17d5390ffad9d2cc682fb5b5d21d9fda3",
+      "bytes": 2228
+    },
+    {
+      "path": "apps/isegoria/style.css",
+      "sha256": "eaf37c625b9fad150441446f2127b5f83c0e86476de1c5398e8ba7f9e492b767",
+      "bytes": 15742
+    },
+    {
       "path": "apps/pavlos/bouzouki.js",
       "sha256": "9731334123a0c1eb579463cff4a91babd989de6f9886460ead8650a2fe37aaf7",
       "bytes": 996
