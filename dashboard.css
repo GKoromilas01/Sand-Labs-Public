@@ -101,3 +101,4 @@ header.band{background:linear-gradient(90deg,#e9efdc99 0%,#e9efdc66 40%,#e9efdc0
 .ip-line{border:0;border-top:1px solid var(--line);margin:0}
 .ip-actions{display:flex;flex-wrap:wrap;gap:10px}
 .infopanel #contact{box-shadow:none!important;background:transparent!important}
+h1{font-size:clamp(20px,2vw,28px)!important}.lede{font-size:16px!important}
