@@ -80,3 +80,5 @@ header .wrap{padding-right:420px}
 /* 4.91: show only the dark hourglass panel of the picture (the left half of the file is empty cream) */
 .workshop-art.leonardo-home{aspect-ratio:53/100;height:auto!important;max-height:none!important;width:clamp(110px,15vw,200px)!important;object-fit:cover!important;object-position:100% 50%!important;top:24px!important}
 @media(min-width:901px){header.band{padding-bottom:60px!important}}
+/* 4.92: mosaic hero background */
+header.band{background:linear-gradient(90deg,#e9efdcf2 0%,#e9efdccc 38%,#e9efdc00 70%),url("assets/hero-mosaic.svg") center/cover no-repeat,var(--dune)!important}
