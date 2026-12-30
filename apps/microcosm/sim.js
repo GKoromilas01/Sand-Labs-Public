@@ -193,7 +193,7 @@ class World{
    if(c.asleep){c.sl=Math.max(0,c.sl-1/(sh/24*DAY));if(c.sl<.03||c.a[2]<-.3||c.h>.85||c.th>.85)c.asleep=false}else{c.sl=Math.min(1,c.sl+1/((24-sh)/24*DAY));if(c.a[2]>.35&&c.sl>.15&&!inf)c.asleep=true}
    if(c.nbN>0)c.so=Math.max(0,c.so-.004*(.4+.6*c.nbA));else c.so=Math.min(1,c.so+(.5+c.p.social)/(1.8*DAY));
    c.act=c.asleep?'sleeping':hyp(c.vx,c.vy)<.3?'standing':'moving';
-   if(c.nearWater&&c.th>.04){c.th=Math.max(0,c.th-.02);c.act='drinking';c.mw={x:c.x,y:c.y};c.busy=this.tick+6;this.first('drink',c.name+' drank from the water for the first time.')}
+   if(c.nearWater&&c.th>.04){c.th=Math.max(0,c.th-.02);c.act='drinking';c.mw={x:c.x,y:c.y};c.busy=this.tick+6;this.first('drink',c.name+' drank from the water for the first time.');if(c.h>.3&&c.age>=ADULT&&this.rnd()<V('fishChance')){c.h=Math.max(0,c.h-.1);this.fish=(this.fish||0)+1;this.first('fish',c.name+' caught a fish with bare hands for the first time.')}}
    if(inf){const m=this.byId(c.mom);if(m){c.x=m.x+5;c.y=m.y+5;c.vx=0;c.vy=0;c.tx=c.x;c.ty=c.y;c.nearWater=false;c.tf=null;c.th=Math.max(0,c.th-.004);if(c.h>.1){c.h=Math.max(.05,c.h-.003);m.h=Math.min(1,m.h+.00045)}c.act='nursing';c.thought='Carried and nursed by '+m.name+'.'}}
    if(c.age>=LACT&&c.age<8*YEAR){const mo=this.byId(c.mom);if(mo&&hyp(mo.x-c.x,mo.y-c.y)<40){c.th=Math.max(0,c.th-.003);c.h=Math.max(0,c.h-.0012);mo.h=Math.min(1,mo.h+.0003)}}
    if(!inf&&c.tf&&c.h>.12&&t>=c.eatAt&&hyp(c.tf.x-c.x,c.tf.y-c.y)<16&&c.tf.n>=1){const f=c.tf,val=(f.t==='b'?.2:f.t==='r'?.22:.4)*(c.age<ADULT?.6:1);f.n-=1;c.eatAt=t+8;c.act='eating';c.busy=t+10;this.first('eat'+f.t,c.name+(f.t==='m'?' ate meat for the first time.':' ate wild plants for the first time.'));

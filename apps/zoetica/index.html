@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="../shared/sand-music.js?v=1"></script><script src="../shared/profile-core.js?v=1"></script><script src="../shared/profile-config.js?v=2"></script><script src="../shared/profile-bootstrap.js?v=1"></script>
+<head><script src="../shared/sand-music.js?v=2"></script><script src="../shared/profile-core.js?v=1"></script><script src="../shared/profile-config.js?v=2"></script><script src="../shared/profile-bootstrap.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Zoetica — v0.18</title>
@@ -440,7 +440,7 @@ function audioInit(){
   const vlp=ac.createBiquadFilter();vlp.type='lowpass';vlp.frequency.value=3500;AU.verb.connect(vlp);vlp.connect(AU.master);
   // music bus: voices -> mIn -> music(volume) -> master + reverb
   AU.mIn=ac.createGain();AU.music=ac.createGain();AU.music.gain.value=AU.mv;
-  AU.mIn.connect(AU.music);AU.music.connect(AU.master);
+  AU.mIn.connect(window.SandMusic?(AU.lev=SandMusic.leveler(ac,AU.music)):AU.music);AU.music.connect(AU.master);
   const mv=ac.createGain();mv.gain.value=0.55;AU.music.connect(mv);mv.connect(AU.verb);
   // dub delay (dotted 8th), feeds the music bus
   AU.dly=ac.createDelay(2);AU.dly.delayTime.value=STEP*3;
