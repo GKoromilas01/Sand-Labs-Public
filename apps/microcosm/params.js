@@ -51,6 +51,7 @@ const P={
  predCount:{v:8,unit:'animals',src:'',conf:'estimate',note:'Wild predators (wolf-like) on the map. Game-engineering value, tuned in batch tests so a naive tribe lasts a few years.'},
  predSight:{v:260,unit:'px',src:'',conf:'estimate',note:'How far a predator notices a person (longer at night).'},
  predBite:{v:0.6,unit:'health',src:'',conf:'estimate',note:'Health lost per mauling. Two maulings within a couple of days are deadly.'},
+ fishChance:{v:.006,unit:'per tick at the water',src:'',conf:'estimate',note:'Chance that a hungry being drinking at a pond also catches a fish by hand (small food). No rule teaches this: it only happens if the being is at the water.'},
  capYears:{v:25,unit:'years',src:'',conf:'estimate',note:'A simulation ends as a success after this many game years.'},
  rulesVersion:{v:8,unit:'civilization',src:'',conf:'estimate',note:'World-rules version. Changing map, predators, needs, reproduction or the brain shape starts a new civilization; graphics and menus never do.'},
  thirstDeathDays:{v:4,unit:'days',src:'',conf:'estimate',note:'Days from fully thirsty to death (game scale, compressed day).'},

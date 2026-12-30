@@ -170,5 +170,15 @@ function scheduleStep(s,t){
 function begin(ctx,out,noise,id){if(AU.ctx!==ctx||AU.mIn!==out){AU.ctx=ctx;AU.mIn=out;AU.noise=noise;const dl=ctx.createDelay(1.5),fb=ctx.createGain(),lp=ctx.createBiquadFilter();dl.delayTime.value=.32;fb.gain.value=.35;lp.type='lowpass';lp.frequency.value=2400;AU.dlySend=ctx.createGain();AU.dlySend.gain.value=.5;AU.dlySend.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(out)}
  const T=TRACKS[id];AU.track=id;PROG=T.prog;STEP=60/T.bpm/4;chordI=0;AU.chord=PROG[0];newAcid()}
 return{tracks:TRACKS,ids:Object.keys(TRACKS),begin,step:scheduleStep}})();
+/* Auto-leveler: every track is brought to the same average loudness, so no song is louder than another (Microcosm and Zoetica). */
+SandMusic.TARGET_RMS=0.05;
+SandMusic.leveler=function(ac,out){const inp=ac.createGain(),comp=ac.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=18;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.3;
+ const lg=ac.createGain();lg.gain.value=1;const an=ac.createAnalyser();an.fftSize=2048;const buf=new Float32Array(an.fftSize);
+ inp.connect(comp);comp.connect(an);comp.connect(lg);lg.connect(out);
+ const st={raw:0,gain:1};let avg=0,have=false;
+ const iv=setInterval(()=>{if(ac.state==='closed'){clearInterval(iv);return}if(ac.state!=='running')return;an.getFloatTimeDomainData(buf);let e=0;for(let i=0;i<buf.length;i++)e+=buf[i]*buf[i];const r=Math.sqrt(e/buf.length);
+  if(r<.004)return;/* silence: hold the current gain */
+  avg=have?avg+(r-avg)*.04:r;have=true;st.raw=avg;const g=Math.max(.3,Math.min(3.2,SandMusic.TARGET_RMS/avg));st.gain=g;lg.gain.setTargetAtTime(g,ac.currentTime,1.2)},100);
+ inp._lev=st;inp.restart=()=>{have=false};return inp};
 root.SandMusic=SandMusic;
 })(typeof self!=='undefined'?self:this);
