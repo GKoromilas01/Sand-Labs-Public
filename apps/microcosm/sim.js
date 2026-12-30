@@ -82,9 +82,22 @@ class World{
  spawnFauna(){const hx=this.hearth.x,hy=this.hearth.y,put=(k,n,cx,cy,sp)=>{for(let i=0;i<n;i++){for(let g=0;g<60;g++){let x,y;if(cx==null){const a=this.rnd()*6.283,d=this.range(sp[0],sp[1]);x=hx+Math.cos(a)*d;y=hy+Math.sin(a)*d}else{x=cx+this.range(-40,40);y=cy+this.range(-40,40)}if(x<60||x>W-60||y<60||y>H-60)continue;if(this.water.some(w=>hyp(w.x-x,w.y-y)<w.r*1.3))continue;this.fauna.push({k,x,y,vx:0,vy:0,dir:this.rnd()*6.283,st:150,id:this.nid++});break}}};
   put('hare',V('hareCount'),null,null,[260,1500]);put('fox',V('foxCount'),null,null,[500,1700]);
   const bn=V('bisonHerd');if(bn>0){const a=this.rnd()*6.283,d=this.range(900,1700),cx=clamp(hx+Math.cos(a)*d,200,W-200),cy=clamp(hy+Math.sin(a)*d,200,H-200);put('bison',bn,cx,cy)}
-  put('lion',V('lionCount'),null,null,[1100,1800])}
+  put('lion',V('lionCount'),null,null,[1100,1800]);
+  for(let i=0;i<V('bearCount');i++){const w=this.water.length?this.water[Math.floor(this.rnd()*this.water.length)]:null;if(!w)break;for(let g=0;g<40;g++){const a=this.rnd()*6.283,x=w.x+Math.cos(a)*w.r*1.5,y=w.y+Math.sin(a)*w.r*1.5;if(x<60||x>W-60||y<60||y>H-60||hyp(x-hx,y-hy)<500)continue;this.fauna.push({k:'bear',x,y,vx:0,vy:0,dir:this.rnd()*6.283,st:150,rest:0,tgt:null,id:this.nid++,wi:this.water.indexOf(w)});break}}}
+ stepBears(){const t=this.tick,night=this.isNight(),hx=this.hearth.x,hy=this.hearth.y;
+  for(const f of this.fauna){if(f.k!=='bear')continue;let sx=0,sy=0,sp=.3;
+   const w=this.water[f.wi]||this.water[0];
+   if(f.rest>t){f.tgt=null;f.run=false;if(w&&hyp(w.x-f.x,w.y-f.y)>w.r*1.6){const dx=w.x-f.x,dy=w.y-f.y,d=hyp(dx,dy)||1;sx=dx/d;sy=dy/d;sp=.25}else if(t%80===0){f.dir+=this.gauss()*.8;sx=Math.cos(f.dir)*.4;sy=Math.sin(f.dir)*.4;sp=.2;if(w&&hyp(w.x-f.x,w.y-f.y)<w.r*1.7&&this.rnd()<.3)this.bearFish=(this.bearFish||0)+1}}
+   else{let tg=f.tgt&&this.cr.includes(f.tgt)?f.tgt:null;if(!tg){let bd=V('bearSight');for(const c of this.cr){if(c.age<LACT)continue;const d=hyp(c.x-f.x,c.y-f.y);if(d<bd&&!(night&&hyp(c.x-hx,c.y-hy)<110)){bd=d;tg=c}}f.tgt=tg}
+    if(tg){const dx=tg.x-f.x,dy=tg.y-f.y,d=hyp(dx,dy)||1;let grp=0;for(const o of this.cr)if(o.age>=ADULT&&hyp(o.x-tg.x,o.y-tg.y)<45)grp++;
+     if(grp>=3||(night&&hyp(tg.x-hx,tg.y-hy)<110)){f.rest=t+DAY;f.tgt=null;this.first('bearaway',tg.name+' and the others stood together and a bear backed off.')}
+     else if(d<14){tg.hp-=V('bearBite');tg.lastBear=t;tg.p.bold=Math.max(.05,tg.p.bold-.08);f.rest=t+DAY*3;f.tgt=null;this.say(tg.name+' was mauled by a bear.')}
+     else if(f.st>0){sx=dx/d;sy=dy/d;sp=1.7;f.st--;f.run=true}else{f.rest=t+DAY;f.tgt=null;f.run=false;f.st=150;this.say(tg.name+' escaped from a bear.')}}
+    else{f.run=false;if(w&&hyp(w.x-f.x,w.y-f.y)>w.r*2.4){const dx=w.x-f.x,dy=w.y-f.y,d=hyp(dx,dy)||1;sx=dx/d;sy=dy/d}else{if(t%60===0)f.dir+=this.gauss()*.9;sx=Math.cos(f.dir);sy=Math.sin(f.dir)}sp=.3;if(f.st<150)f.st+=.35}}
+   f.vx+=(sx*sp-f.vx)*.2;f.vy+=(sy*sp-f.vy)*.2;f.x=clamp(f.x+f.vx,40,W-40);f.y=clamp(f.y+f.vy,40,H-40);
+   for(const q of this.water){const ex=f.x-q.x,ey=f.y-q.y,e=hyp(ex,ey);if(e<q.r*1.1){f.x=q.x+ex/(e||1)*q.r*1.1;f.y=q.y+ey/(e||1)*q.r*1.1}}}}
  stepFauna(){const t=this.tick,F=this.fauna;if(!F.length)return;
-  for(let i=F.length-1;i>=0;i--){const f=F[i];let thr=null,td=1e9;
+  for(let i=F.length-1;i>=0;i--){const f=F[i];if(f.k==='bear')continue;let thr=null,td=1e9;
    const R={hare:70,fox:130,bison:70,lion:380}[f.k];
    for(const c of this.cr){if(c.age<LACT)continue;const d=hyp(c.x-f.x,c.y-f.y);if(d<td){td=d;thr=c}}
    let tx=null,ty=null,ts=1e9;
@@ -203,7 +216,7 @@ class World{
   if(t%10===0){const mb=this.mult('b'),mr=this.mult('r');for(const f of this.food){if(f.t==='b'){if(mb>0)f.n=Math.min(f.cap,f.n+f.rate*10*mb);else f.n=Math.max(0,f.n-.4)}else f.n=Math.min(f.cap,f.n+f.rate*10*mr)}
    this.nature(t);
    for(const m of this.meat)m.age+=10;this.meat=this.meat.filter(m=>m.n>=1&&m.age<800)}
-  this.stepAnimals();this.stepPreds();if(!this._fz){this._fz=1;if(!this.fauna.length&&this.mode==='wild')this.spawnFauna()}this.stepFauna();
+  this.stepAnimals();this.stepPreds();if(!this._fz){this._fz=1;if(!this.fauna.length&&this.mode==='wild')this.spawnFauna()}this.stepFauna();this.stepBears();
   if(t%90===0){let fs=0;for(const f of this.food)fs+=f.n;for(const f of this.meat)fs+=f.n;this.hist.push({n:this.cr.length,f:fs,t});if(this.hist.length>400)this.hist.shift()}
   const list=this.cr.slice();
   for(const c of list){c.age++;const nw=c.nn;
@@ -234,7 +247,7 @@ class World{
     if(r>.003&&c.act!=='nursing'){c.rT=t;c.nr++}
     c.rb=(c.rb||0)*.998+r*.002;if(this.learn&&c.el&&!inf){const ad=r-c.rb;if(ad!==0){const e=c.el;for(let k=0;k<NW;k++)nw[k]=clamp(nw[k]+LR*ad*e[k],-3,3)}}
     pv.h=c.h;pv.th=c.th;pv.wm=c.wm;pv.sl=c.sl;pv.so=c.so;pv.hp=c.hp}
-   if(c.hp<=0){this.die(c,c.lastWolf&&t-c.lastWolf<2*DAY?'wolf attack':c.lastSick&&t-c.lastSick<4*DAY?'infection':c.lastFight&&t-c.lastFight<2*DAY?'fight over food':c.th>=1?'thirst':c.wm<=0?'cold':'starvation');continue}
+   if(c.hp<=0){this.die(c,c.lastBear&&t-c.lastBear<2*DAY?'bear attack':c.lastWolf&&t-c.lastWolf<2*DAY?'wolf attack':c.lastSick&&t-c.lastSick<4*DAY?'infection':c.lastFight&&t-c.lastFight<2*DAY?'fight over food':c.th>=1?'thirst':c.wm<=0?'cold':'starvation');continue}
    if(c.orphan&&c.age<LACT&&this.rnd()<.002){this.die(c,'orphaned infant');continue}
    if(t%10===0){let nb=0,hungryNear=null;for(const o of this.cr){if(o===c)continue;const dd=hyp(o.x-c.x,o.y-c.y);if(dd<90)nb++;if(dd<14&&o.age>=ADULT&&!hungryNear)hungryNear=o}
     const crowd=Math.max(0,nb-6)/10;c.nau=crowd>.2?Math.min(1,(c.nau||0)+.06):Math.max(0,(c.nau||0)-.01);c.fat=c.asleep?Math.max(0,(c.fat||0)-.04):Math.min(1,Math.max(0,(c.fat||0)+hyp(c.vx,c.vy)*.0045-.003));
