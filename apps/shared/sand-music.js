@@ -179,6 +179,6 @@ SandMusic.leveler=function(ac,out){const inp=ac.createGain(),comp=ac.createDynam
  const iv=setInterval(()=>{if(ac.state==='closed'){clearInterval(iv);return}if(ac.state!=='running')return;an.getFloatTimeDomainData(buf);let e=0;for(let i=0;i<buf.length;i++)e+=buf[i]*buf[i];const r=Math.sqrt(e/buf.length);
   if(r<.004)return;/* silence: hold the current gain */
   avg=have?avg+(r-avg)*.04:r;have=true;st.raw=avg;const g=Math.max(.3,Math.min(3.2,SandMusic.TARGET_RMS/avg));st.gain=g;lg.gain.setTargetAtTime(g,ac.currentTime,1.2)},100);
- inp._lev=st;inp.restart=()=>{have=false};return inp};
+ inp.tap=lg;inp._lev=st;inp.restart=()=>{have=false};return inp};
 root.SandMusic=SandMusic;
 })(typeof self!=='undefined'?self:this);
