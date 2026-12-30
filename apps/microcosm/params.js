@@ -56,6 +56,7 @@ const P={
  hareCount:{v:14,unit:'animals',src:'',conf:'estimate',note:'Hares (small, shy, eaten by foxes). Scenery for now: people do not hunt them.'},
  foxCount:{v:3,unit:'animals',src:'',conf:'estimate',note:'Foxes hunt hares and avoid people.'},
  bisonHerd:{v:5,unit:'animals',src:'',conf:'estimate',note:'One herd of steppe bison. Scenery for now: they keep away from people.'},
+ turnSmooth:{v:.08,unit:'0-1',src:'',conf:'estimate',note:'How fast a person changes velocity per tick. Lower = calmer, smoother turns.'},
  bearCount:{v:3,unit:'animals',src:'',conf:'estimate',note:'Brown bears living near lakes and rivers. They fish, and attack people who come close.'},
  bearBite:{v:.65,unit:'health',src:'',conf:'estimate',note:'Health lost per bear mauling.'},
  bearSight:{v:185,unit:'px',src:'',conf:'estimate',note:'How far a bear notices a person.'},

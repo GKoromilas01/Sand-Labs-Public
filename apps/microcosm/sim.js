@@ -183,14 +183,14 @@ class World{
   return}
  move(c){const a=c.a,o=this.cr;let ux=a[0],uy=a[1];const mag=hyp(ux,uy),age=c.age,sp=(age<LACT?0:age<ADULT?1.6:2.2)*(c.bd?c.bd.sp:1);
   let s=c.asleep?0:sp*Math.min(1,mag)*(c.busy>this.tick?.08:1)*(1-.35*Math.max(0,((c.fat||0)-.6)/.4))*(1-.3*(c.nau||0));if(mag>.05){ux/=mag;uy/=mag}else{ux=0;uy=0;s=0}
-  c.vx+=(ux*s-c.vx)*.25;c.vy+=(uy*s-c.vy)*.25;c.x=clamp(c.x+c.vx,20,W-20);c.y=clamp(c.y+c.vy,20,H-20);
+  {const k=V('turnSmooth');c.vx+=(ux*s-c.vx)*k;c.vy+=(uy*s-c.vy)*k}c.x=clamp(c.x+c.vx,20,W-20);c.y=clamp(c.y+c.vy,20,H-20);
   for(const w of this.water){const ex=c.x-w.x,ey=c.y-w.y,e=hyp(ex,ey);if(e<w.r){c.x=w.x+ex/(e||1)*w.r;c.y=w.y+ey/(e||1)*w.r}}}
  die(c,cause){const i=this.cr.indexOf(c);if(i<0)return;c.dt=this.tick;this.cr.splice(i,1);this.deaths++;{const r=this.reg[c.id];if(r){r.x=this.tick;r.cause=cause;r.kids=c.kids.length;r.cn=c.cn;r.p=Object.assign({},c.p);r.age=+(c.age/YEAR).toFixed(1)}}this.fallen.push({nn:c.nn0||c.nn,p:c.p,bd:c.bd,fit:this.fit(c),n:c.name,cn:c.cn,kids:c.kids.length,yrs:+(c.age/YEAR).toFixed(1),lk:this.reg[c.id]&&this.reg[c.id].lk});if(this.fallen.length>240){this.fallen.sort((a,b)=>b.fit-a.fit);this.fallen.length=120}this.causes[cause]=(this.causes[cause]||0)+1;const gs=this.gens[c.gen]||(this.gens[c.gen]={born:0,died:0,age:0,rew:0});gs.died++;gs.age+=c.age/YEAR;gs.rew+=c.nr;
   this.say(c.name+' ('+(c.age/YEAR).toFixed(1)+' y, '+(c.sex==='f'?'woman':'man')+') died: '+cause+'.');
   if(this.cr.length===0){this.extinct=true;this.say('The band has died out.')}
   for(const o of this.cr)if(o.age<LACT&&o.mom===c.id){o.orphan=true}}
  birth(m){const f=this.byId(m.preg.dad),sex=this.rnd()<.5?'f':'m',gen=m.gen+1,nn=this.net();{const A=m.nn0||m.nn,B=(f&&(f.nn0||f.nn))||A;for(let i=0;i<NW;i++)nn[i]=clamp(.5*A[i]+.5*B[i]+this.gauss()*.05,-3,3)}
-  const c=this.person(sex,0,m.x+this.range(-8,8),m.y+this.range(-8,8),nn,m,f,gen);c.h=.3;this.assignCountry(c,m.cn||0,null);c.bg=this.childBg(m,f);this.setBody(c);this.cr.push(c);m.kids.push(c.id);m.preg=null;c.p.resist=clamp((((m.p.resist==null?.3:m.p.resist)+(f&&f.p&&f.p.resist!=null?f.p.resist:(m.p.resist==null?.3:m.p.resist)))/2)+this.gauss()*.05,.02,.98);m.lastBirth=this.tick;m.af[c.id]=.8;c.af[m.id]=.8;this.births++;this.say(m.name+' gave birth to '+c.name+'.');this.maxGen=Math.max(this.maxGen,gen);
+  const c=this.person(sex,0,m.x+this.range(-8,8),m.y+this.range(-8,8),nn,m,f,gen);c.h=.3;this.assignCountry(c,m.cn||0,null);c.bg=this.childBg(m,f);this.setBody(c);this.cr.push(c);m.kids.push(c.id);m.preg=null;c.p.resist=clamp((((m.p.resist==null?.3:m.p.resist)+(f&&f.p&&f.p.resist!=null?f.p.resist:(m.p.resist==null?.3:m.p.resist)))/2)+this.gauss()*.05,.02,.98);m.lastBirth=this.tick;m.af[c.id]=.8;c.af[m.id]=.8;this.births++;this.maxGen=Math.max(this.maxGen,gen);
   (this.gens[gen]||(this.gens[gen]={born:0,died:0,age:0,rew:0})).born++;
   this.say(m.name+' gave birth to '+c.name+(f?' (father '+f.name+')':'')+'.')}
  // animals: graze, flee from people, tire when chased. A tired animal can be caught.
