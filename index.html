@@ -94,8 +94,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;b
 <hr class="ip-line">
 <div class="ip-block" id="contact"><h3>Contact</h3>
 <p>Questions, ideas or feedback on any project? Write to us.</p>
-<p class="mailaddr" style="overflow-wrap:anywhere">yanniskoromilas@gmail.com</p>
-<div class="ip-actions"><a class="open" id="sendEmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yanniskoromilas%40gmail.com&amp;su=Hello%20Sand%20Labs" target="_blank" rel="noopener noreferrer">Send an email</a><button class="pill" id="copyMail" type="button">Copy address</button></div>
+<p class="mailaddr" style="overflow-wrap:anywhere">sandlabs.contact@gmail.com</p>
+<div class="ip-actions"><a class="open" id="sendEmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sandlabs.contact%40gmail.com&amp;su=Hello%20Sand%20Labs" target="_blank" rel="noopener noreferrer">Send an email</a><button class="pill" id="copyMail" type="button">Copy address</button></div>
 <p id="copyMsg" style="min-height:1.4em;font-size:14px"></p></div>
 </div></div>
 </section>
@@ -132,7 +132,7 @@ document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>
 async function refreshProjects(){try{const response=await fetch('projects.json',{cache:'no-store'});if(!response.ok)throw Error('Catalog unavailable');const next=await response.json();if(next.schemaVersion!==1||!Array.isArray(next.projects)||!next.projects.length)throw Error('Invalid catalog');const ids=new Set();for(const p of next.projects){if(!p||typeof p.id!=='string'||ids.has(p.id)||typeof p.name!=='string'||typeof p.what!=='string'||(p.main&&typeof p.main.u!=='string'))throw Error('Invalid app');ids.add(p.id);}registry=next;P=next.projects;render();}catch(_){/* Offline catalog remains available. */}}
 if(location.protocol!=='file:')void refreshProjects();
 const cb=document.getElementById('copyMail');
-if(cb)cb.addEventListener('click',async()=>{const m=document.getElementById('copyMsg');try{await navigator.clipboard.writeText('yanniskoromilas@gmail.com');m.textContent='Address copied.'}catch(e){m.textContent='Copy blocked here; select the address above instead.'}});
+if(cb)cb.addEventListener('click',async()=>{const m=document.getElementById('copyMsg');try{await navigator.clipboard.writeText('sandlabs.contact@gmail.com');m.textContent='Address copied.'}catch(e){m.textContent='Copy blocked here; select the address above instead.'}});
 }
 </script>
 <script defer src="apps/shared/account-ui.js?v=auth-4"></script><script defer src="apps/shared/profile-core.js?v=1"></script><script defer src="apps/shared/profile-hub.js?v=1"></script></body>
