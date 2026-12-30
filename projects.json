@@ -1,8 +1,29 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "4.97",
+  "pageVersion": "4.98",
   "updated": "2026-12-29",
   "projects": [
+    {
+      "id": "dd",
+      "mark": "AG",
+      "tint": "#9DB7E8",
+      "name": "Agora",
+      "alias": "Formerly Isegoria / Digital Democracy",
+      "what": "Explore news by topic, save articles and keep your perspectives, questions and local polls together.",
+      "st": "dev",
+      "stl": "Working prototype",
+      "main": {
+        "t": "Agora 0.6",
+        "u": "apps/isegoria/index.html?v=0.6&account=1&focus=1",
+        "d": "28 Nov 2026",
+        "label": "Open Agora"
+      },
+      "more": [],
+      "next": "Read the current headline snapshot, save articles and build your private discussion notebook.",
+      "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/dd.md",
+      "version": "0.6",
+      "category": "community"
+    },
     {
       "id": "bio",
       "mark": "BI",
