@@ -77,3 +77,6 @@ header .wrap{padding-right:420px}
 .workshop-art{opacity:.95!important;border-radius:26px;box-shadow:0 18px 50px #1c3d3a2e}
 @media(max-width:900px){header .wrap{padding-right:0}}
 @media(min-width:901px){header.band{padding-bottom:70px!important}}
+/* 4.91: show only the dark hourglass panel of the picture (the left half of the file is empty cream) */
+.workshop-art.leonardo-home{aspect-ratio:53/100;height:auto!important;max-height:none!important;width:clamp(110px,15vw,200px)!important;object-fit:cover!important;object-position:100% 50%!important;top:24px!important}
+@media(min-width:901px){header.band{padding-bottom:60px!important}}
