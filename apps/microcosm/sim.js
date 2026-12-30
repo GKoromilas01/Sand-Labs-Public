@@ -90,9 +90,9 @@ class World{
    if(f.rest>t){f.tgt=null;f.run=false;if(w&&hyp(w.x-f.x,w.y-f.y)>w.r*1.6){const dx=w.x-f.x,dy=w.y-f.y,d=hyp(dx,dy)||1;sx=dx/d;sy=dy/d;sp=.25}else if(t%80===0){f.dir+=this.gauss()*.8;sx=Math.cos(f.dir)*.4;sy=Math.sin(f.dir)*.4;sp=.2;if(w&&hyp(w.x-f.x,w.y-f.y)<w.r*1.7&&this.rnd()<.3)this.bearFish=(this.bearFish||0)+1}}
    else{let tg=f.tgt&&this.cr.includes(f.tgt)?f.tgt:null;if(!tg){let bd=V('bearSight');for(const c of this.cr){if(c.age<LACT)continue;const d=hyp(c.x-f.x,c.y-f.y);if(d<bd&&!(night&&hyp(c.x-hx,c.y-hy)<110)){bd=d;tg=c}}f.tgt=tg}
     if(tg){const dx=tg.x-f.x,dy=tg.y-f.y,d=hyp(dx,dy)||1;let grp=0;for(const o of this.cr)if(o.age>=ADULT&&hyp(o.x-tg.x,o.y-tg.y)<45)grp++;
-     if(grp>=3||(night&&hyp(tg.x-hx,tg.y-hy)<110)){f.rest=t+DAY;f.tgt=null;this.first('bearaway',tg.name+' and the others stood together and a bear backed off.')}
-     else if(d<14){tg.hp-=V('bearBite');tg.lastBear=t;tg.p.bold=Math.max(.05,tg.p.bold-.08);f.rest=t+DAY*3;f.tgt=null;this.say(tg.name+' was mauled by a bear.')}
-     else if(f.st>0){sx=dx/d;sy=dy/d;sp=1.7;f.st--;f.run=true}else{f.rest=t+DAY;f.tgt=null;f.run=false;f.st=150;this.say(tg.name+' escaped from a bear.')}}
+     if(grp>=3||(night&&hyp(tg.x-hx,tg.y-hy)<110)){f.rest=t+DAY;f.tgt=null;this.bearAway=(this.bearAway||0)+1;this.first('bearaway',tg.name+' and the others stood together and a bear backed off.')}
+     else if(d<14){tg.hp-=V('bearBite');tg.lastBear=t;this.bearHit=(this.bearHit||0)+1;tg.p.bold=Math.max(.05,tg.p.bold-.08);f.rest=t+DAY*3;f.tgt=null;this.say(tg.name+' was mauled by a bear.')}
+     else if(f.st>0){sx=dx/d;sy=dy/d;sp=1.7;f.st--;f.run=true}else{f.rest=t+DAY;f.tgt=null;f.run=false;f.st=150;this.bearEsc=(this.bearEsc||0)+1;this.say(tg.name+' escaped from a bear.')}}
     else{f.run=false;if(w&&hyp(w.x-f.x,w.y-f.y)>w.r*2.4){const dx=w.x-f.x,dy=w.y-f.y,d=hyp(dx,dy)||1;sx=dx/d;sy=dy/d}else{if(t%60===0)f.dir+=this.gauss()*.9;sx=Math.cos(f.dir);sy=Math.sin(f.dir)}sp=.3;if(f.st<150)f.st+=.35}}
    f.vx+=(sx*sp-f.vx)*.2;f.vy+=(sy*sp-f.vy)*.2;f.x=clamp(f.x+f.vx,40,W-40);f.y=clamp(f.y+f.vy,40,H-40);
    for(const q of this.water){const ex=f.x-q.x,ey=f.y-q.y,e=hyp(ex,ey);if(e<q.r*1.1){f.x=q.x+ex/(e||1)*q.r*1.1;f.y=q.y+ey/(e||1)*q.r*1.1}}}}
