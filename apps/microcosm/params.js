@@ -51,6 +51,7 @@ const P={
  predCount:{v:8,unit:'animals',src:'',conf:'estimate',note:'Wild predators (wolf-like) on the map. Game-engineering value, tuned in batch tests so a naive tribe lasts a few years.'},
  predSight:{v:260,unit:'px',src:'',conf:'estimate',note:'How far a predator notices a person (longer at night).'},
  predBite:{v:0.6,unit:'health',src:'',conf:'estimate',note:'Health lost per mauling. Two maulings within a couple of days are deadly.'},
+ fishVal:{v:.1,unit:'hunger relief per fish',src:'',conf:'estimate',note:'How much hunger a caught fish removes. Berries give .2, roots .22, meat .4.'},
  fishChance:{v:.006,unit:'per tick at the water',src:'',conf:'estimate',note:'Chance that a hungry being drinking at a pond also catches a fish by hand (small food). No rule teaches this: it only happens if the being is at the water.'},
  hareCount:{v:14,unit:'animals',src:'',conf:'estimate',note:'Hares (small, shy, eaten by foxes). Scenery for now: people do not hunt them.'},
  foxCount:{v:3,unit:'animals',src:'',conf:'estimate',note:'Foxes hunt hares and avoid people.'},
