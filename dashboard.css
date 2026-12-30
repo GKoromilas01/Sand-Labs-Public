@@ -102,3 +102,9 @@ header.band{background:linear-gradient(90deg,#e9efdc99 0%,#e9efdc66 40%,#e9efdc0
 .ip-actions{display:flex;flex-wrap:wrap;gap:10px}
 .infopanel #contact{box-shadow:none!important;background:transparent!important}
 h1{font-size:clamp(20px,2vw,28px)!important}.lede{font-size:16px!important}
+/* 4.97: headline back to previous size, bigger small text, no white wave line */
+h1{font-size:clamp(24px,2.5vw,34px)!important}
+.lede{font-size:19px!important;line-height:1.5!important}
+header .eyebrow{font-size:15px!important}
+header .brand{font-size:28px!important}
+svg.dunes{display:none!important}
