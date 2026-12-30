@@ -63,6 +63,7 @@ const P={
  wolfDeer:{v:1,unit:'0/1',src:'',conf:'estimate',note:'1 = wolves also hunt deer when no person is in sight. A wolf that made a kill rests about 6 days.'},
  infectChance:{v:.004,unit:'per bite of meat or fish',src:'',conf:'estimate',note:'Chance of an infection from raw meat or fish, lowered by the being\'s inherited resistance (resist trait).'},
  infectLoss:{v:.45,unit:'health',src:'',conf:'estimate',note:'Health lost over 3 days of infection for a being with no resistance; resistance reduces it.'},
+ founderCount:{v:16,unit:'people',src:'',conf:'estimate',note:'Named people who start every world (the 16 portraits, two tribes of 8). Was 12 before 0.29.'},
  capYears:{v:25,unit:'years',src:'',conf:'estimate',note:'A simulation ends as a success after this many game years.'},
  rulesVersion:{v:8,unit:'civilization',src:'',conf:'estimate',note:'World-rules version. Changing map, predators, needs, reproduction or the brain shape starts a new civilization; graphics and menus never do.'},
  thirstDeathDays:{v:4,unit:'days',src:'',conf:'estimate',note:'Days from fully thirsty to death (game scale, compressed day).'},
