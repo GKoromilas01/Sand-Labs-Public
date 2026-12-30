@@ -22,9 +22,33 @@ const COUNTRIES=[
  {c:'Egyptian',h:75,f:['Nour','Layla','Salma','Hoda','Mona'],m:['Omar','Karim','Youssef','Tarek','Hassan']},
  {c:'Mexican',h:155,f:['Lupe','Carmen','Xochitl','Rosa','Paloma'],m:['Diego','Mateo','Luis','Pancho','Chuy']},
  {c:'Irish',h:100,f:['Aoife','Siobhan','Niamh','Maeve','Orla'],m:['Cian','Seamus','Padraig','Declan','Finn']},
- {c:'Chinese',h:285,f:['Li Na','Mei Ling','Xiu','Jia','Lan'],m:['Wei','Jun','Bo','Chen','Hao']}];
+ {c:'Chinese',h:285,f:['Li Na','Mei Ling','Xiu','Jia','Lan'],m:['Wei','Jun','Bo','Chen','Hao']},
+ {c:'Korean',h:300,f:['Min-ji','Soo-yeon','Ji-woo','Hana','Eun-ji'],m:['Joon','Min-jun','Seung','Tae-yang','Hyun']},
+ {c:'Kenyan',h:20,f:['Wanjiru','Akinyi','Njeri','Auma','Chebet'],m:['Otieno','Kamau','Kiprono','Mwangi','Odhiambo']},
+ {c:'Italian',h:350,f:['Giulia','Chiara','Francesca','Elena','Lucia'],m:['Marco','Luca','Matteo','Paolo','Enzo']},
+ {c:'Peruvian',h:170,f:['Killa','Rosa','Yaritza','Nayra','Mayta'],m:['Mateo','Inti','Huayna','Rimac','Tupac']}];
+// The 16 named people who start every world (portraits in media/faces). tribe: 0 Ember, 1 River.
+const CAST=[
+ {cn:4,sex:'f',age:24,first:'Yuki',last:'Tanaka',tribe:0,ph:'media/faces/jp.jpg',tag:'Watches first, acts second',story:'A ferry mechanic\'s daughter who learned to read weather before words.'},
+ {cn:0,sex:'m',age:48,first:'Nikos',last:'Papadakis',tribe:0,ph:'media/faces/gr.jpg',tag:'Stubborn old sea fisherman',story:'A fisherman who lost his boat but kept his stubbornness.'},
+ {cn:5,sex:'f',age:33,first:'Amara',last:'Okafor',tribe:0,ph:'media/faces/ng.jpg',tag:'Sharp trader, warm laugh',story:'A market trader who can price anything and hears every lie.'},
+ {cn:1,sex:'m',age:29,first:'Mehmet',last:'Yilmaz',tribe:1,ph:'media/faces/tr.jpg',tag:'Restless, loves shortcuts',story:'A former bus driver, always sure he knows a shortcut.'},
+ {cn:2,sex:'f',age:21,first:'Camila',last:'Souza',tribe:1,ph:'media/faces/br.jpg',tag:'Dancer who cannot stay quiet',story:'A street dancer who has never once stayed quiet.'},
+ {cn:3,sex:'m',age:56,first:'Jake',last:'Miller',tribe:1,ph:'media/faces/us.jpg',tag:'Carpenter who trusts hands',story:'A laid-off carpenter who trusts his hands over anyone\'s words.'},
+ {cn:6,sex:'f',age:41,first:'Priya',last:'Sharma',tribe:1,ph:'media/faces/in.jpg',tag:'Midwife, calm in fear',story:'A village midwife who has calmed more fear than she can count.'},
+ {cn:7,sex:'m',age:37,first:'Ivan',last:'Petrov',tribe:0,ph:'media/faces/ru.jpg',tag:'Silent guard, sudden humour',story:'A night guard, silent for hours, then suddenly very funny.'},
+ {cn:8,sex:'f',age:27,first:'Layla',last:'Hassan',tribe:1,ph:'media/faces/eg.jpg',tag:'Patient restorer of books',story:'Restores old books and is patient with everything except lies.'},
+ {cn:9,sex:'m',age:62,first:'Diego',last:'Hernandez',tribe:0,ph:'media/faces/mx.jpg',tag:'Old farmer who knows plants',story:'A retired farmer who knows every plant and ignores every rule.'},
+ {cn:10,sex:'f',age:19,first:'Aoife',last:'Murphy',tribe:0,ph:'media/faces/ie.jpg',tag:'Shy until the music starts',story:'A fiddler\'s apprentice, shy until the music starts.'},
+ {cn:11,sex:'m',age:44,first:'Wei',last:'Zhang',tribe:1,ph:'media/faces/cn.jpg',tag:'Counts everything twice',story:'A quiet accountant who counts everything twice, even fear.'},
+ {cn:12,sex:'f',age:52,first:'Min-ji',last:'Kim',tribe:1,ph:'media/faces/kr.jpg',tag:'Diver who learned patience',story:'A sea diver whom cold water taught how to wait.'},
+ {cn:13,sex:'m',age:23,first:'Otieno',last:'Kamau',tribe:0,ph:'media/faces/ke.jpg',tag:'Runner, first up the hill',story:'A long-distance runner, always first up the hill.'},
+ {cn:14,sex:'f',age:35,first:'Giulia',last:'Rossi',tribe:0,ph:'media/faces/it.jpg',tag:'Cook who feeds everyone',story:'A cook who feeds everyone first and herself never.'},
+ {cn:15,sex:'m',age:31,first:'Mateo',last:'Quispe',tribe:1,ph:'media/faces/pe.jpg',tag:'Mountain guide, loves silence',story:'A mountain guide whose favourite language is silence.'}];
+const TRIBES=['Ember','River'];
+
 const SYL=['ka','ri','mo','te','lu','na','vo','sha','ben','dra','ie','tor','mi','sa','gor','el','an','ur','la','ke'];
-const KEYS=['cn','id','name','sex','age','x','y','vx','vy','h','th','wm','sl','so','hp','p','met','preg','lastBirth','mom','dad','kids','gen','hue','act','thought','rep','af','rw','ct','tr','lastFight','hard','asleep','eatAt','bd','bg','custom','kind','nr','rT','sig','busy','nz','rb'];
+const KEYS=['sur','tribe','ci','cn','id','name','sex','age','x','y','vx','vy','h','th','wm','sl','so','hp','p','met','preg','lastBirth','mom','dad','kids','gen','hue','act','thought','rep','af','rw','ct','tr','lastFight','hard','asleep','eatAt','bd','bg','custom','kind','nr','rT','sig','busy','nz','rb'];
 function hazard(ageY){return SIL[0]*Math.exp(-SIL[1]*ageY)+SIL[2]+SIL[3]*Math.exp(SIL[4]*ageY)}
 // ---- the brain: one hidden layer, tanh. weights layout: W1[j*NIN+i], B1[j], W2[q*NHID+j], B2[q]
 function forward(w,I,hid,mu){for(let j=0;j<NHID;j++){let s=w[OB1+j];const b=j*NIN;for(let i=0;i<NIN;i++)s+=I[i]*w[b+i];hid[j]=Math.tanh(s)}
@@ -68,11 +92,11 @@ class World{
   // trees and bushes are scenery (no gameplay): placed once so the world looks like a real landscape
   this.trees=[];for(let k=0,g=0;k<300&&g++<5000;){const x=this.range(40,W-40),y=this.range(40,H-40);if(hyp(x-hx,y-hy)<150)continue;if(this.water.some(w=>hyp(w.x-x,w.y-y)<w.r*1.4))continue;this.trees.push({x,y,s:.8+this.rnd()*.6,k:this.rnd()<.6?0:1});k++}
   for(let i=0;i<36;i++)this.spawnAnimal(true);
-  if(this.mode==='wild'){this.buildWild(12);for(let i=0;i<V('predCount');i++)this.spawnPred()}else if(this.mode==='families')this.buildFamilies();else this.buildAmoebas(n);
-  this.say(this.mode==='wild'?'Twelve adults with no knowledge settle by the fire. Wolves roam the land.':this.mode==='families'?'Four mothers and their children settle by the fire.':'A band of '+n+' adults with no knowledge settles by the fire.')}
- buildWild(n){this._off=this.rnd()*12|0;this._used=new Set();const hx=this.hearth.x,hy=this.hearth.y,sx=[];for(let i=0;i<n;i++)sx.push(i%2?'f':'m');for(let i=n-1;i>0;i--){const j=this.rnd()*(i+1)|0;[sx[i],sx[j]]=[sx[j],sx[i]]}
-  for(let i=0;i<n;i++){const a=this.range(18,30),ang=this.rnd()*6.283,d=this.range(20,90);const c=this.person(sx[i],a,hx+Math.cos(ang)*d,hy+Math.sin(ang)*d,this.net(),null,null,1);c.kind=sx[i];this.assignCountry(c,this._off+i,this._used);
-   const f=this.founders&&this.founders[i];if(f)c.nn=Float32Array.from(f.nn);c.bg=this.newBg();this.setBody(c);c.met*=1-(c.bd.w-1)*.5;this.cr.push(c)}
+  if(this.mode==='wild'){this.buildWild(V('founderCount'));for(let i=0;i<V('predCount');i++)this.spawnPred()}else if(this.mode==='families')this.buildFamilies();else this.buildAmoebas(n);
+  this.say(this.mode==='wild'?'Sixteen adults with no knowledge settle by the fire. Wolves roam the land.':this.mode==='families'?'Four mothers and their children settle by the fire.':'A band of '+n+' adults with no knowledge settles by the fire.')}
+ buildWild(n){this._off=this.rnd()*12|0;this._used=new Set();const hx=this.hearth.x,hy=this.hearth.y;n=Math.min(n,CAST.length);
+  for(let i=0;i<n;i++){const k=CAST[i],ang=this.rnd()*6.283,d=this.range(20,90),tx=k.tribe?1:-1;const c=this.person(k.sex,k.age,hx+Math.cos(ang)*d,hy+Math.sin(ang)*d,this.net(),null,null,1);c.kind=k.sex;c.cn=k.cn;c.hue=COUNTRIES[k.cn].h;c.sur=k.last;c.tribe=k.tribe;c.ci=i;c.name=k.first+' '+k.last;
+   const f=this.founders&&this.founders[i];if(f)c.nn=Float32Array.from(f.nn);c.bg=this.newBg();this.setBody(c);c.met*=1-(c.bd.w-1)*.5;const r=this.reg[c.id];r.n=c.name;if(r.lk){r.lk.ph=k.ph;r.lk.cn=k.cn}this.cr.push(c)}
   this.extras.forEach((e,k)=>{const a=24,ang=this.rnd()*6.283,d=this.range(20,90);const c=this.person(e.sex,a,hx+Math.cos(ang)*d,hy+Math.sin(ang)*d,this.net(),null,null,1);c.kind=e.sex;this.assignCountry(c,(this._off+12+k)%12,null);c.name=String(e.name||'Visitor').slice(0,14);c.custom=1;c.p=Object.assign({},e.p);c.bg=this.newBg();this.setBody(c);const r=this.reg[c.id];r.n=c.name;if(r.lk){r.lk.ph=e.ph||null;r.lk.vis=1}this.cr.push(c)})}
  LOCI=6
  newBg(){const al=(mu,sd,lo,hi)=>{const a=[];for(let i=0;i<2;i++){const h=[];for(let k=0;k<this.LOCI;k++)h.push(clamp(mu+this.gauss()*sd,lo,hi));a.push(h)}return a};return{w:al(1,.42,.4,1.7),hg:al(1,.21,.7,1.3),look:al(.5,.5,0,1)}}
@@ -190,7 +214,7 @@ class World{
   if(this.cr.length===0){this.extinct=true;this.say('The band has died out.')}
   for(const o of this.cr)if(o.age<LACT&&o.mom===c.id){o.orphan=true}}
  birth(m){const f=this.byId(m.preg.dad),sex=this.rnd()<.5?'f':'m',gen=m.gen+1,nn=this.net();{const A=m.nn0||m.nn,B=(f&&(f.nn0||f.nn))||A;for(let i=0;i<NW;i++)nn[i]=clamp(.5*A[i]+.5*B[i]+this.gauss()*.05,-3,3)}
-  const c=this.person(sex,0,m.x+this.range(-8,8),m.y+this.range(-8,8),nn,m,f,gen);c.h=.3;this.assignCountry(c,m.cn||0,null);c.bg=this.childBg(m,f);this.setBody(c);this.cr.push(c);m.kids.push(c.id);m.preg=null;c.p.resist=clamp((((m.p.resist==null?.3:m.p.resist)+(f&&f.p&&f.p.resist!=null?f.p.resist:(m.p.resist==null?.3:m.p.resist)))/2)+this.gauss()*.05,.02,.98);m.lastBirth=this.tick;m.af[c.id]=.8;c.af[m.id]=.8;this.births++;this.maxGen=Math.max(this.maxGen,gen);
+  const c=this.person(sex,0,m.x+this.range(-8,8),m.y+this.range(-8,8),nn,m,f,gen);c.h=.3;this.assignCountry(c,m.cn||0,null);{const sr=(f&&f.sur)||m.sur;if(sr){c.sur=sr;c.name+=' '+sr;this.reg[c.id].n=c.name}c.tribe=m.tribe}c.bg=this.childBg(m,f);this.setBody(c);this.cr.push(c);m.kids.push(c.id);m.preg=null;c.p.resist=clamp((((m.p.resist==null?.3:m.p.resist)+(f&&f.p&&f.p.resist!=null?f.p.resist:(m.p.resist==null?.3:m.p.resist)))/2)+this.gauss()*.05,.02,.98);m.lastBirth=this.tick;m.af[c.id]=.8;c.af[m.id]=.8;this.births++;this.maxGen=Math.max(this.maxGen,gen);
   (this.gens[gen]||(this.gens[gen]={born:0,died:0,age:0,rew:0})).born++;
   this.say(m.name+' gave birth to '+c.name+(f?' (father '+f.name+')':'')+'.')}
  // animals: graze, flee from people, tire when chased. A tired animal can be caught.
@@ -277,6 +301,6 @@ World.nextFounders=function(pool,seed,n){n=n||12;let a=(seed>>>0)||1;const r=()=
   for(let k=0;k<nn.length;k++)if(r()<MR)nn[k]=clamp(nn[k]+gs()*MS,-3,3);
   const p={};for(const k of Object.keys(b.p))p[k]=clamp(b.p[k]+gs()*.07,.02,.98);const bd=Object.assign({},b.bd||{w:1,hg:1,look:.5});bd.w=clamp(bd.w+gs()*.04,.8,1.25);bd.hg=clamp(bd.hg+gs()*.02,.9,1.1);bd.look=clamp(bd.look+gs()*.08,0,1);out.push({nn:Array.from(nn),p,bd})}
  return out};
-const out={COUNTRIES,World,W,H,DAY,YEAR,NW,NIN,NHID,NOUT,hazard};
+const out={CAST,TRIBES,COUNTRIES,World,W,H,DAY,YEAR,NW,NIN,NHID,NOUT,hazard};
 if(typeof module!=='undefined'&&module.exports)module.exports=out;else root.Microcosm=out;
 })(typeof self!=='undefined'?self:this);
