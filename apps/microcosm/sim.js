@@ -154,7 +154,7 @@ class World{
   if(this.cr.length===0){this.extinct=true;this.say('The band has died out.')}
   for(const o of this.cr)if(o.age<LACT&&o.mom===c.id){o.orphan=true}}
  birth(m){const f=this.byId(m.preg.dad),sex=this.rnd()<.5?'f':'m',gen=m.gen+1,nn=this.net();{const A=m.nn0||m.nn,B=(f&&(f.nn0||f.nn))||A;for(let i=0;i<NW;i++)nn[i]=clamp(.5*A[i]+.5*B[i]+this.gauss()*.05,-3,3)}
-  const c=this.person(sex,0,m.x+this.range(-8,8),m.y+this.range(-8,8),nn,m,f,gen);c.h=.3;this.assignCountry(c,m.cn||0,null);c.bg=this.childBg(m,f);this.setBody(c);this.cr.push(c);m.kids.push(c.id);m.preg=null;m.lastBirth=this.tick;m.af[c.id]=.8;c.af[m.id]=.8;this.births++;this.maxGen=Math.max(this.maxGen,gen);
+  const c=this.person(sex,0,m.x+this.range(-8,8),m.y+this.range(-8,8),nn,m,f,gen);c.h=.3;this.assignCountry(c,m.cn||0,null);c.bg=this.childBg(m,f);this.setBody(c);this.cr.push(c);m.kids.push(c.id);m.preg=null;m.lastBirth=this.tick;m.af[c.id]=.8;c.af[m.id]=.8;this.births++;this.say(m.name+' gave birth to '+c.name+'.');this.maxGen=Math.max(this.maxGen,gen);
   (this.gens[gen]||(this.gens[gen]={born:0,died:0,age:0,rew:0})).born++;
   this.say(m.name+' gave birth to '+c.name+(f?' (father '+f.name+')':'')+'.')}
  // animals: graze, flee from people, tire when chased. A tired animal can be caught.
