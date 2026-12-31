@@ -107,8 +107,8 @@ export async function createView3D(host,onProgress){
  const TRC=[0xe8683a,0x3b9ae1],TRH=['#f08a5a','#6ab8f2'],ringG=new THREE.RingGeometry(.5,.68,28).rotateX(-Math.PI/2),beltG=new THREE.TorusGeometry(.25,.045,6,18).rotateX(Math.PI/2);
  function mark(a,c,kind){const t=c.tribe===1?1:0;a.mark=new THREE.Object3D();
   const belt=new THREE.Mesh(beltG,new THREE.MeshLambertMaterial({color:TRC[t]}));belt.position.y=kind==='child'?.75:1.05;belt.scale.setScalar(kind==='child'?.7:1);a.r.obj.add(belt);
-  const cn=document.createElement('canvas');cn.width=256;cn.height=52;const x=cn.getContext('2d');x.font='bold 30px system-ui,sans-serif';x.textAlign='center';x.lineWidth=6;x.strokeStyle='#000c';x.strokeText(c.name,128,36);x.fillStyle=TRH[t];x.fillText(c.name,128,36);
-  const tx=new THREE.CanvasTexture(cn);tx.colorSpace=THREE.SRGBColorSpace;a.lab=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true,sizeAttenuation:false}));a.lab.scale.set(.115,.0234,1);a.lab.renderOrder=6;scene.add(a.lab);
+  const cn=document.createElement('canvas');cn.width=256;cn.height=52;const x=cn.getContext('2d');x.font='bold 30px system-ui,sans-serif';x.textAlign='center';{const tw=Math.min(248,x.measureText(c.name).width+22);x.fillStyle='#07120ecc';x.beginPath();x.roundRect?x.roundRect(128-tw/2,4,tw,44,14):x.rect(128-tw/2,4,tw,44);x.fill()}x.lineWidth=6;x.strokeStyle='#000';x.strokeText(c.name,128,36);x.fillStyle=TRH[t];x.fillText(c.name,128,36);
+  const tx=new THREE.CanvasTexture(cn);tx.colorSpace=THREE.SRGBColorSpace;a.lab=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true,sizeAttenuation:false}));a.lab.scale.set(.15,.0305,1);a.lab.renderOrder=6;scene.add(a.lab);
   // individual look: subtle skin/hair tone from the person's id
   const SK=[[1,.93,.86],[.86,.72,.6],[.7,.56,.45],[1,.96,.9]][(c.id*7)%4];a.r.obj.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&!o.userData.tinted){o.material=o.material.clone();o.material.color.setRGB(SK[0],SK[1],SK[2]);o.userData.tinted=1}})}
  function actor(map,key,kind,x,z){let a=map.get(key);if(!a){const r=spawn(kind);scene.add(r.obj);a={r,x,z,yaw:0,spd:0,px:x,pz:z,kind};r.obj.position.set(x,height(x,z),z);map.set(key,a)}return a}
@@ -123,7 +123,7 @@ export async function createView3D(host,onProgress){
   for(const c of w.cr){seenP.add(c.id);const ay=c.age/3600,kind=ay<14?'child':c.sex==='f'?'woman':'man';let a=people.get(c.id);if(a&&a.kind!==kind){scene.remove(a.r.obj);if(a.mark)scene.remove(a.mark);if(a.lab)scene.remove(a.lab);people.delete(c.id);a=null}
    a=a||actor(people,c.id,kind,X3(c.x),Z3(c.y));const base=kind==='child'?1.25:kind==='woman'?1.65:1.75,h=kind==='child'?clamp(.5+ay*.075,.5,1.4):base*(ay>60?.96:1);const bd=c.bd||{w:1,hg:1},sc=h/base;a.r.obj.scale.set(sc*Math.pow(bd.w,.6),sc*bd.hg,sc*Math.pow(bd.w,.6));if(!a.mark)mark(a,c,kind);a.mark.position.set(a.x,height(a.x,a.z)+.05,a.z);a.lab.position.set(a.x,height(a.x,a.z)+h*bd.hg+.55,a.z);a.lab.visible=st.dist<110;
    drive(a,X3(c.x),Z3(c.y),dt,1.5,3.2);
-   if(c.asleep){if(a.sl0===undefined)a.sl0=w.tick}else a.sl0=undefined;const longSleep=c.asleep&&a.sl0!==undefined&&w.tick-a.sl0>=45;a.lie=(a.lie||0)+((longSleep?1:0)-(a.lie||0))*Math.min(1,dt*2.5);if(a.lie>.02){a.r.obj.rotation.x=-Math.PI/2*.97*a.lie;a.r.obj.position.y+=.22*a.lie;if(longSleep)a.r.play('idle',.4)}else a.r.obj.rotation.x=0;a.c=c}
+   if(c.asleep){if(a.sl0===undefined)a.sl0=w.tick}else a.sl0=undefined;const longSleep=c.asleep&&a.sl0!==undefined&&w.tick-a.sl0>=45;a.lie=(a.lie||0)+((longSleep?1:0)-(a.lie||0))*Math.min(1,dt*(longSleep?.8:.5));if(a.lie>.02){a.r.obj.rotation.x=-Math.PI/2*.9*a.lie;a.r.obj.rotation.z=.35*a.lie*(a.c&&a.c.id%2?1:-1);a.r.obj.position.y+=.2*a.lie;if(longSleep)a.r.play('idle',.4)}else{a.r.obj.rotation.x=0;a.r.obj.rotation.z=0}a.c=c}
   for(const [id,a] of people)if(!seenP.has(id)){scene.remove(a.r.obj);if(a.mark)scene.remove(a.mark);if(a.lab)scene.remove(a.lab);people.delete(id)}
   const seenD=new Set();for(const d of w.animals){seenD.add(d.id);const a=actor(deer,d.id,'deer',X3(d.x),Z3(d.y));drive(a,X3(d.x),Z3(d.y),dt,2,4.2)}
   for(const [id,a] of deer)if(!seenD.has(id)){scene.remove(a.r.obj);deer.delete(id)}
@@ -151,7 +151,7 @@ export async function createView3D(host,onProgress){
  cv.addEventListener('wheel',e=>{e.preventDefault();st.dist*=e.deltaY>0?1.1:.91},{passive:false});
  function resize(){const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
  addEventListener('resize',resize);
- const sky={day:new THREE.Color(0xbcd3dc),night:new THREE.Color(0x0b1424)};scene.background=new THREE.Color(0xbcd3dc);scene.fog=new THREE.Fog(0xbcd3dc,120,420);
+ const sky={day:new THREE.Color(0xbcd3dc),night:new THREE.Color(0x1d2c47)};scene.background=new THREE.Color(0xbcd3dc);scene.fog=new THREE.Fog(0xbcd3dc,120,420);
  let nightA=0,lastNow=0,t0=0;
  const view={on:false,renderer,st,
   show(v){view.on=v;cv.style.display=v?'block':'none';if(v)resize()},
@@ -164,7 +164,7 @@ export async function createView3D(host,onProgress){
    if(built!==w.seed+'|'+w.water.length+'|'+(w.trees||[]).length+'|'+w.hearth.x){built=w.seed+'|'+w.water.length+'|'+(w.trees||[]).length+'|'+w.hearth.x;hx=X3(w.hearth.x);hz=Z3(w.hearth.y);water=w.water.map(p=>({x:X3(p.x),z:Z3(p.y),r:p.r,rv:p.rv,sea:p.sea}));rebuildTerrain();buildScenery(w);st.x=hx;st.z=hz;for(const m of [people,deer,wolves,fauna])for(const a of m.values()){scene.remove(a.r.obj);if(a.mark)scene.remove(a.mark);if(a.lab)scene.remove(a.lab)}people.clear();deer.clear();wolves.clear()}
    paint(w.season());const night=w.isNight()?1:0;nightA+=(night-nightA)*Math.min(1,dt*1.5);
    scene.background.copy(sky.day).lerp(sky.night,nightA);scene.fog.color.copy(scene.background);
-   hemi.intensity=.9-.62*nightA;sun.intensity=1.5-1.35*nightA;sun.position.set(st.x+60,90,st.z+30);sun.target.position.set(st.x,0,st.z);
+   hemi.intensity=.9-.36*nightA;sun.intensity=1.5-1.2*nightA;sun.position.set(st.x+60,90,st.z+30);sun.target.position.set(st.x,0,st.z);
    updateFire(now,dt,nightA);
    frameWorld(w,dt,nightA);frameAmbient(dt);
    for(const f of fishes){f.a+=f.sp*dt*f.dir;const x=f.cx+Math.cos(f.a)*f.rad,z=f.cz+Math.sin(f.a)*f.rad,dx=-Math.sin(f.a)*f.dir,dz=Math.cos(f.a)*f.dir;f.m.position.set(x,-.45-(f.len>.7?.35:0)+Math.sin(now*.002+f.ph)*.05,z);f.m.rotation.set(0,Math.atan2(-dz,dx),Math.sin(now*.006+f.ph)*.05)}
