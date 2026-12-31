@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="../shared/profile-core.js?v=1"></script><script src="../shared/profile-config.js?v=3"></script><script src="../shared/profile-bootstrap.js?v=1"></script>
-<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script><link rel="icon" href="media/logo-128.png?v=2"><title>Microcosm 0.40.0 · Sand Labs</title>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script><link rel="icon" href="media/logo-128.png?v=2"><title>Microcosm 0.41.0 · Sand Labs</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d1a14;color:#eaf3e6;font:15px/1.4 system-ui,Segoe UI,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;gap:8px;align-items:center;padding:6px 12px;background:#12261c;border-bottom:1px solid #2e5a43;flex-wrap:wrap}
@@ -426,7 +426,7 @@ let last=performance.now(),acc=0,pt=0;function frame(now){requestAnimationFrame(
 window.__mc={get world(){return world},get cam(){return cam},begin,setSpeed,get audio(){return audio},set introZ(v){introZ=v}};// ---- 3D view (loads its own code and about 15 MB of models only when switched on) ----
 var V3=null,v3busy=false,auto3=0;function ld3(on){if(on)try{$('ld3t').textContent='The world is loading… 0%';$('ld3b').style.width='2%'}catch(e){};$('ld3').style.display=on?'flex':'none';cv.style.visibility=on?'hidden':''}
 async function set3D(on){const b={};if(v3busy)return;if(on&&!V3)ld3(true);
- if(on&&!V3){v3busy=true;try{const m=await import('./view3d.js?v=0.40.0');V3=await m.createView3D($('stage'),(n,t)=>{{const p=Math.max(1,Math.min(99,Math.round(n/t*100)));$('ld3b').style.width=p+'%';$('ld3t').textContent='The world is loading… '+p+'%'}});V3.setPick((x,y)=>{const c=V3.pickAt(x,y,world);if(c){sel=c;document.querySelector('main').classList.remove('hidepanel');openTab('person')}})}catch(e){console.error(e);ld3(false);v3busy=false;return}v3busy=false}
+ if(on&&!V3){v3busy=true;try{const m=await import('./view3d.js?v=0.41.0');V3=await m.createView3D($('stage'),(n,t)=>{{const p=Math.max(1,Math.min(99,Math.round(n/t*100)));$('ld3b').style.width=p+'%';$('ld3t').textContent='The world is loading… '+p+'%'}});V3.setPick((x,y)=>{const c=V3.pickAt(x,y,world);if(c){sel=c;document.querySelector('main').classList.remove('hidepanel');openTab('person')}})}catch(e){console.error(e);ld3(false);v3busy=false;return}v3busy=false}
  if(!V3){ld3(false);return}V3.show(on);cv.style.display=on?'none':'block';ld3(false);setTimeout(()=>{try{localStorage.removeItem('mc3d-try')}catch(e){}},8000);}
 window.__mc.set3D=set3D;
 $('stage').addEventListener('mousemove',e=>{const t=$('tip');if(!V3||!V3.on||!world){t.style.display='none';return}const c=V3.pickAt(e.clientX,e.clientY,world);if(!c){t.style.display='none';return}const r=$('stage').getBoundingClientRect();t.innerHTML='<b style="color:#ffd98a">'+esc(c.name)+'</b><br>'+(c.sex==='f'?'Woman':'Man')+', '+Math.floor(c.age/YEAR)+' years<br>'+(c.tribe===1?'River':'Ember')+' tribe';t.style.left=(e.clientX-r.left+14)+'px';t.style.top=(e.clientY-r.top+14)+'px';t.style.display='block'});
