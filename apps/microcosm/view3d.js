@@ -19,9 +19,9 @@ export async function createView3D(host,onProgress){
  // ---- terrain: gentle hills, flat near the hearth, dips where the simulation has water ----
  let water=[],hx=WM/2,hz=HM/2,built=null;
  let wgrid=null;
- function buildWaterGrid(){wgrid={};for(const p of water){const r=p.r*PXM,R=r*1.6;for(let gx=Math.floor((p.x-R)/20);gx<=Math.floor((p.x+R)/20);gx++)for(let gz=Math.floor((p.z-R)/20);gz<=Math.floor((p.z+R)/20);gz++)(wgrid[gx+','+gz]||(wgrid[gx+','+gz]=[])).push(p)}}
+ function buildWaterGrid(){wgrid={};for(const p of water){const r=p.r*PXM,R=r*(p.rv||p.sea?1.6:2.1);for(let gx=Math.floor((p.x-R)/20);gx<=Math.floor((p.x+R)/20);gx++)for(let gz=Math.floor((p.z-R)/20);gz<=Math.floor((p.z+R)/20);gz++)(wgrid[gx+','+gz]||(wgrid[gx+','+gz]=[])).push(p)}}
  function height(x,z){let h=1.4+(noise(x*.012,z*.012)-.5)*1.4+(noise(x*.05,z*.05)-.5)*.3;const dh=Math.hypot(x-hx,z-hz);if(dh<28)h=1.4+(h-1.4)*Math.max(0,(dh-8)/20);
-  const L=wgrid&&wgrid[Math.floor(x/20)+','+Math.floor(z/20)];if(L)for(const p of L){const d=Math.hypot(x-p.x,z-p.z),r=p.r*PXM;if(d<r*1.5){const t=clamp(1-(d-r*.6)/(r*.9),0,1);h-=(p.rv?1.9:p.sea?3.4:2.4)*t*t*(3-2*t)}}return h}
+  const L=wgrid&&wgrid[Math.floor(x/20)+','+Math.floor(z/20)];if(L)for(const p of L){let d=Math.hypot(x-p.x,z-p.z);const r=p.r*PXM;if(!p.rv&&!p.sea){const th=Math.atan2(z-p.z,x-p.x),ph=p.x*.173+p.z*.291;d/=.93+.07*Math.sin(2*th+ph)+.055*Math.sin(3*th+ph*1.7)+.035*Math.sin(5*th+ph*2.3)+.02*Math.sin(7*th+ph*.9)+(noise(x*.15,z*.15)-.5)*.08}if(d<r*1.5){const t=clamp(1-(d-r*.6)/(r*.9),0,1);h-=(p.rv?1.9:p.sea?3.4:2.4)*t*t*(3-2*t)}}return h}
  const SEG=220,G=new THREE.PlaneGeometry(WM+160,HM+160,SEG,Math.round(SEG*HM/WM));G.rotateX(-Math.PI/2);
  const ground=new THREE.Mesh(G,new THREE.MeshLambertMaterial({vertexColors:true}));ground.receiveShadow=true;scene.add(ground);
  const wat=new THREE.Mesh(new THREE.PlaneGeometry(WM+400,HM+400).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({color:0x3f7fa8,transparent:true,opacity:.62}));wat.position.y=0;scene.add(wat);
@@ -37,7 +37,14 @@ export async function createView3D(host,onProgress){
    list.forEach((t,i)=>{d.position.set(t.x,t.y,t.z);d.rotation.set(0,t.r,0);d.scale.setScalar(t.s);d.updateMatrix();im.setMatrixAt(i,new THREE.Matrix4().multiplyMatrices(d.matrix,me.matrixWorld))});im.count=list.length;im.instanceMatrix.needsUpdate=true;out.push(im)}return out}
  const roots={};function loadedRoot(k){if(!roots[k])roots[k]=spawn(k).obj;return roots[k]}
  let rng=1;const rnd=()=>{rng|=0;rng=rng+0x6D2B79F5|0;let t=Math.imul(rng^rng>>>15,1|rng);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
- const perch=[];let fishes=[],ambient=[],fireMesh=null,flame=null,rocksIM=null,bushIM=null,tufts=null;
+ function mergeG(list){const P=[],C=[];for(const g of list){const n=g.toNonIndexed(),p=n.attributes.position,c=n.attributes.color;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));C.push(c.getX(i),c.getY(i),c.getZ(i))}}const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('color',new THREE.Float32BufferAttribute(C,3));o.computeVertexNormals();return o}
+ function lump(r,detail,rough,seed,tint,sx,sy,sz,ox,oy,oz,top){const g=new THREE.IcosahedronGeometry(r,detail),p=g.attributes.position,c=new Float32Array(p.count*3);
+  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const l=Math.hypot(x,y,z),k=1+(noise(x*2.1+seed,z*2.1+y*1.3)-.5)*rough;x*=k*sx;y*=k*sy;z*=k*sz;p.setXYZ(i,x+ox,y+oy,z+oz);const h=clamp((y/(r*sy)+1)/2,0,1),v=.72+h*.38+(hash(i*1.7,seed)-.5)*.12;c[i*3]=tint[0]*v+(top?top[0]*h*h*.5:0);c[i*3+1]=tint[1]*v+(top?top[1]*h*h*.5:0);c[i*3+2]=tint[2]*v+(top?top[2]*h*h*.5:0)}
+  g.setAttribute('color',new THREE.BufferAttribute(c,3));return g}
+ function rockGeo(){return lump(1,2,.55,3.3,[.58,.56,.52],1,1,1,0,0,0,[.12,.2,.05])}
+ function bushGeo(){return mergeG([lump(.5,2,.35,1.1,[.2,.42,.15],1.2,.8,1.1,0,.35,0,[.12,.2,.05]),lump(.38,2,.35,5.2,[.25,.47,.17],1,.85,1,.4,.3,.12,[.12,.2,.05]),lump(.34,2,.35,8.7,[.18,.38,.14],1,.85,1,-.35,.28,-.15,[.12,.2,.05]),lump(.28,1,.3,2.4,[.3,.5,.2],1,.9,1,.05,.62,.1,[.1,.18,.04])])}
+
+ const perch=[];let fishes=[],ambient=[],fireMesh=null,rocksIM=null,bushIM=null,tufts=null;
  const blade=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');for(let i=0;i<9;i++){const bx=128*(.1+.8*i/8),bh=128*(.45+Math.random()*.5);x.fillStyle=['#5f8f3a','#78a846','#4c7a2f','#8fb84f'][i%4];x.beginPath();x.moveTo(bx-5,128);x.quadraticCurveTo(bx,128-bh*.6,bx+4,128-bh);x.quadraticCurveTo(bx+2,128-bh*.5,bx+5,128);x.fill()}return new THREE.CanvasTexture(c)})();
  function buildScenery(w){
   while(group.children.length)group.remove(group.children[0]);perch.length=0;rng=w.seed*7+3||7;
@@ -46,10 +53,10 @@ export async function createView3D(host,onProgress){
   ['birch','oak','pine','conifer'].forEach((k,i)=>instKind(k,tl[i]).forEach(m=>group.add(m)));
   // rocks 0.3-1.4 m (some big ones where birds perch), bushes ~1 m
   const rocks=[];for(let i=0;i<260;i++){const x=(rnd()-.5)*WM*.96,z=(rnd()-.5)*HM*.96,y=height(x,z);if(y<.2||Math.hypot(x-hx,z-hz)<14)continue;const s=.3+Math.pow(rnd(),3)*1.2;rocks.push({x,y:y+s*.15,z,r:rnd()*6,s,sy:.5+rnd()*.5})}
-  const rgeo=new THREE.IcosahedronGeometry(1,0);rocksIM=new THREE.InstancedMesh(rgeo,new THREE.MeshLambertMaterial({color:0x8d8a84,flatShading:true}),Math.max(1,rocks.length));rocksIM.castShadow=rocksIM.receiveShadow=true;
+  const rgeo=rockGeo();rocksIM=new THREE.InstancedMesh(rgeo,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}),Math.max(1,rocks.length));rocksIM.castShadow=rocksIM.receiveShadow=true;
   const d=new THREE.Object3D();rocks.forEach((r,i)=>{d.position.set(r.x,r.y,r.z);d.rotation.set(r.r,r.r*2,0);d.scale.set(r.s,r.s*r.sy,r.s*(.7+r.sy*.4));d.updateMatrix();rocksIM.setMatrixAt(i,d.matrix)});rocksIM.count=rocks.length;group.add(rocksIM);
   rocks.filter(r=>r.s>.9).slice(0,8).forEach(r=>perch.push({x:r.x,y:r.y+r.s*r.sy*.85,z:r.z}));
-  const bushes=(w.food||[]).filter(f=>f.t==='b');bushIM=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.55,1),new THREE.MeshLambertMaterial({color:0x35602c,flatShading:true}),Math.max(1,bushes.length));bushIM.castShadow=true;
+  const bushes=(w.food||[]).filter(f=>f.t==='b');bushIM=new THREE.InstancedMesh(bushGeo(),new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}),Math.max(1,bushes.length));bushIM.castShadow=true;
   bushes.forEach((f,i)=>{const x=X3(f.x),z=Z3(f.y);d.position.set(x,height(x,z)+.4,z);d.rotation.set(0,rnd()*6,0);d.scale.set(1.3,.9,1.2);d.updateMatrix();bushIM.setMatrixAt(i,d.matrix)});bushIM.count=bushes.length;group.add(bushIM);
   // grass tufts
   const P=[],U=[],I=[];for(let k=0;k<3;k++){const a=k*Math.PI/3,c=Math.cos(a)*.35,s=Math.sin(a)*.35,o=P.length/3;P.push(-c,0,-s,c,0,s,c,.55,s,-c,.55,-s);U.push(0,0,1,0,1,1,0,1);I.push(o,o+1,o+2,o,o+2,o+3)}
@@ -58,7 +65,7 @@ export async function createView3D(host,onProgress){
   for(let i=0;i<30000&&n<4500;i++){const x=hx+(rnd()-.5)*170,z=hz+(rnd()-.5)*170,y=height(x,z);if(y<.25)continue;d.position.set(x,y-.03,z);d.rotation.set(0,rnd()*6,0);d.scale.setScalar(.45+rnd()*.5);d.updateMatrix();tufts.setMatrixAt(n++,d.matrix)}tufts.count=n;tufts.receiveShadow=true;group.add(tufts);
   // hearth: ring of stones + flame
   for(let i=0;i<9;i++){const a=i/9*6.283,m=new THREE.Mesh(rgeo,new THREE.MeshLambertMaterial({color:0x6f675d,flatShading:true}));m.scale.set(.22,.14,.2);m.position.set(hx+Math.cos(a)*1.1,height(hx,hz)+.1,hz+Math.sin(a)*1.1);m.castShadow=true;group.add(m)}
-  flame=new THREE.Mesh(new THREE.ConeGeometry(.35,1,8),new THREE.MeshBasicMaterial({color:0xff9a2a,transparent:true,opacity:.9}));flame.position.set(hx,height(hx,hz)+.5,hz);group.add(flame);fire.position.set(hx,height(hx,hz)+1.4,hz);
+  buildFire();
   // fish in the ponds (flat pictures that swim; each pond only gets fish when it is deep enough for them)
   fishes=[];const tl2=new THREE.TextureLoader();const FS=[['trout',.4],['salmon',.8],['pike',.9]];
   w.water.filter(p=>!p.rv&&!p.sea).forEach((p,pi)=>{const R=p.r*PXM;FS.forEach(([nm,len],fi)=>{if(R<9&&len>.5)return;const tx=tl2.load('m3d/fish_'+nm+'.png');tx.repeat.x=-1;tx.offset.x=1;tx.colorSpace=THREE.SRGBColorSpace;
@@ -70,6 +77,36 @@ export async function createView3D(host,onProgress){
   const add=(kind,n,min,sp,herd)=>{let c=far(min);for(let i=0;i<n&&c;i++){const o={x:c.x+(herd?(rnd()-.5)*10:0),z:c.z+(herd?(rnd()-.5)*10:0)};if(!herd)c=far(min);const r=spawn(kind);scene.add(r.obj);ambient.push({r,x:o.x,z:o.z,a:rnd()*6.28,t:rnd()*5,sp,vx:0,vz:0,state:'idle'})}};
     const birds=[];perch.forEach((p,i)=>{if(i>5)return;const kind=i%3===0?'eagle':'raven';const r=spawn(kind);r.obj.position.set(p.x,p.y,p.z);r.obj.rotation.y=rnd()*6.28;scene.add(r.obj);birds.push(r)});ambient.birds=birds;
  }
+ // ---- campfire: crossed logs, glowing embers, layered flames, sparks and smoke (all drawn by code) ----
+ const fx={flames:[],sparks:null,smoke:[],ember:null};
+ function tex(draw,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+ const flameTex=[0,1].map(k=>tex((x,w,h)=>{const g=x.createLinearGradient(0,h,0,0);if(k===0){g.addColorStop(0,'rgba(255,200,70,1)');g.addColorStop(.45,'rgba(255,120,20,.95)');g.addColorStop(.85,'rgba(200,40,10,.5)');g.addColorStop(1,'rgba(120,10,0,0)')}else{g.addColorStop(0,'rgba(255,255,230,1)');g.addColorStop(.5,'rgba(255,225,120,.95)');g.addColorStop(1,'rgba(255,170,40,0)')}
+  x.fillStyle=g;x.beginPath();x.moveTo(w*.5,0);x.bezierCurveTo(w*.62,h*.28,w*.97,h*.5,w*.9,h*.78);x.bezierCurveTo(w*.84,h*.97,w*.16,h*.97,w*.1,h*.78);x.bezierCurveTo(w*.03,h*.5,w*.38,h*.28,w*.5,0);x.fill()},128,256));
+ const dotTex=tex((x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h)},64,64);
+ function buildFire(){
+  fx.flames=[];fx.smoke=[];const y0=height(hx,hz);fire.position.set(hx,y0+1.3,hz);
+  const lm=new THREE.MeshLambertMaterial({color:0x4a3322,flatShading:true}),cm=new THREE.MeshBasicMaterial({color:0x1b130d});
+  for(let i=0;i<7;i++){const a=i/7*6.283+.3,L=.95+(i%3)*.08,m=new THREE.Mesh(new THREE.CylinderGeometry(.065,.08,L,6),lm);m.position.set(hx+Math.cos(a)*.3,y0+.3,hz+Math.sin(a)*.3);m.rotation.set(Math.sin(a)*.95,0,-Math.cos(a)*.95);m.rotation.order='YXZ';m.lookAt(hx,y0+.85,hz);m.rotateX(Math.PI/2);m.castShadow=true;group.add(m);const tip=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,.12,6),cm);tip.position.set(0,-L/2+.04,0);m.add(tip)}
+  const em=new THREE.Mesh(new THREE.CircleGeometry(.55,20).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff5a14,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));em.position.set(hx,y0+.06,hz);group.add(em);fx.ember=em;
+  const defs=[[0,.9,1.7,0],[0,.8,1.45,2.1],[0,.75,1.3,4.2],[1,.55,1.05,1],[1,.5,.9,3.3],[0,1.0,2.0,5.2]];
+  for(const [k,wd,ht,ph] of defs){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:flameTex[k],blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));sp.center.set(.5,0);sp.position.set(hx+Math.cos(ph)*.12,y0+.12,hz+Math.sin(ph)*.12);group.add(sp);fx.flames.push({sp,wd,ht,ph,bx:sp.position.x,bz:sp.position.z})}
+  const N=46,pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));
+  fx.sparks={pts:new THREE.Points(pg,new THREE.PointsMaterial({map:dotTex,color:0xffb347,size:.13,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})),v:[],life:[],N};
+  for(let i=0;i<N;i++){fx.sparks.v.push([0,0,0]);fx.sparks.life.push(Math.random()*-2)}group.add(fx.sparks.pts);fx.sparks.pts.frustumCulled=false;
+  for(let i=0;i<14;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:0x8a8a8a,transparent:true,opacity:0,depthWrite:false}));sp.userData={t:i/14*5};group.add(sp);fx.smoke.push(sp)}
+ }
+ function updateFire(now,dt,nightA){
+  const y0=height(hx,hz),t=now*.001;
+  for(const f of fx.flames){const fl=.82+.22*Math.sin(t*9+f.ph*3)+.13*Math.sin(t*17+f.ph)+Math.random()*.06;f.sp.scale.set(f.wd*(.9+.12*Math.sin(t*7+f.ph)),f.ht*fl,1);f.sp.position.x=f.bx+Math.sin(t*3+f.ph)*.07;f.sp.position.z=f.bz+Math.cos(t*2.6+f.ph)*.07}
+  if(fx.ember)fx.ember.material.opacity=.6+.2*Math.sin(t*5)+Math.random()*.1;
+  const S=fx.sparks,pa=S.pts.geometry.attributes.position;
+  for(let i=0;i<S.N;i++){S.life[i]+=dt;if(S.life[i]>1.8||S.life[i]<0&&S.life[i]+dt>0){if(S.life[i]>1.8){S.life[i]=0;S.v[i]=[(Math.random()-.5)*.7,1.4+Math.random()*1.6,(Math.random()-.5)*.7];pa.setXYZ(i,hx+(Math.random()-.5)*.3,y0+.7,hz+(Math.random()-.5)*.3)}}
+   if(S.life[i]>0){const v=S.v[i];pa.setXYZ(i,pa.getX(i)+v[0]*dt+Math.sin(t*4+i)*.004,pa.getY(i)+v[1]*dt,pa.getZ(i)+v[2]*dt);v[1]-=.25*dt}else pa.setXYZ(i,hx,-50,hz)}
+  pa.needsUpdate=true;S.pts.material.opacity=1;
+  for(const sp of fx.smoke){const u=sp.userData;u.t+=dt;if(u.t>5)u.t=0;const k=u.t/5;sp.position.set(hx+Math.sin(u.t*.9+sp.id)*.35*k+k*1.2,y0+1.5+k*5.5,hz+Math.cos(u.t*.7+sp.id)*.3*k);const sz=.5+k*2.6;sp.scale.set(sz,sz,1);sp.material.opacity=Math.sin(Math.min(1,k*1.2)*Math.PI)*.2*(1-nightA*.35)}
+  fire.intensity=(.8+nightA*3)*(.88+.1*Math.sin(t*13)+Math.random()*.12);
+ }
+
  // ---- creatures from the simulation ----
  const people=new Map(),deer=new Map(),wolves=new Map(),fauna=new Map();
  const ring=new THREE.Mesh(new THREE.RingGeometry(.7,.85,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.95,depthTest:false}));ring.renderOrder=5;ring.visible=false;scene.add(ring);
@@ -135,7 +172,7 @@ export async function createView3D(host,onProgress){
    paint(w.season());const night=w.isNight()?1:0;nightA+=(night-nightA)*Math.min(1,dt*1.5);
    scene.background.copy(sky.day).lerp(sky.night,nightA);scene.fog.color.copy(scene.background);
    hemi.intensity=.9-.62*nightA;sun.intensity=1.5-1.35*nightA;sun.position.set(st.x+60,90,st.z+30);sun.target.position.set(st.x,0,st.z);
-   fire.intensity=(.6+nightA*2.6)*(.9+Math.sin(now*.02)*.1+Math.random()*.1);flame.scale.set(1,.8+Math.random()*.5,1);flame.rotation.y+=dt*3;
+   updateFire(now,dt,nightA);
    frameWorld(w,dt,nightA);frameAmbient(dt);
    for(const f of fishes){f.a+=f.sp*dt*f.dir;const x=f.cx+Math.cos(f.a)*f.rad,z=f.cz+Math.sin(f.a)*f.rad,dx=-Math.sin(f.a)*f.dir,dz=Math.cos(f.a)*f.dir;f.m.position.set(x,-.45-(f.len>.7?.35:0)+Math.sin(now*.002+f.ph)*.05,z);f.m.rotation.set(0,Math.atan2(-dz,dx),Math.sin(now*.006+f.ph)*.05)}
    const sel=info&&info.sel;if(sel&&people.get(sel.id)){const a=people.get(sel.id);ring.visible=true;ring.position.set(a.x,height(a.x,a.z)+.08,a.z);if(info.follow){st.x+=(a.x-st.x)*.08;st.z+=(a.z-st.z)*.08;if(st.dist>40)st.dist=28}}else ring.visible=false;
