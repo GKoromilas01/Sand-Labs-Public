@@ -55,7 +55,7 @@ export async function createView3D(host,onProgress){
   const P=[],U=[],I=[];for(let k=0;k<3;k++){const a=k*Math.PI/3,c=Math.cos(a)*.35,s=Math.sin(a)*.35,o=P.length/3;P.push(-c,0,-s,c,0,s,c,.55,s,-c,.55,-s);U.push(0,0,1,0,1,1,0,1);I.push(o,o+1,o+2,o,o+2,o+3)}
   const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));tg.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));tg.setIndex(I);tg.computeVertexNormals();
   tufts=new THREE.InstancedMesh(tg,new THREE.MeshLambertMaterial({map:blade,alphaTest:.5,side:THREE.DoubleSide}),4500);let n=0;
-  for(let i=0;i<30000&&n<4500;i++){const x=hx+(rnd()-.5)*170,z=hz+(rnd()-.5)*170,y=height(x,z);if(y<.25)continue;d.position.set(x,y-.03,z);d.rotation.set(0,rnd()*6,0);d.scale.setScalar(.7+rnd()*.8);d.updateMatrix();tufts.setMatrixAt(n++,d.matrix)}tufts.count=n;tufts.receiveShadow=true;group.add(tufts);
+  for(let i=0;i<30000&&n<4500;i++){const x=hx+(rnd()-.5)*170,z=hz+(rnd()-.5)*170,y=height(x,z);if(y<.25)continue;d.position.set(x,y-.03,z);d.rotation.set(0,rnd()*6,0);d.scale.setScalar(.45+rnd()*.5);d.updateMatrix();tufts.setMatrixAt(n++,d.matrix)}tufts.count=n;tufts.receiveShadow=true;group.add(tufts);
   // hearth: ring of stones + flame
   for(let i=0;i<9;i++){const a=i/9*6.283,m=new THREE.Mesh(rgeo,new THREE.MeshLambertMaterial({color:0x6f675d,flatShading:true}));m.scale.set(.22,.14,.2);m.position.set(hx+Math.cos(a)*1.1,height(hx,hz)+.1,hz+Math.sin(a)*1.1);m.castShadow=true;group.add(m)}
   flame=new THREE.Mesh(new THREE.ConeGeometry(.35,1,8),new THREE.MeshBasicMaterial({color:0xff9a2a,transparent:true,opacity:.9}));flame.position.set(hx,height(hx,hz)+.5,hz);group.add(flame);fire.position.set(hx,height(hx,hz)+1.4,hz);
@@ -73,6 +73,14 @@ export async function createView3D(host,onProgress){
  // ---- creatures from the simulation ----
  const people=new Map(),deer=new Map(),wolves=new Map(),fauna=new Map();
  const ring=new THREE.Mesh(new THREE.RingGeometry(.7,.85,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.95,depthTest:false}));ring.renderOrder=5;ring.visible=false;scene.add(ring);
+
+ const TRC=[0xe8683a,0x3b9ae1],TRH=['#f08a5a','#6ab8f2'],ringG=new THREE.RingGeometry(.5,.68,28).rotateX(-Math.PI/2),beltG=new THREE.TorusGeometry(.25,.045,6,18).rotateX(Math.PI/2);
+ function mark(a,c,kind){const t=c.tribe===1?1:0;a.mark=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:TRC[t],transparent:true,opacity:.85,depthWrite:false}));scene.add(a.mark);
+  const belt=new THREE.Mesh(beltG,new THREE.MeshLambertMaterial({color:TRC[t]}));belt.position.y=kind==='child'?.75:1.05;belt.scale.setScalar(kind==='child'?.7:1);a.r.obj.add(belt);
+  const cn=document.createElement('canvas');cn.width=256;cn.height=52;const x=cn.getContext('2d');x.font='bold 30px system-ui,sans-serif';x.textAlign='center';x.lineWidth=6;x.strokeStyle='#000c';x.strokeText(c.name,128,36);x.fillStyle=TRH[t];x.fillText(c.name,128,36);
+  const tx=new THREE.CanvasTexture(cn);tx.colorSpace=THREE.SRGBColorSpace;a.lab=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true,sizeAttenuation:false}));a.lab.scale.set(.115,.0234,1);a.lab.renderOrder=6;scene.add(a.lab);
+  // individual look: subtle skin/hair tone from the person's id
+  const SK=[[1,.93,.86],[.86,.72,.6],[.7,.56,.45],[1,.96,.9]][(c.id*7)%4];a.r.obj.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&!o.userData.tinted){o.material=o.material.clone();o.material.color.setRGB(SK[0],SK[1],SK[2]);o.userData.tinted=1}})}
  function actor(map,key,kind,x,z){let a=map.get(key);if(!a){const r=spawn(kind);scene.add(r.obj);a={r,x,z,yaw:0,spd:0,px:x,pz:z,kind};r.obj.position.set(x,height(x,z),z);map.set(key,a)}return a}
  function drive(a,tx,tz,dt,walkMax,runFrom,face){
   const k=1-Math.exp(-dt*10);a.px=a.x;a.pz=a.z;a.x+=(tx-a.x)*k;a.z+=(tz-a.z)*k;const dx=a.x-a.px,dz=a.z-a.pz,v=Math.hypot(dx,dz)/Math.max(dt,1e-4);a.spd+=(v-a.spd)*(1-Math.exp(-dt*6));
@@ -82,11 +90,11 @@ export async function createView3D(host,onProgress){
  const ageH={};
  function frameWorld(w,dt,night){
   const seenP=new Set();
-  for(const c of w.cr){seenP.add(c.id);const ay=c.age/3600,kind=ay<14?'child':c.sex==='f'?'woman':'man';let a=people.get(c.id);if(a&&a.kind!==kind){scene.remove(a.r.obj);people.delete(c.id);a=null}
-   a=a||actor(people,c.id,kind,X3(c.x),Z3(c.y));const base=kind==='child'?1.25:kind==='woman'?1.65:1.75,h=kind==='child'?clamp(.5+ay*.075,.5,1.4):base*(ay>60?.96:1);a.r.obj.scale.setScalar(h/base);
+  for(const c of w.cr){seenP.add(c.id);const ay=c.age/3600,kind=ay<14?'child':c.sex==='f'?'woman':'man';let a=people.get(c.id);if(a&&a.kind!==kind){scene.remove(a.r.obj);if(a.mark)scene.remove(a.mark);if(a.lab)scene.remove(a.lab);people.delete(c.id);a=null}
+   a=a||actor(people,c.id,kind,X3(c.x),Z3(c.y));const base=kind==='child'?1.25:kind==='woman'?1.65:1.75,h=kind==='child'?clamp(.5+ay*.075,.5,1.4):base*(ay>60?.96:1);const bd=c.bd||{w:1,hg:1},sc=h/base;a.r.obj.scale.set(sc*Math.pow(bd.w,.6),sc*bd.hg,sc*Math.pow(bd.w,.6));if(!a.mark)mark(a,c,kind);a.mark.position.set(a.x,height(a.x,a.z)+.05,a.z);a.lab.position.set(a.x,height(a.x,a.z)+h*bd.hg+.55,a.z);a.lab.visible=st.dist<110;
    drive(a,X3(c.x),Z3(c.y),dt,1.5,3.2);
-   if(c.asleep){a.r.obj.rotation.x=-Math.PI/2*.97;a.r.obj.position.y+=.22;a.r.play('idle',.4)}else a.r.obj.rotation.x=0;a.c=c}
-  for(const [id,a] of people)if(!seenP.has(id)){scene.remove(a.r.obj);people.delete(id)}
+   a.lie=(a.lie||0)+((c.asleep?1:0)-(a.lie||0))*Math.min(1,dt*3);if(a.lie>.02){a.r.obj.rotation.x=-Math.PI/2*.97*a.lie;a.r.obj.position.y+=.22*a.lie;if(c.asleep)a.r.play('idle',.4)}else a.r.obj.rotation.x=0;a.c=c}
+  for(const [id,a] of people)if(!seenP.has(id)){scene.remove(a.r.obj);if(a.mark)scene.remove(a.mark);if(a.lab)scene.remove(a.lab);people.delete(id)}
   const seenD=new Set();for(const d of w.animals){seenD.add(d.id);const a=actor(deer,d.id,'deer',X3(d.x),Z3(d.y));drive(a,X3(d.x),Z3(d.y),dt,2,4.2)}
   for(const [id,a] of deer)if(!seenD.has(id)){scene.remove(a.r.obj);deer.delete(id)}
   const seenF=new Set();for(const f of (w.fauna||[])){seenF.add(f.id);const kind=f.k==='fox'?'wolf':f.k;let a=actor(fauna,f.id,kind,X3(f.x),Z3(f.y));if(f.k==='fox'&&!a.sc){a.sc=1;a.r.obj.scale.setScalar(.6)}drive(a,X3(f.x),Z3(f.y),dt,1.6,4.5)}
@@ -123,7 +131,7 @@ export async function createView3D(host,onProgress){
   pickAt(px,py,w){const r=cv.getBoundingClientRect();let best=null,bd=34;const v=new THREE.Vector3();for(const [id,a] of people){v.set(a.x,height(a.x,a.z)+(a.kind==='child'?.7:1),a.z).project(cam);if(v.z>1)continue;const sx=(v.x*.5+.5)*r.width+r.left,sy=(-v.y*.5+.5)*r.height+r.top,d=Math.hypot(sx-px,sy-py);if(d<bd){bd=d;best=a.c}}return best},
   frame(w,now,info){
    if(!w)return;const dt=Math.min(.1,(now-(lastNow||now))/1000);lastNow=now;
-   if(built!==w.seed+'|'+w.water.length+'|'+(w.trees||[]).length+'|'+w.hearth.x){built=w.seed+'|'+w.water.length+'|'+(w.trees||[]).length+'|'+w.hearth.x;hx=X3(w.hearth.x);hz=Z3(w.hearth.y);water=w.water.map(p=>({x:X3(p.x),z:Z3(p.y),r:p.r,rv:p.rv,sea:p.sea}));rebuildTerrain();buildScenery(w);st.x=hx;st.z=hz;for(const m of [people,deer,wolves,fauna])for(const a of m.values())scene.remove(a.r.obj);people.clear();deer.clear();wolves.clear()}
+   if(built!==w.seed+'|'+w.water.length+'|'+(w.trees||[]).length+'|'+w.hearth.x){built=w.seed+'|'+w.water.length+'|'+(w.trees||[]).length+'|'+w.hearth.x;hx=X3(w.hearth.x);hz=Z3(w.hearth.y);water=w.water.map(p=>({x:X3(p.x),z:Z3(p.y),r:p.r,rv:p.rv,sea:p.sea}));rebuildTerrain();buildScenery(w);st.x=hx;st.z=hz;for(const m of [people,deer,wolves,fauna])for(const a of m.values()){scene.remove(a.r.obj);if(a.mark)scene.remove(a.mark);if(a.lab)scene.remove(a.lab)}people.clear();deer.clear();wolves.clear()}
    paint(w.season());const night=w.isNight()?1:0;nightA+=(night-nightA)*Math.min(1,dt*1.5);
    scene.background.copy(sky.day).lerp(sky.night,nightA);scene.fog.color.copy(scene.background);
    hemi.intensity=.9-.62*nightA;sun.intensity=1.5-1.35*nightA;sun.position.set(st.x+60,90,st.z+30);sun.target.position.set(st.x,0,st.z);
