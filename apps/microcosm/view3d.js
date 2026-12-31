@@ -153,7 +153,59 @@ export async function createView3D(host,onProgress){
  addEventListener('resize',resize);
  const sky={day:new THREE.Color(0xbcd3dc),night:new THREE.Color(0x1d2c47)};scene.background=new THREE.Color(0xbcd3dc);scene.fog=new THREE.Fog(0xbcd3dc,120,420);
  let nightA=0,lastNow=0,t0=0;
- const view={on:false,renderer,st,
+ // ---- atmosphere (0.42): sun and moon cross the sky, warm dawn and dusk, stars, clouds, rain, snow, fireflies ----
+ const skyG=new THREE.Group();scene.add(skyG);
+ const discTex=tex((x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.26,'rgba(255,255,255,1)');g.addColorStop(.33,'rgba(255,255,255,.4)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h)},128,128);
+ const mkDisc=(color,size)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:discTex,color,transparent:true,opacity:0,depthWrite:false,fog:false}));sp.scale.set(size,size,1);skyG.add(sp);return sp};
+ const sunS=mkDisc(0xffe2a0,90),moonS=mkDisc(0xdfe8ff,55);
+ const starsP=(()=>{const N=520,a=new Float32Array(N*3);for(let i=0;i<N;i++){const y=.06+Math.random()*.94,ph=Math.random()*6.283,r=430,q=Math.sqrt(1-y*y);a[i*3]=r*q*Math.cos(ph);a[i*3+1]=r*y;a[i*3+2]=r*q*Math.sin(ph)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));const m=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:2.2,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false,fog:false}));skyG.add(m);return m})();
+ const cloudTex=tex((x,w,h)=>{for(let i=0;i<8;i++){const cx=w*(.2+.6*Math.random()),cy=h*(.4+.2*Math.random()),r=h*(.2+.22*Math.random()),g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}},256,128);
+ const clouds=[];for(let i=0;i<16;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,color:0xffffff,transparent:true,opacity:.5,depthWrite:false,fog:false})),sc=70+Math.random()*70;sp.scale.set(sc*2,sc,1);sp.userData={ox:(Math.random()-.5)*700,oz:(Math.random()-.5)*700,y:80+Math.random()*45,sp:2+Math.random()*3};scene.add(sp);clouds.push(sp)}
+ const PRN=900,PSN=1200;
+ const rainG=new THREE.BufferGeometry();{const a=new Float32Array(PRN*6);for(let i=0;i<PRN;i++){const x=(Math.random()-.5)*90,y=Math.random()*38,z=(Math.random()-.5)*90;a.set([x,y,z,x-.15,y-1.1,z],i*6)}rainG.setAttribute('position',new THREE.BufferAttribute(a,3))}
+ const rain=new THREE.LineSegments(rainG,new THREE.LineBasicMaterial({color:0xb4cdf0,transparent:true,opacity:0,depthWrite:false}));rain.frustumCulled=false;scene.add(rain);
+ const snowG=new THREE.BufferGeometry();const snowA=new Float32Array(PSN*3);for(let i=0;i<PSN;i++)snowA.set([(Math.random()-.5)*90,Math.random()*38,(Math.random()-.5)*90],i*3);snowG.setAttribute('position',new THREE.BufferAttribute(snowA,3));
+ const snow=new THREE.Points(snowG,new THREE.PointsMaterial({map:dotTex,color:0xffffff,size:.45,transparent:true,opacity:0,depthWrite:false}));snow.frustumCulled=false;scene.add(snow);
+ const FFN=70,ffG=new THREE.BufferGeometry(),ffA=new Float32Array(FFN*3),ffS=[];for(let i=0;i<FFN;i++)ffS.push({x:(Math.random()-.5)*70,z:(Math.random()-.5)*70,y:.6+Math.random()*3,p:Math.random()*6.283,s:.3+Math.random()*.6});ffG.setAttribute('position',new THREE.BufferAttribute(ffA,3));
+ const fireflies=new THREE.Points(ffG,new THREE.PointsMaterial({map:dotTex,color:0xd9ff7a,size:.7,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));fireflies.frustumCulled=false;scene.add(fireflies);
+ const WARM=new THREE.Color(0xf0a070),GREY=new THREE.Color(0x8f9aa3),SUNW=new THREE.Color(0xff9a55),SUNH=new THREE.Color(0xfff0d0),MOONC=new THREE.Color(0x9db4ff),CLW=new THREE.Color(0xffffff),CLN=new THREE.Color(0x4a5878),CLG=new THREE.Color(0xb7bec4),DISCW=new THREE.Color(0xffe2a0),DISCR=new THREE.Color(0xff8c4a),tmp=new THREE.Color();
+ let wxI=0,wxOn=false,wxK='rain',wxWin=0,dayNo=-1,wxName='Clear';
+ function hash(a){a=Math.sin(a*127.1+311.7)*43758.5453;return a-Math.floor(a)}
+ const clamp01=v=>v<0?0:v>1?1:v;
+ function atmosphere(w,dt,now){
+  const dp=w.dayPhase(),sea=w.season(),ns=sea==='Winter'?.68:.73,DT=(window.Microcosm&&window.Microcosm.DAY)||1,dn=Math.floor(w.tick/DT);
+  if(dn!==dayNo){dayNo=dn;const h=hash((w.seed||1)*7.3+dn),p=sea==='Winter'?.65:sea==='Summer'?.1:.3;wxOn=h<p;wxK=sea==='Winter'?'snow':'rain';wxWin=hash((w.seed||1)*3.1+dn*1.7)*.4}
+  const target=(wxOn&&dp>wxWin&&dp<wxWin+.4)?1:0;wxI+=(target-wxI)*Math.min(1,dt*.5);
+  wxName=wxI>.25?(wxK==='snow'?'Snow':'Rain'):'Clear';
+  const isDay=dp<ns,u=isDay?dp/ns:(dp-ns)/(1-ns),elev=Math.sin(Math.PI*u),az=Math.PI*(u-.5);
+  const dirx=Math.sin(az)*.9,dirz=.45,ey=Math.max(.04,elev),L=Math.hypot(dirx,ey,dirz);
+  const warm=isDay?clamp01(1-elev/.4):0;
+  // sky colour: day -> warm at dawn/dusk -> night, greyer in bad weather
+  scene.background.copy(sky.day).lerp(WARM,warm*.45).lerp(sky.night,nightA).lerp(GREY,wxI*.55*(1-nightA*.6));scene.fog.color.copy(scene.background);
+  scene.fog.near=120-70*wxI;scene.fog.far=420-230*wxI;
+  hemi.intensity=(.9-.36*nightA)*(1-.3*wxI);
+  tmp.copy(SUNH).lerp(SUNW,warm).lerp(MOONC,nightA);sun.color.copy(tmp);
+  sun.intensity=((1.5*Math.min(1,.35+elev*1.3))*(1-nightA)+.3*nightA)*(1-.55*wxI);
+  sun.position.set(st.x+dirx/L*90,ey/L*90,st.z+dirz/L*90);sun.target.position.set(st.x,0,st.z);
+  // sky objects follow the camera target
+  skyG.position.set(st.x,0,st.z);
+  const dist=420,sx=dirx/L*dist,sy=Math.max(-20,elev*.95*dist*.6),sz=dirz/L*dist;
+  if(isDay){sunS.position.set(sx,sy,sz);sunS.material.opacity=(1-nightA)*(1-wxI*.75);sunS.material.color.copy(DISCW).lerp(DISCR,warm);moonS.material.opacity=0}
+  else{moonS.position.set(sx,sy,sz);moonS.material.opacity=nightA*(1-wxI*.75);sunS.material.opacity=0}
+  starsP.material.opacity=nightA*(1-wxI*.85);starsP.rotation.y=now*.00002;
+  // clouds drift with the wind
+  const cc=tmp.copy(CLW).lerp(CLG,wxI).lerp(CLN,nightA);
+  for(const c of clouds){const d=c.userData;d.ox+=d.sp*dt*(1+wxI);if(d.ox>350)d.ox-=700;c.position.set(st.x+d.ox,d.y,st.z+d.oz);c.material.color.copy(cc);c.material.opacity=clamp01(.32+.55*wxI+(sea==='Winter'?.1:0))*(1-.35*nightA)}
+  // rain and snow fall around the camera target
+  const S=Math.min(2.4,Math.max(.8,st.dist/45)),pr=wxK==='rain'&&wxI>.02,ps=wxK==='snow'&&wxI>.02;
+  rain.visible=pr;snow.visible=ps;
+  if(pr){rain.position.set(st.x,0,st.z);rain.scale.setScalar(S);rain.material.opacity=wxI*.55;const a=rainG.attributes.position.array;for(let i=0;i<PRN;i++){const k=i*6,d=42*dt;a[k+1]-=d;a[k+4]-=d;if(a[k+4]<0){const y=38+Math.random()*4;a[k+1]=y;a[k+4]=y-1.1}}rainG.attributes.position.needsUpdate=true}
+  if(ps){snow.position.set(st.x,0,st.z);snow.scale.setScalar(S);snow.material.opacity=wxI*.9;const a=snowA;for(let i=0;i<PSN;i++){const k=i*3;a[k+1]-=3.2*dt;a[k]+=Math.sin(now*.0008+i)*.4*dt;if(a[k+1]<0)a[k+1]=38}snowG.attributes.position.needsUpdate=true}
+  // fireflies on warm nights
+  const ffK=nightA*(sea==='Summer'?1:sea==='Winter'?0:.35)*(1-wxI);fireflies.visible=ffK>.02;
+  if(fireflies.visible){fireflies.position.set(st.x,height(st.x,st.z),st.z);fireflies.material.opacity=ffK*(.7+.3*Math.sin(now*.004));const a=ffA;for(let i=0;i<FFN;i++){const f=ffS[i];a[i*3]=f.x+Math.sin(now*.0006*f.s+f.p)*3;a[i*3+1]=f.y+Math.sin(now*.0011*f.s+f.p)*.8;a[i*3+2]=f.z+Math.cos(now*.0005*f.s+f.p)*3}ffG.attributes.position.needsUpdate=true}
+ }
+ const view={on:false,renderer,st,weather(){return wxName},
   show(v){view.on=v;cv.style.display=v?'block':'none';if(v)resize()},
   setPick(fn){onPick=fn},
   focus(c){const a=people.get(c.id);st.x=X3(c.x);st.z=Z3(c.y);if(st.dist>60)st.dist=30},
@@ -163,8 +215,7 @@ export async function createView3D(host,onProgress){
    if(!w)return;const dt=Math.min(.1,(now-(lastNow||now))/1000);lastNow=now;
    if(built!==w.seed+'|'+w.water.length+'|'+(w.trees||[]).length+'|'+w.hearth.x){built=w.seed+'|'+w.water.length+'|'+(w.trees||[]).length+'|'+w.hearth.x;hx=X3(w.hearth.x);hz=Z3(w.hearth.y);water=w.water.map(p=>({x:X3(p.x),z:Z3(p.y),r:p.r,rv:p.rv,sea:p.sea}));rebuildTerrain();buildScenery(w);st.x=hx;st.z=hz;for(const m of [people,deer,wolves,fauna])for(const a of m.values()){scene.remove(a.r.obj);if(a.mark)scene.remove(a.mark);if(a.lab)scene.remove(a.lab)}people.clear();deer.clear();wolves.clear()}
    paint(w.season());const night=w.isNight()?1:0;nightA+=(night-nightA)*Math.min(1,dt*1.5);
-   scene.background.copy(sky.day).lerp(sky.night,nightA);scene.fog.color.copy(scene.background);
-   hemi.intensity=.9-.36*nightA;sun.intensity=1.5-1.2*nightA;sun.position.set(st.x+60,90,st.z+30);sun.target.position.set(st.x,0,st.z);
+   atmosphere(w,dt,now);
    updateFire(now,dt,nightA);
    frameWorld(w,dt,nightA);frameAmbient(dt);
    for(const f of fishes){f.a+=f.sp*dt*f.dir;const x=f.cx+Math.cos(f.a)*f.rad,z=f.cz+Math.sin(f.a)*f.rad,dx=-Math.sin(f.a)*f.dir,dz=Math.cos(f.a)*f.dir;f.m.position.set(x,-.45-(f.len>.7?.35:0)+Math.sin(now*.002+f.ph)*.05,z);f.m.rotation.set(0,Math.atan2(-dz,dx),Math.sin(now*.006+f.ph)*.05)}
