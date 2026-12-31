@@ -75,7 +75,7 @@ export async function createView3D(host,onProgress){
  const ring=new THREE.Mesh(new THREE.RingGeometry(.7,.85,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.95,depthTest:false}));ring.renderOrder=5;ring.visible=false;scene.add(ring);
 
  const TRC=[0xe8683a,0x3b9ae1],TRH=['#f08a5a','#6ab8f2'],ringG=new THREE.RingGeometry(.5,.68,28).rotateX(-Math.PI/2),beltG=new THREE.TorusGeometry(.25,.045,6,18).rotateX(Math.PI/2);
- function mark(a,c,kind){const t=c.tribe===1?1:0;a.mark=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:TRC[t],transparent:true,opacity:.85,depthWrite:false}));scene.add(a.mark);
+ function mark(a,c,kind){const t=c.tribe===1?1:0;a.mark=new THREE.Object3D();
   const belt=new THREE.Mesh(beltG,new THREE.MeshLambertMaterial({color:TRC[t]}));belt.position.y=kind==='child'?.75:1.05;belt.scale.setScalar(kind==='child'?.7:1);a.r.obj.add(belt);
   const cn=document.createElement('canvas');cn.width=256;cn.height=52;const x=cn.getContext('2d');x.font='bold 30px system-ui,sans-serif';x.textAlign='center';x.lineWidth=6;x.strokeStyle='#000c';x.strokeText(c.name,128,36);x.fillStyle=TRH[t];x.fillText(c.name,128,36);
   const tx=new THREE.CanvasTexture(cn);tx.colorSpace=THREE.SRGBColorSpace;a.lab=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true,sizeAttenuation:false}));a.lab.scale.set(.115,.0234,1);a.lab.renderOrder=6;scene.add(a.lab);
@@ -93,7 +93,7 @@ export async function createView3D(host,onProgress){
   for(const c of w.cr){seenP.add(c.id);const ay=c.age/3600,kind=ay<14?'child':c.sex==='f'?'woman':'man';let a=people.get(c.id);if(a&&a.kind!==kind){scene.remove(a.r.obj);if(a.mark)scene.remove(a.mark);if(a.lab)scene.remove(a.lab);people.delete(c.id);a=null}
    a=a||actor(people,c.id,kind,X3(c.x),Z3(c.y));const base=kind==='child'?1.25:kind==='woman'?1.65:1.75,h=kind==='child'?clamp(.5+ay*.075,.5,1.4):base*(ay>60?.96:1);const bd=c.bd||{w:1,hg:1},sc=h/base;a.r.obj.scale.set(sc*Math.pow(bd.w,.6),sc*bd.hg,sc*Math.pow(bd.w,.6));if(!a.mark)mark(a,c,kind);a.mark.position.set(a.x,height(a.x,a.z)+.05,a.z);a.lab.position.set(a.x,height(a.x,a.z)+h*bd.hg+.55,a.z);a.lab.visible=st.dist<110;
    drive(a,X3(c.x),Z3(c.y),dt,1.5,3.2);
-   a.lie=(a.lie||0)+((c.asleep?1:0)-(a.lie||0))*Math.min(1,dt*3);if(a.lie>.02){a.r.obj.rotation.x=-Math.PI/2*.97*a.lie;a.r.obj.position.y+=.22*a.lie;if(c.asleep)a.r.play('idle',.4)}else a.r.obj.rotation.x=0;a.c=c}
+   if(c.asleep){if(a.sl0===undefined)a.sl0=w.tick}else a.sl0=undefined;const longSleep=c.asleep&&a.sl0!==undefined&&w.tick-a.sl0>=45;a.lie=(a.lie||0)+((longSleep?1:0)-(a.lie||0))*Math.min(1,dt*2.5);if(a.lie>.02){a.r.obj.rotation.x=-Math.PI/2*.97*a.lie;a.r.obj.position.y+=.22*a.lie;if(longSleep)a.r.play('idle',.4)}else a.r.obj.rotation.x=0;a.c=c}
   for(const [id,a] of people)if(!seenP.has(id)){scene.remove(a.r.obj);if(a.mark)scene.remove(a.mark);if(a.lab)scene.remove(a.lab);people.delete(id)}
   const seenD=new Set();for(const d of w.animals){seenD.add(d.id);const a=actor(deer,d.id,'deer',X3(d.x),Z3(d.y));drive(a,X3(d.x),Z3(d.y),dt,2,4.2)}
   for(const [id,a] of deer)if(!seenD.has(id)){scene.remove(a.r.obj);deer.delete(id)}
@@ -110,7 +110,7 @@ export async function createView3D(host,onProgress){
   (ambient.birds||[]).forEach((b,i)=>{b.obj.position.y+=0;});
  }
  // ---- camera: Age-of-Empires / Shattered Crowns style ----
- const st={x:hx,z:hz,yaw:.6,pitch:.62,dist:46};let follow=null;
+ const st={x:hx,z:hz,yaw:.6,pitch:.55,dist:24};let follow=null;
  function applyCam(){st.pitch=clamp(st.pitch,.2,1.35);st.dist=clamp(st.dist,6,320);const ty=Math.max(0,height(st.x,st.z));cam.position.set(st.x+Math.sin(st.yaw)*Math.cos(st.pitch)*st.dist,ty+Math.sin(st.pitch)*st.dist,st.z+Math.cos(st.yaw)*Math.cos(st.pitch)*st.dist);cam.lookAt(st.x,ty+1,st.z)}
  let drag=null,onPick=null;
  cv.addEventListener('contextmenu',e=>e.preventDefault());
