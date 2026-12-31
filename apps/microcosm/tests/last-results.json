@@ -6,30 +6,36 @@
   "mode": 71.64999999999807
  },
  "batch": {
-  "seeds": 6,
-  "years": 8,
-  "extinct": 0,
-  "extinctPct": 0,
-  "meanPop": 9,
-  "medianPop": 9,
-  "min": 6,
-  "max": 12,
-  "born": 0,
-  "died": 42,
+  "seeds": 40,
+  "years": 30,
+  "extinct": 40,
+  "extinctPct": 100,
+  "meanPop": 0,
+  "medianPop": 0,
+  "min": 0,
+  "max": 0,
+  "born": 70,
+  "died": 710,
   "causes": {
-   "childhood illness or accident": 6,
-   "thirst": 10,
-   "cold": 25,
-   "illness or accident": 1
+   "bear attack": 37,
+   "wolf attack": 89,
+   "infant illness": 6,
+   "cold": 411,
+   "thirst": 77,
+   "orphaned infant": 62,
+   "fight over food": 10,
+   "old age": 6,
+   "illness or accident": 11,
+   "epidemic in a crowded camp": 1
   },
-  "seconds": 12.84
+  "seconds": 45.728
  },
  "learning": {
-  "seeds": 4,
-  "years": 8,
-  "qualityLearning": 0.56,
-  "qualityNoLearning": 0.717,
-  "popLearning": 8.8,
-  "popNoLearning": 13
+  "seeds": 16,
+  "years": 20,
+  "qualityLearning": 0,
+  "qualityNoLearning": 0,
+  "popLearning": 0,
+  "popNoLearning": 0
  }
 }
