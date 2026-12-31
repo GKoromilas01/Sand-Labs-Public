@@ -19,10 +19,10 @@ export const SPEC={
  hare:{file:'hare.glb',dim:'l',size:0.55,yaw:-Math.PI/2,anim:A_ANIM,label:'Hare'},
  eagle:{file:'eagle.glb',dim:'l',size:0.85,yaw:Math.PI,anim:null,label:'Golden eagle (perched)'},
  raven:{file:'raven.glb',dim:'l',size:0.6,yaw:Math.PI,anim:null,label:'Raven (perched)'},
- oak:{file:'oak_stylized.glb',dim:'h',size:12,yaw:0,anim:null,label:'Oak'},
- conifer:{file:'conifer_stylized.glb',dim:'h',size:14,yaw:0,anim:null,label:'Conifer'},
- pine:{file:'pine.glb',dim:'h',size:15,yaw:0,anim:null,label:'Pine'},
- birch:{file:'birch.glb',dim:'h',size:9,yaw:0,anim:null,label:'Birch'}
+ oak:{file:'oak_stylized.glb',dim:'h',size:8,yaw:0,anim:null,label:'Oak'},
+ conifer:{file:'conifer_stylized.glb',dim:'h',size:9,yaw:0,anim:null,label:'Conifer'},
+ pine:{file:'pine.glb',dim:'h',size:9.5,yaw:0,anim:null,label:'Pine'},
+ birch:{file:'birch.glb',dim:'h',size:6.5,yaw:0,anim:null,label:'Birch'}
 };
 const loader=new GLTFLoader(),cache={};
 export async function loadModel(kind,base='m3d/'){
