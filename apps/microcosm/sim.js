@@ -60,7 +60,7 @@ function gradLogP(w,I,hid,mu,a,sig,g){const iv=1/sig;for(let q=0;q<NOUT;q++)_d2[
  for(let q=0;q<NOUT;q++){g[OB2+q]=_d2[q];for(let j=0;j<NHID;j++)g[OW2+q*NHID+j]=_d2[q]*hid[j]}
  for(let j=0;j<NHID;j++){g[OB1+j]=_dh[j];const b=j*NIN;for(let i=0;i<NIN;i++)g[b+i]=_dh[j]*I[i]}}
 class World{
- constructor(o){o=o||{};this.seed=(o.seed>>>0)||1;this.rs=this.seed;this.mode=o.mode==='amoebas'?'amoebas':o.mode==='families'?'families':'wild';this.learn=o.learn!=null?!!o.learn:true;this.mothers=o.mothers!=null?Math.max(2,Math.min(4,o.mothers|0)):4;this.inherit=o.inherit!=null?clamp(+o.inherit,0,.6):V('inheritNet');this.instinct=o.instinct!=null?clamp(+o.instinct,0,1):V('instinct');this.hard0=o.hardiness!=null?clamp(+o.hardiness,1,6):1;this.imit=o.imitation!=null?clamp(+o.imitation,0,2):V('imitation');
+ constructor(o){o=o||{};this.seed=(o.seed>>>0)||1;this.predN=o.pred!=null?Math.max(0,o.pred|0):V('predCount');this.bearN=o.bears!=null?Math.max(0,o.bears|0):V('bearCount');this.rs=this.seed;this.mode=o.mode==='amoebas'?'amoebas':o.mode==='families'?'families':'wild';this.learn=o.learn!=null?!!o.learn:true;this.mothers=o.mothers!=null?Math.max(2,Math.min(4,o.mothers|0)):4;this.inherit=o.inherit!=null?clamp(+o.inherit,0,.6):V('inheritNet');this.instinct=o.instinct!=null?clamp(+o.instinct,0,1):V('instinct');this.hard0=o.hardiness!=null?clamp(+o.hardiness,1,6):1;this.imit=o.imitation!=null?clamp(+o.imitation,0,2):V('imitation');
   this.reg={};this.esc=0;this.stand=0;this.sh={b:0,n:0,i:0};this.tick=0;this.preds=[];this.fauna=[];this.fallen=[];this.done=false;this.founders=o.founders||null;this.extras=o.extras||[];this.cr=[];this.nid=1;this.births=0;this.deaths=0;this.shared=0;this.log=[];this.hist=[];this.extinct=false;this.causes={};this.maxGen=1;this.meat=[];this.animals=[];this.kills=0;this.gens={};this.firsts={};
   this._g=new Float32Array(NW);if(!o.empty)this.build(clamp(o.n||V('bandStart'),6,24))}
  rnd(){let a=this.rs=(this.rs+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
@@ -92,7 +92,7 @@ class World{
   // trees and bushes are scenery (no gameplay): placed once so the world looks like a real landscape
   this.trees=[];for(let k=0,g=0;k<300&&g++<5000;){const x=this.range(40,W-40),y=this.range(40,H-40);if(hyp(x-hx,y-hy)<150)continue;if(this.water.some(w=>hyp(w.x-x,w.y-y)<w.r*1.4))continue;this.trees.push({x,y,s:.8+this.rnd()*.6,k:this.rnd()<.6?0:1});k++}
   for(let i=0;i<36;i++)this.spawnAnimal(true);
-  if(this.mode==='wild'){this.buildWild(V('founderCount'));for(let i=0;i<V('predCount');i++)this.spawnPred()}else if(this.mode==='families')this.buildFamilies();else this.buildAmoebas(n);
+  if(this.mode==='wild'){this.buildWild(V('founderCount'));for(let i=0;i<this.predN;i++)this.spawnPred()}else if(this.mode==='families')this.buildFamilies();else this.buildAmoebas(n);
   this.say(this.mode==='wild'?'Sixteen adults with no knowledge settle by the fire. Wolves roam the land.':this.mode==='families'?'Four mothers and their children settle by the fire.':'A band of '+n+' adults with no knowledge settles by the fire.')}
  buildWild(n){this._off=this.rnd()*12|0;this._used=new Set();const hx=this.hearth.x,hy=this.hearth.y;n=Math.min(n,CAST.length);
   for(let i=0;i<n;i++){const k=CAST[i],ang=this.rnd()*6.283,d=this.range(20,90),tx=k.tribe?1:-1;const c=this.person(k.sex,k.age,hx+Math.cos(ang)*d,hy+Math.sin(ang)*d,this.net(),null,null,1);c.kind=k.sex;c.cn=k.cn;c.hue=COUNTRIES[k.cn].h;c.sur=k.last;c.tribe=k.tribe;c.ci=i;c.name=k.first+' '+k.last;
@@ -107,7 +107,7 @@ class World{
   put('hare',V('hareCount'),null,null,[260,1500]);put('fox',V('foxCount'),null,null,[500,1700]);
   const bn=V('bisonHerd');if(bn>0){const a=this.rnd()*6.283,d=this.range(900,1700),cx=clamp(hx+Math.cos(a)*d,200,W-200),cy=clamp(hy+Math.sin(a)*d,200,H-200);put('bison',bn,cx,cy)}
   put('lion',V('lionCount'),null,null,[1100,1800]);
-  for(let i=0;i<V('bearCount');i++){const w=this.water.length?this.water[Math.floor(this.rnd()*this.water.length)]:null;if(!w)break;for(let g=0;g<40;g++){const a=this.rnd()*6.283,x=w.x+Math.cos(a)*w.r*1.5,y=w.y+Math.sin(a)*w.r*1.5;if(x<60||x>W-60||y<60||y>H-60||hyp(x-hx,y-hy)<500)continue;this.fauna.push({k:'bear',x,y,vx:0,vy:0,dir:this.rnd()*6.283,st:150,rest:0,tgt:null,id:this.nid++,wi:this.water.indexOf(w)});break}}}
+  for(let i=0;i<this.bearN;i++){const w=this.water.length?this.water[Math.floor(this.rnd()*this.water.length)]:null;if(!w)break;for(let g=0;g<40;g++){const a=this.rnd()*6.283,x=w.x+Math.cos(a)*w.r*1.5,y=w.y+Math.sin(a)*w.r*1.5;if(x<60||x>W-60||y<60||y>H-60||hyp(x-hx,y-hy)<500)continue;this.fauna.push({k:'bear',x,y,vx:0,vy:0,dir:this.rnd()*6.283,st:150,rest:0,tgt:null,id:this.nid++,wi:this.water.indexOf(w)});break}}}
  guardOf(c){if(c.age>=8*YEAR)return null;for(const id of [c.mom,c.dad]){const g=id&&this.byId(id);if(g&&g.age>=ADULT&&g.hp>.3&&hyp(g.x-c.x,g.y-c.y)<45)return g}return null}
  stepBears(){const t=this.tick,night=this.isNight(),hx=this.hearth.x,hy=this.hearth.y;
   for(const f of this.fauna){if(f.k!=='bear')continue;let sx=0,sy=0,sp=.3;
