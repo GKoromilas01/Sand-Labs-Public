@@ -22,7 +22,11 @@ export const SPEC={
  oak:{file:'oak_stylized.glb',dim:'h',size:8,yaw:0,anim:null,label:'Oak'},
  conifer:{file:'conifer_stylized.glb',dim:'h',size:9,yaw:0,anim:null,label:'Conifer'},
  pine:{file:'pine.glb',dim:'h',size:9.5,yaw:0,anim:null,label:'Pine'},
- birch:{file:'birch.glb',dim:'h',size:6.5,yaw:0,anim:null,label:'Birch'}
+ birch:{file:'birch.glb',dim:'h',size:6.5,yaw:0,anim:null,label:'Birch'},
+ rock:{file:'rock_moss.glb',dim:'l',size:2,yaw:0,anim:null,label:'Mossy rock'},
+ bushg:{file:'bush_green.glb',dim:'l',size:1.5,yaw:0,anim:null,label:'Steppe bush'},
+ bushb:{file:'bush_berry.glb',dim:'l',size:1.5,yaw:0,anim:null,label:'Berry bush'},
+ camp:{file:'campfire_base.glb',dim:'l',size:1.15,yaw:0,anim:null,label:'Campfire logs'}
 };
 const loader=new GLTFLoader(),cache={};
 export async function loadModel(kind,base='m3d/'){
