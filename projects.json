@@ -117,10 +117,10 @@
       "what": "Daily EUR10 paper trials, dated experiments, match forecasts and measured results. Daily selection from 03:00 GMT+2; history kept even when a day is missed.",
       "st": "dev",
       "stl": "Working prototype",
-      "version": "0.14.4",
+      "version": "0.14.5",
       "main": {
-        "t": "Pitch Lab 0.14.4",
-        "u": "apps/pitchlab/index.html?v=0.14.4&account=1&focus=1",
+        "t": "Pitch Lab 0.14.5",
+        "u": "apps/pitchlab/index.html?v=0.14.5&account=1&focus=1",
         "d": "30 Nov 2026",
         "label": "Open Pitch Lab"
       },

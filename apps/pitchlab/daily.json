@@ -39094,53 +39094,7 @@
    "notes": "Two singles. Unvalidated small-model price hypothesis ranked by estimated probability × odds − 1; probabilities are not calibrated. No verified team-news adjustment, fees, taxes or real wagers."
   }
  ],
- "sourceForecasts": [
-  {
-   "id": "2026-11-27-forest-chelsea-bbc-sutton",
-   "matchId": "2026-11-27-1",
-   "providerId": "bbc-sutton",
-   "providerName": "Chris Sutton",
-   "publisher": "BBC Sport",
-   "url": "https://www.bbc.com/sport/football/articles/c3n0l29lrr27o",
-   "publishedAt": "2026-11-26T15:01:48.725Z",
-   "capturedAt": "2026-11-27T12:09:08.316342Z",
-   "homeGoals": 2,
-   "awayGoals": 1,
-   "pick": "home",
-   "pageSha256": "075d6a1db88ca04486a9e077d90e146219db1c21cb8525ab3b984ed2a3b8bc2e",
-   "note": "Score selection transcribed from the Friday Forest–Chelsea section. Three forecasters share one publisher; not independent sources. No probability estimate supplied."
-  },
-  {
-   "id": "2026-11-27-forest-chelsea-bbc-followill",
-   "matchId": "2026-11-27-1",
-   "providerId": "bbc-followill",
-   "providerName": "Nathan Followill (guest)",
-   "publisher": "BBC Sport",
-   "url": "https://www.bbc.com/sport/football/articles/c3n0l29lrr27o",
-   "publishedAt": "2026-11-26T15:01:48.725Z",
-   "capturedAt": "2026-11-27T12:09:08.316342Z",
-   "homeGoals": 1,
-   "awayGoals": 1,
-   "pick": "draw",
-   "pageSha256": "075d6a1db88ca04486a9e077d90e146219db1c21cb8525ab3b984ed2a3b8bc2e",
-   "note": "Score selection transcribed from the Friday Forest–Chelsea section. Three forecasters share one publisher; not independent sources. No probability estimate supplied."
-  },
-  {
-   "id": "2026-11-27-forest-chelsea-bbc-article-ai",
-   "matchId": "2026-11-27-1",
-   "providerId": "bbc-article-ai",
-   "providerName": "AI prediction as labelled by BBC article",
-   "publisher": "BBC Sport",
-   "url": "https://www.bbc.com/sport/football/articles/c3n0l29lrr27o",
-   "publishedAt": "2026-11-26T15:01:48.725Z",
-   "capturedAt": "2026-11-27T12:09:08.316342Z",
-   "homeGoals": 1,
-   "awayGoals": 2,
-   "pick": "away",
-   "pageSha256": "075d6a1db88ca04486a9e077d90e146219db1c21cb8525ab3b984ed2a3b8bc2e",
-   "note": "Score selection transcribed from the Friday Forest–Chelsea section. Three forecasters share one publisher; not independent sources. No probability estimate supplied."
-  }
- ],
+ "sourceForecasts": [],
  "liveRefresh": {
   "checkedAt": "2026-12-31T07:47:59.884Z",
   "status": "success",
