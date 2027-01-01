@@ -119,8 +119,8 @@
       "stl": "Working prototype",
       "version": "0.14.5",
       "main": {
-        "t": "Pitch Lab 0.14.5",
-        "u": "apps/pitchlab/index.html?v=0.14.5&account=1&focus=1",
+        "t": "Pitch Lab 0.14.6",
+        "u": "apps/pitchlab/index.html?v=0.14.6&account=1&focus=1",
         "d": "30 Nov 2026",
         "label": "Open Pitch Lab"
       },
