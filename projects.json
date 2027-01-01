@@ -160,8 +160,8 @@
       "st": "live",
       "stl": "Playable beta",
       "main": {
-        "t": "Zoetica 0.19",
-        "u": "apps/zoetica/index.html?v=0.19&account=1&focus=1",
+        "t": "Zoetica 0.20",
+        "u": "apps/zoetica/index.html?v=0.20&account=1&focus=1",
         "d": "1 Jan 2027",
         "label": "Play Zoetica"
       },
