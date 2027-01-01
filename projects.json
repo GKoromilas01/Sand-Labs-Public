@@ -97,8 +97,8 @@
       "st": "dev",
       "stl": "Playable beta",
       "main": {
-        "t": "Pavlos 0.14",
-        "u": "apps/pavlos/index.html?v=0.14&account=1&focus=1",
+        "t": "Pavlos 0.15",
+        "u": "apps/pavlos/index.html?v=0.15&account=1&focus=1",
         "d": "1 Jan 2027",
         "label": "Play Pavlos"
       },
