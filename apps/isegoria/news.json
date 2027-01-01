@@ -1,64 +1,344 @@
 {
-  "schema": 1,
+  "schema": 2,
   "sourceUrl": "https://www.bbc.com/news",
-  "capturedAt": "2026-11-28T07:46:24.680225+00:00",
-  "scope": "Headline links captured from BBC News. Article publication times were not supplied by this homepage capture.",
+  "capturedAt": "2027-01-01T19:24:52.704Z",
+  "scope": "Headline links from BBC News topic feeds. Topics come from the feed; publication times come from the feed.",
   "stories": [
     {
-      "id": "cm5y10yydln3o",
-      "title": "Two staff killed in Israeli strike on Gaza medical clinic, MSF says",
-      "url": "https://www.bbc.com/news/articles/cm5y10yydln3o",
+      "id": "cky887z36686o",
+      "title": "New UK-funded French task force to target small boat crossings from remote spots",
+      "url": "https://www.bbc.com/news/articles/cky887z36686o",
       "source": "BBC News",
-      "publishedAt": null
+      "topic": "Politics",
+      "publishedAt": "2026-12-30T08:27:38.000Z"
     },
     {
-      "id": "c8wy5p4gdnwvo",
-      "title": "Spanish PM and rivals rally supporters in final pitch for votes",
-      "url": "https://www.bbc.com/news/articles/c8wy5p4gdnwvo",
+      "id": "cm788e8ppjjxo",
+      "title": "Reform says it would sell Channel 4 to help fund stripped back BBC",
+      "url": "https://www.bbc.com/news/articles/cm788e8ppjjxo",
       "source": "BBC News",
-      "publishedAt": null
+      "topic": "Politics",
+      "publishedAt": "2026-12-31T14:57:33.000Z"
     },
     {
-      "id": "cmx2898wq2qjo",
-      "title": "'Poison seller' Kenneth Law apologises in court to the families of his victims",
-      "url": "https://www.bbc.com/news/articles/cmx2898wq2qjo",
+      "id": "cjp33ynd3zd0o",
+      "title": "UK 'can't support' US strikes on Cuba, says Burnham",
+      "url": "https://www.bbc.com/news/articles/cjp33ynd3zd0o",
       "source": "BBC News",
-      "publishedAt": null
+      "topic": "Politics",
+      "publishedAt": "2026-12-29T15:51:58.000Z"
     },
     {
-      "id": "cq36gk151xkdo",
-      "title": "Turkish officials 'destroyed' pro-opposition TV channel, owner tells BBC",
-      "url": "https://www.bbc.com/news/articles/cq36gk151xkdo",
+      "id": "cm2dd4wnnnpko",
+      "title": "Mother of Henry Nowak's killer launches legal challenge ahead of deportation",
+      "url": "https://www.bbc.com/news/articles/cm2dd4wnnnpko",
       "source": "BBC News",
-      "publishedAt": null
+      "topic": "Politics",
+      "publishedAt": "2026-12-30T18:35:33.000Z"
     },
     {
-      "id": "cme3d4y094x7o",
-      "title": "Behind China's spectacular rise, voices who defied it say they are being drowned out",
-      "url": "https://www.bbc.com/news/articles/cme3d4y094x7o",
+      "id": "cry88nx8y7nqo",
+      "title": "Newly released government files show concerns over George Best's funeral funding",
+      "url": "https://www.bbc.com/news/articles/cry88nx8y7nqo",
       "source": "BBC News",
-      "publishedAt": null
+      "topic": "Politics",
+      "publishedAt": "2026-12-30T01:20:21.000Z"
     },
     {
-      "id": "c6zxvy9j0wpjo",
-      "title": "Catherine's emotional cancer documentary strips away the stiff upper lip",
-      "url": "https://www.bbc.com/news/articles/c6zxvy9j0wpjo",
+      "id": "cqn00l7z008zo",
+      "title": "Special educational needs reform rollout 'patchy', minister says",
+      "url": "https://www.bbc.com/news/articles/cqn00l7z008zo",
       "source": "BBC News",
-      "publishedAt": null
+      "topic": "Politics",
+      "publishedAt": "2026-12-29T03:11:34.000Z"
     },
     {
-      "id": "cvwy08g70ldko",
-      "title": "Australian wrestler Bronson Reed dies aged 38, WWE says",
-      "url": "https://www.bbc.com/news/articles/cvwy08g70ldko",
+      "id": "cmlyy8yv9z7yo",
+      "title": "Energy bills rise for millions as price cap jumps by 26%",
+      "url": "https://www.bbc.com/news/articles/cmlyy8yv9z7yo",
       "source": "BBC News",
-      "publishedAt": null
+      "topic": "Economics",
+      "publishedAt": "2027-01-01T10:43:50.000Z"
     },
     {
-      "id": "cwp9d85mlp88o",
-      "title": "Eight killed in Peruvian military helicopter crash",
-      "url": "https://www.bbc.com/news/articles/cwp9d85mlp88o",
+      "id": "cxr556j571y1o",
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "url": "https://www.bbc.com/news/articles/cxr556j571y1o",
       "source": "BBC News",
-      "publishedAt": null
+      "topic": "Economics",
+      "publishedAt": "2027-01-01T04:10:27.000Z"
+    },
+    {
+      "id": "c6kgxrvmg0m7o",
+      "title": "Why has the US banned Chinese cars?",
+      "url": "https://www.bbc.com/news/articles/c6kgxrvmg0m7o",
+      "source": "BBC News",
+      "topic": "Economics",
+      "publishedAt": "2026-12-31T15:16:36.000Z"
+    },
+    {
+      "id": "cvj66889373do",
+      "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
+      "url": "https://www.bbc.com/news/articles/cvj66889373do",
+      "source": "BBC News",
+      "topic": "Economics",
+      "publishedAt": "2026-12-31T12:06:55.000Z"
+    },
+    {
+      "id": "cr622xg3x9z9o",
+      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "url": "https://www.bbc.com/news/articles/cr622xg3x9z9o",
+      "source": "BBC News",
+      "topic": "Economics",
+      "publishedAt": "2026-12-31T07:20:23.000Z"
+    },
+    {
+      "id": "cw8rrgvepl5zo",
+      "title": "Bet365 boss gets £276m payout but profits fall",
+      "url": "https://www.bbc.com/news/articles/cw8rrgvepl5zo",
+      "source": "BBC News",
+      "topic": "Economics",
+      "publishedAt": "2026-12-31T08:11:04.000Z"
+    },
+    {
+      "id": "cm933gg8dwl2o",
+      "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+      "url": "https://www.bbc.com/news/articles/cm933gg8dwl2o",
+      "source": "BBC News",
+      "topic": "Technology",
+      "publishedAt": "2026-12-31T01:52:39.000Z"
+    },
+    {
+      "id": "cwm22x8rrjvgo",
+      "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+      "url": "https://www.bbc.com/news/articles/cwm22x8rrjvgo",
+      "source": "BBC News",
+      "topic": "Technology",
+      "publishedAt": "2026-12-30T18:02:06.000Z"
+    },
+    {
+      "id": "c6877pgrel7jo",
+      "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+      "url": "https://www.bbc.com/news/articles/c6877pgrel7jo",
+      "source": "BBC News",
+      "topic": "Technology",
+      "publishedAt": "2026-12-30T15:32:19.000Z"
+    },
+    {
+      "id": "cw3dd82971jgo",
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "url": "https://www.bbc.com/news/articles/cw3dd82971jgo",
+      "source": "BBC News",
+      "topic": "Technology",
+      "publishedAt": "2026-12-30T10:47:35.000Z"
+    },
+    {
+      "id": "cm8e00xw37lno",
+      "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
+      "url": "https://www.bbc.com/news/articles/cm8e00xw37lno",
+      "source": "BBC News",
+      "topic": "Technology",
+      "publishedAt": "2026-12-29T01:44:59.000Z"
+    },
+    {
+      "id": "c6wyy9080x2mo",
+      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+      "url": "https://www.bbc.com/news/articles/c6wyy9080x2mo",
+      "source": "BBC News",
+      "topic": "Technology",
+      "publishedAt": "2026-12-28T03:37:58.000Z"
+    },
+    {
+      "id": "cw0778394981o",
+      "title": "Kashmir avalanches kill at least 72 people",
+      "url": "https://www.bbc.com/news/articles/cw0778394981o",
+      "source": "BBC News",
+      "topic": "Environment",
+      "publishedAt": "2027-01-01T18:29:39.000Z"
+    },
+    {
+      "id": "cwlyy8dexke3o",
+      "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+      "url": "https://www.bbc.com/news/articles/cwlyy8dexke3o",
+      "source": "BBC News",
+      "topic": "Environment",
+      "publishedAt": "2027-01-01T17:44:05.000Z"
+    },
+    {
+      "id": "cmx22q790zl6o",
+      "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+      "url": "https://www.bbc.com/news/articles/cmx22q790zl6o",
+      "source": "BBC News",
+      "topic": "Environment",
+      "publishedAt": "2027-01-01T17:37:50.000Z"
+    },
+    {
+      "id": "cw622g1xkmn2o",
+      "title": "Powerful storm threatens second tornado near Los Angeles",
+      "url": "https://www.bbc.com/news/articles/cw622g1xkmn2o",
+      "source": "BBC News",
+      "topic": "Environment",
+      "publishedAt": "2027-01-01T16:37:30.000Z"
+    },
+    {
+      "id": "c9vgg7l80jjdo",
+      "title": "Storm Eric brings snow and ice warnings for parts of UK",
+      "url": "https://www.bbc.com/news/articles/c9vgg7l80jjdo",
+      "source": "BBC News",
+      "topic": "Environment",
+      "publishedAt": "2027-01-01T12:47:33.000Z"
+    },
+    {
+      "id": "cm2kkvd35dldo",
+      "title": "California's Rose Parade postponed for first time ever over relentless storm",
+      "url": "https://www.bbc.com/news/articles/cm2kkvd35dldo",
+      "source": "BBC News",
+      "topic": "Environment",
+      "publishedAt": "2027-01-01T02:43:08.000Z"
+    },
+    {
+      "id": "ckpdd4v6xzx8o",
+      "title": "Louie Pérez, co-founder of La Bamba hitmakers Los Lobos, dies at 73",
+      "url": "https://www.bbc.com/news/articles/ckpdd4v6xzx8o",
+      "source": "BBC News",
+      "topic": "Culture",
+      "publishedAt": "2027-01-01T13:48:33.000Z"
+    },
+    {
+      "id": "cxlyyqglyr4jo",
+      "title": "Poker player, pilot and part-time wrestler among new Traitors contestants",
+      "url": "https://www.bbc.com/news/articles/cxlyyqglyr4jo",
+      "source": "BBC News",
+      "topic": "Culture",
+      "publishedAt": "2027-01-01T02:07:11.000Z"
+    },
+    {
+      "id": "c86229g1n7deo",
+      "title": "Lana Del Rey reveals release date for two new albums",
+      "url": "https://www.bbc.com/news/articles/c86229g1n7deo",
+      "source": "BBC News",
+      "topic": "Culture",
+      "publishedAt": "2027-01-01T11:19:42.000Z"
+    },
+    {
+      "id": "cmqll2v049xvo",
+      "title": "The Who to return with first album in nearly eight years in 2027",
+      "url": "https://www.bbc.com/news/articles/cmqll2v049xvo",
+      "source": "BBC News",
+      "topic": "Culture",
+      "publishedAt": "2027-01-01T09:40:46.000Z"
+    },
+    {
+      "id": "cmwyynz2qyvlo",
+      "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
+      "url": "https://www.bbc.com/news/articles/cmwyynz2qyvlo",
+      "source": "BBC News",
+      "topic": "Culture",
+      "publishedAt": "2027-01-01T01:08:55.000Z"
+    },
+    {
+      "id": "cj3vv9nvnk5go",
+      "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+      "url": "https://www.bbc.com/news/articles/cj3vv9nvnk5go",
+      "source": "BBC News",
+      "topic": "Culture",
+      "publishedAt": "2026-12-31T17:09:13.000Z"
+    },
+    {
+      "id": "cq23jm3lde5vo",
+      "title": "Why your hangover might feel especially bad - and food swaps to try today",
+      "url": "https://www.bbc.com/news/articles/cq23jm3lde5vo",
+      "source": "BBC News",
+      "topic": "Society",
+      "publishedAt": "2027-01-01T01:43:13.000Z"
+    },
+    {
+      "id": "cvy0ee88rwpxo",
+      "title": "Lifelong smoking ban for under-18s starts in UK",
+      "url": "https://www.bbc.com/news/articles/cvy0ee88rwpxo",
+      "source": "BBC News",
+      "topic": "Society",
+      "publishedAt": "2027-01-01T00:03:29.000Z"
+    },
+    {
+      "id": "cqx220kzwj7ro",
+      "title": "New year flu surge possible after Christmas meet-ups, despite fall in cases",
+      "url": "https://www.bbc.com/news/articles/cqx220kzwj7ro",
+      "source": "BBC News",
+      "topic": "Society",
+      "publishedAt": "2026-12-31T10:50:55.000Z"
+    },
+    {
+      "id": "c6kgg9vv94jgo",
+      "title": "Be vigilant for end-of-year heart attack spike, NHS warns",
+      "url": "https://www.bbc.com/news/articles/c6kgg9vv94jgo",
+      "source": "BBC News",
+      "topic": "Society",
+      "publishedAt": "2026-12-29T03:21:17.000Z"
+    },
+    {
+      "id": "cjx2rrpgpxgro",
+      "title": "Surprise sisters to epic journeys - five remarkable stories we heard this year",
+      "url": "https://www.bbc.com/news/articles/cjx2rrpgpxgro",
+      "source": "BBC News",
+      "topic": "Society",
+      "publishedAt": "2026-12-28T10:02:37.000Z"
+    },
+    {
+      "id": "ckgee7gjp3j9o",
+      "title": "Alcohol-related liver disease surges in over-60s in England, requiring more hospital care",
+      "url": "https://www.bbc.com/news/articles/ckgee7gjp3j9o",
+      "source": "BBC News",
+      "topic": "Society",
+      "publishedAt": "2026-12-28T09:09:15.000Z"
+    },
+    {
+      "id": "c94ggked2rzjo",
+      "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+      "url": "https://www.bbc.com/news/articles/c94ggked2rzjo",
+      "source": "BBC News",
+      "topic": "General",
+      "publishedAt": "2027-01-01T18:18:02.000Z"
+    },
+    {
+      "id": "cmzxx0gyj8k0o",
+      "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+      "url": "https://www.bbc.com/news/articles/cmzxx0gyj8k0o",
+      "source": "BBC News",
+      "topic": "General",
+      "publishedAt": "2027-01-01T16:22:45.000Z"
+    },
+    {
+      "id": "cmy44k8v3pk1o",
+      "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
+      "url": "https://www.bbc.com/news/articles/cmy44k8v3pk1o",
+      "source": "BBC News",
+      "topic": "General",
+      "publishedAt": "2027-01-01T15:21:46.000Z"
+    },
+    {
+      "id": "cv4gg681zw37o",
+      "title": "Staff temporarily pulled out of UK embassy in Iran, says Foreign Office",
+      "url": "https://www.bbc.com/news/articles/cv4gg681zw37o",
+      "source": "BBC News",
+      "topic": "General",
+      "publishedAt": "2027-01-01T19:10:11.000Z"
+    },
+    {
+      "id": "crgjj845g0ewo",
+      "title": "In pictures: World rings in new year with spectacular celebrations",
+      "url": "https://www.bbc.com/news/articles/crgjj845g0ewo",
+      "source": "BBC News",
+      "topic": "General",
+      "publishedAt": "2027-01-01T11:47:07.000Z"
+    },
+    {
+      "id": "ck3008qlzrg3o",
+      "title": "Truck explosion in New York City injures eight people",
+      "url": "https://www.bbc.com/news/articles/ck3008qlzrg3o",
+      "source": "BBC News",
+      "topic": "General",
+      "publishedAt": "2027-01-01T19:12:43.000Z"
     }
   ]
 }
