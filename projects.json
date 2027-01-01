@@ -97,8 +97,8 @@
       "st": "dev",
       "stl": "Playable beta",
       "main": {
-        "t": "Pavlos 0.12",
-        "u": "apps/pavlos/index.html?v=0.12&account=1&focus=1",
+        "t": "Pavlos 0.13",
+        "u": "apps/pavlos/index.html?v=0.13&account=1&focus=1",
         "d": "25 Dec 2026",
         "label": "Play Pavlos"
       },
@@ -160,8 +160,8 @@
       "st": "live",
       "stl": "Playable beta",
       "main": {
-        "t": "Zoetica 0.18",
-        "u": "apps/zoetica/index.html?v=0.18&account=1&focus=1",
+        "t": "Zoetica 0.19",
+        "u": "apps/zoetica/index.html?v=0.19&account=1&focus=1",
         "d": "25 Dec 2026",
         "label": "Play Zoetica"
       },
