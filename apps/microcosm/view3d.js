@@ -219,7 +219,7 @@ export async function createView3D(host,onProgress){
    updateFire(now,dt,nightA);
    frameWorld(w,dt,nightA);frameAmbient(dt);
    for(const f of fishes){f.a+=f.sp*dt*f.dir;const x=f.cx+Math.cos(f.a)*f.rad,z=f.cz+Math.sin(f.a)*f.rad,dx=-Math.sin(f.a)*f.dir,dz=Math.cos(f.a)*f.dir;f.m.position.set(x,-.45-(f.len>.7?.35:0)+Math.sin(now*.002+f.ph)*.05,z);f.m.rotation.set(0,Math.atan2(-dz,dx),Math.sin(now*.006+f.ph)*.05)}
-   const sel=info&&info.sel;if(sel&&people.get(sel.id)){const a=people.get(sel.id);ring.visible=true;ring.position.set(a.x,height(a.x,a.z)+.08,a.z);if(info.follow){st.x+=(a.x-st.x)*.08;st.z+=(a.z-st.z)*.08;if(st.dist>40)st.dist=28}}else ring.visible=false;
+   const sel=info&&info.sel;if(sel&&people.get(sel.id)){const a=people.get(sel.id);ring.visible=true;ring.position.set(a.x,height(a.x,a.z)+.08,a.z);if(info.follow){const fk=Math.min(1,.08*Math.max(1,(info.speed||1)*3));st.x+=(a.x-st.x)*fk;st.z+=(a.z-st.z)*fk;if(st.dist>40)st.dist=28}}else ring.visible=false;
    applyCam();renderer.render(scene,cam)}};
  return view;
 }
