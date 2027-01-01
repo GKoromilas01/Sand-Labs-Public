@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "version": "0.7",
- "updatedAt": "2026-12-31T07:47:59.884Z",
+ "updatedAt": "2027-01-01T07:58:48.702Z",
  "timezone": "Europe/Athens",
  "notice": "On-demand data: refresh occurs only while this app is opened or when you press Refresh. Saved on this device; the shared published record and private SQLite are separate. No scheduled collection, AI news interpretation or real betting. Eligible pre-match headlines are screened for team-news uncertainty; probabilities are not adjusted by keyword matches.",
  "entries": [
@@ -38191,6 +38191,223 @@
    "outcome": "away",
    "resultSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261230",
    "resultCheckedAt": "2026-12-31T07:47:59.884Z"
+  },
+  {
+   "id": "espn-eng.1-401879182",
+   "providerEventId": "401879182",
+   "day": "2027-01-01",
+   "league": "Premier League",
+   "home": "Leeds United",
+   "away": "Everton",
+   "kickoff": "2027-01-01T20:00Z",
+   "recordedAt": "2027-01-01T07:58:48.702Z",
+   "fixtureConfirmed": true,
+   "fixtureSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879182",
+   "homeP": 0.4265756860207189,
+   "drawP": 0.28,
+   "awayP": 0.2934243139792811,
+   "model": "Elo65-draw28-v1; initial1500 ratings for both teams",
+   "settled": false,
+   "researchStatus": "On-demand source facts; no human selection or verified injury/lineup news.",
+   "researchSources": [
+    {
+     "title": "ESPN fixture, standings and recent scores",
+     "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879182",
+     "checkedAt": "2027-01-01T07:58:48.702Z"
+    }
+   ],
+   "research": {
+    "checkedAt": "2027-01-01T07:58:48.702Z",
+    "teams": [
+     {
+      "side": "home",
+      "name": "Leeds United",
+      "teamId": "357",
+      "table": {
+       "gamesPlayed": 18,
+       "losses": 4,
+       "pointDifferential": 13,
+       "points": 30,
+       "ties": 6,
+       "wins": 8,
+       "rank": 5
+      },
+      "recentMatches": [
+       {
+        "date": "2026-12-05T15:00Z",
+        "opponent": "Ipswich Town",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "357",
+        "awayTeamId": "373",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-12-12T15:00Z",
+        "opponent": "Liverpool",
+        "homeGoals": "0",
+        "awayGoals": "0",
+        "homeTeamId": "364",
+        "awayTeamId": "357",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-12-19T15:00Z",
+        "opponent": "Fulham",
+        "homeGoals": "3",
+        "awayGoals": "0",
+        "homeTeamId": "357",
+        "awayTeamId": "370",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-12-26T12:30Z",
+        "opponent": "Aston Villa",
+        "homeGoals": "2",
+        "awayGoals": "0",
+        "homeTeamId": "362",
+        "awayTeamId": "357",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-12-29T19:30Z",
+        "opponent": "Hull City",
+        "homeGoals": "0",
+        "awayGoals": "5",
+        "homeTeamId": "306",
+        "awayTeamId": "357",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     },
+     {
+      "side": "away",
+      "name": "Everton",
+      "teamId": "368",
+      "table": {
+       "gamesPlayed": 18,
+       "losses": 7,
+       "pointDifferential": -7,
+       "points": 19,
+       "ties": 7,
+       "wins": 4,
+       "rank": 14
+      },
+      "recentMatches": [
+       {
+        "date": "2026-12-13T14:00Z",
+        "opponent": "Brighton & Hove Albion",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "331",
+        "awayTeamId": "368",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-12-17T20:00Z",
+        "opponent": "Fleetwood Town",
+        "homeGoals": "0",
+        "awayGoals": "4",
+        "homeTeamId": "3891",
+        "awayTeamId": "368",
+        "competition": "2026-27 English Carabao Cup"
+       },
+       {
+        "date": "2026-12-20T14:00Z",
+        "opponent": "Nottingham Forest",
+        "homeGoals": "2",
+        "awayGoals": "1",
+        "homeTeamId": "393",
+        "awayTeamId": "368",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-12-26T15:00Z",
+        "opponent": "Sunderland",
+        "homeGoals": "0",
+        "awayGoals": "2",
+        "homeTeamId": "368",
+        "awayTeamId": "366",
+        "competition": "2026-27 English Premier League"
+       },
+       {
+        "date": "2026-12-29T20:15Z",
+        "opponent": "Manchester City",
+        "homeGoals": "0",
+        "awayGoals": "0",
+        "homeTeamId": "368",
+        "awayTeamId": "382",
+        "competition": "2026-27 English Premier League"
+       }
+      ]
+     }
+    ],
+    "limitations": [
+     "Single main provider.",
+     "Small league-only samples, generic priors, no calibration or verified absences."
+    ],
+    "newsCheck": "This refresh retrieves source statistics, not narrative news or a human opinion."
+   },
+   "newsAssessment": {
+    "checkedAt": "2027-01-01T07:58:48.702Z",
+    "articles": [
+     {
+      "headline": "Everton hope to have new owners in place before 2027/28 season - reports",
+      "description": "Everton hope to have new owners before next season as current incumbent The Friedkin Group has been encouraged by the quality and interest of prospective candidates.",
+      "published": "2026-12-31T22:07:15Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50931535/everton-premier-league-ownership-takeover",
+      "caution": false
+     },
+     {
+      "headline": "Daniel Farke signs new contract at high-flying Leeds United",
+      "description": "Leeds United manager Daniel Farke has signed a new contract until the summer of 2029.",
+      "published": "2026-12-31T14:11:10Z",
+      "url": "https://www.espn.com/soccer/story/_/id/50929049/daniel-farke-new-contract-leeds-united",
+      "caution": false
+     }
+    ],
+    "caution": false,
+    "probabilitiesAdjusted": false,
+    "method": "Pre-kickoff team-name and availability-keyword screening; not AI interpretation or verified player availability.",
+    "predictionUse": "No eligible availability warning found; absence of a warning does not confirm full availability."
+   },
+   "marketSnapshots": [
+    {
+     "observedAt": "2027-01-01T07:58:48.652Z",
+     "provider": "DraftKings",
+     "homeOdds": 1.8333333333333335,
+     "drawOdds": 3.45,
+     "awayOdds": 4.7,
+     "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879182",
+     "providerUpdatedAt": null,
+     "note": "Observed snapshot only; no executable or closing-price claim."
+    }
+   ],
+   "algorithmForecast": {
+    "homeP": 0.5555427261985515,
+    "drawP": 0.24565956207134965,
+    "awayP": 0.19879771173009889,
+    "mostLikelyScore": "1–0",
+    "scoreP": 0.13303558470994828,
+    "homeLambda": 1.641,
+    "awayLambda": 0.8714444444444445,
+    "method": "Poisson recent-league goals v1; prior5 games at1.3 goals; home1.08/away0.92; not fitted",
+    "inputs": {
+     "home": {
+      "games": 5,
+      "goalsFor": 10,
+      "goalsAgainst": 3
+     },
+     "away": {
+      "games": 4,
+      "goalsFor": 2,
+      "goalsAgainst": 6
+     }
+    },
+    "recordedAt": "2027-01-01T07:58:48.702Z",
+    "pick": "home",
+    "limitations": "Small league-only sample; unfitted priors; no opponent adjustment or verified absences."
+   }
   }
  ],
  "paperTicket": {
@@ -38232,9 +38449,9 @@
   "enabled": true,
   "mode": "GitHub Actions, plain program, no AI",
   "selectTime": "first run after 03:00 Europe/Athens",
-  "lastRunAt": "2026-12-31T07:47:59.884Z",
+  "lastRunAt": "2027-01-01T07:58:48.702Z",
   "lastPhase": "select",
-  "lastSelectDay": "2026-12-31",
+  "lastSelectDay": "2027-01-01",
   "note": "At the first run after 03:00 Athens time each day the matches covered that day are selected, predictions are frozen and the daily paper ticket is recorded. Other runs only check finished results."
  },
  "paperExperiments": [
@@ -39096,7 +39313,7 @@
  ],
  "sourceForecasts": [],
  "liveRefresh": {
-  "checkedAt": "2026-12-31T07:47:59.884Z",
+  "checkedAt": "2027-01-01T07:58:48.702Z",
   "status": "success",
   "errors": [],
   "storage": "this device",
@@ -39104,7 +39321,7 @@
   "mode": "on-open/manual only"
  },
  "paperDayStatus": {
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "status": "waiting",
   "reason": "EUR10 remains unallocated: two eligible upcoming fixtures with fresh prices and positive unvalidated model hypotheses are required.",
   "budget": 10
