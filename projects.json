@@ -13,15 +13,15 @@
       "st": "dev",
       "stl": "Working prototype",
       "main": {
-        "t": "Agora 0.6",
-        "u": "apps/isegoria/index.html?v=0.6&account=1&focus=1",
+        "t": "Agora 0.7",
+        "u": "apps/isegoria/index.html?v=0.7&account=1&focus=1",
         "d": "28 Nov 2026",
         "label": "Open Agora"
       },
       "more": [],
       "next": "Read the current headline snapshot, save articles and build your private discussion notebook.",
       "handoff": "https://github.com/GKoromilas01/Sand-Labs-Applications/blob/main/docs/projects/dd.md",
-      "version": "0.6",
+      "version": "0.7",
       "category": "community"
     },
     {
