@@ -1,344 +1,753 @@
 {
-  "schema": 2,
-  "sourceUrl": "https://www.bbc.com/news",
-  "capturedAt": "2027-01-01T19:24:52.704Z",
-  "scope": "Headline links from BBC News topic feeds. Topics come from the feed; publication times come from the feed.",
-  "stories": [
-    {
-      "id": "cky887z36686o",
-      "title": "New UK-funded French task force to target small boat crossings from remote spots",
-      "url": "https://www.bbc.com/news/articles/cky887z36686o",
-      "source": "BBC News",
-      "topic": "Politics",
-      "publishedAt": "2026-12-30T08:27:38.000Z"
-    },
-    {
-      "id": "cm788e8ppjjxo",
-      "title": "Reform says it would sell Channel 4 to help fund stripped back BBC",
-      "url": "https://www.bbc.com/news/articles/cm788e8ppjjxo",
-      "source": "BBC News",
-      "topic": "Politics",
-      "publishedAt": "2026-12-31T14:57:33.000Z"
-    },
-    {
-      "id": "cjp33ynd3zd0o",
-      "title": "UK 'can't support' US strikes on Cuba, says Burnham",
-      "url": "https://www.bbc.com/news/articles/cjp33ynd3zd0o",
-      "source": "BBC News",
-      "topic": "Politics",
-      "publishedAt": "2026-12-29T15:51:58.000Z"
-    },
-    {
-      "id": "cm2dd4wnnnpko",
-      "title": "Mother of Henry Nowak's killer launches legal challenge ahead of deportation",
-      "url": "https://www.bbc.com/news/articles/cm2dd4wnnnpko",
-      "source": "BBC News",
-      "topic": "Politics",
-      "publishedAt": "2026-12-30T18:35:33.000Z"
-    },
-    {
-      "id": "cry88nx8y7nqo",
-      "title": "Newly released government files show concerns over George Best's funeral funding",
-      "url": "https://www.bbc.com/news/articles/cry88nx8y7nqo",
-      "source": "BBC News",
-      "topic": "Politics",
-      "publishedAt": "2026-12-30T01:20:21.000Z"
-    },
-    {
-      "id": "cqn00l7z008zo",
-      "title": "Special educational needs reform rollout 'patchy', minister says",
-      "url": "https://www.bbc.com/news/articles/cqn00l7z008zo",
-      "source": "BBC News",
-      "topic": "Politics",
-      "publishedAt": "2026-12-29T03:11:34.000Z"
-    },
-    {
-      "id": "cmlyy8yv9z7yo",
-      "title": "Energy bills rise for millions as price cap jumps by 26%",
-      "url": "https://www.bbc.com/news/articles/cmlyy8yv9z7yo",
-      "source": "BBC News",
-      "topic": "Economics",
-      "publishedAt": "2027-01-01T10:43:50.000Z"
-    },
-    {
-      "id": "cxr556j571y1o",
-      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
-      "url": "https://www.bbc.com/news/articles/cxr556j571y1o",
-      "source": "BBC News",
-      "topic": "Economics",
-      "publishedAt": "2027-01-01T04:10:27.000Z"
-    },
-    {
-      "id": "c6kgxrvmg0m7o",
-      "title": "Why has the US banned Chinese cars?",
-      "url": "https://www.bbc.com/news/articles/c6kgxrvmg0m7o",
-      "source": "BBC News",
-      "topic": "Economics",
-      "publishedAt": "2026-12-31T15:16:36.000Z"
-    },
-    {
-      "id": "cvj66889373do",
-      "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
-      "url": "https://www.bbc.com/news/articles/cvj66889373do",
-      "source": "BBC News",
-      "topic": "Economics",
-      "publishedAt": "2026-12-31T12:06:55.000Z"
-    },
-    {
-      "id": "cr622xg3x9z9o",
-      "title": "Trump signs legislation to ban Chinese cars from US market",
-      "url": "https://www.bbc.com/news/articles/cr622xg3x9z9o",
-      "source": "BBC News",
-      "topic": "Economics",
-      "publishedAt": "2026-12-31T07:20:23.000Z"
-    },
-    {
-      "id": "cw8rrgvepl5zo",
-      "title": "Bet365 boss gets £276m payout but profits fall",
-      "url": "https://www.bbc.com/news/articles/cw8rrgvepl5zo",
-      "source": "BBC News",
-      "topic": "Economics",
-      "publishedAt": "2026-12-31T08:11:04.000Z"
-    },
-    {
-      "id": "cm933gg8dwl2o",
-      "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
-      "url": "https://www.bbc.com/news/articles/cm933gg8dwl2o",
-      "source": "BBC News",
-      "topic": "Technology",
-      "publishedAt": "2026-12-31T01:52:39.000Z"
-    },
-    {
-      "id": "cwm22x8rrjvgo",
-      "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
-      "url": "https://www.bbc.com/news/articles/cwm22x8rrjvgo",
-      "source": "BBC News",
-      "topic": "Technology",
-      "publishedAt": "2026-12-30T18:02:06.000Z"
-    },
-    {
-      "id": "c6877pgrel7jo",
-      "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
-      "url": "https://www.bbc.com/news/articles/c6877pgrel7jo",
-      "source": "BBC News",
-      "topic": "Technology",
-      "publishedAt": "2026-12-30T15:32:19.000Z"
-    },
-    {
-      "id": "cw3dd82971jgo",
-      "title": "Google says cutting-edge AI code stolen in Christmas hack",
-      "url": "https://www.bbc.com/news/articles/cw3dd82971jgo",
-      "source": "BBC News",
-      "topic": "Technology",
-      "publishedAt": "2026-12-30T10:47:35.000Z"
-    },
-    {
-      "id": "cm8e00xw37lno",
-      "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
-      "url": "https://www.bbc.com/news/articles/cm8e00xw37lno",
-      "source": "BBC News",
-      "topic": "Technology",
-      "publishedAt": "2026-12-29T01:44:59.000Z"
-    },
-    {
-      "id": "c6wyy9080x2mo",
-      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-      "url": "https://www.bbc.com/news/articles/c6wyy9080x2mo",
-      "source": "BBC News",
-      "topic": "Technology",
-      "publishedAt": "2026-12-28T03:37:58.000Z"
-    },
-    {
-      "id": "cw0778394981o",
-      "title": "Kashmir avalanches kill at least 72 people",
-      "url": "https://www.bbc.com/news/articles/cw0778394981o",
-      "source": "BBC News",
-      "topic": "Environment",
-      "publishedAt": "2027-01-01T18:29:39.000Z"
-    },
-    {
-      "id": "cwlyy8dexke3o",
-      "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
-      "url": "https://www.bbc.com/news/articles/cwlyy8dexke3o",
-      "source": "BBC News",
-      "topic": "Environment",
-      "publishedAt": "2027-01-01T17:44:05.000Z"
-    },
-    {
-      "id": "cmx22q790zl6o",
-      "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
-      "url": "https://www.bbc.com/news/articles/cmx22q790zl6o",
-      "source": "BBC News",
-      "topic": "Environment",
-      "publishedAt": "2027-01-01T17:37:50.000Z"
-    },
-    {
-      "id": "cw622g1xkmn2o",
-      "title": "Powerful storm threatens second tornado near Los Angeles",
-      "url": "https://www.bbc.com/news/articles/cw622g1xkmn2o",
-      "source": "BBC News",
-      "topic": "Environment",
-      "publishedAt": "2027-01-01T16:37:30.000Z"
-    },
-    {
-      "id": "c9vgg7l80jjdo",
-      "title": "Storm Eric brings snow and ice warnings for parts of UK",
-      "url": "https://www.bbc.com/news/articles/c9vgg7l80jjdo",
-      "source": "BBC News",
-      "topic": "Environment",
-      "publishedAt": "2027-01-01T12:47:33.000Z"
-    },
-    {
-      "id": "cm2kkvd35dldo",
-      "title": "California's Rose Parade postponed for first time ever over relentless storm",
-      "url": "https://www.bbc.com/news/articles/cm2kkvd35dldo",
-      "source": "BBC News",
-      "topic": "Environment",
-      "publishedAt": "2027-01-01T02:43:08.000Z"
-    },
-    {
-      "id": "ckpdd4v6xzx8o",
-      "title": "Louie Pérez, co-founder of La Bamba hitmakers Los Lobos, dies at 73",
-      "url": "https://www.bbc.com/news/articles/ckpdd4v6xzx8o",
-      "source": "BBC News",
-      "topic": "Culture",
-      "publishedAt": "2027-01-01T13:48:33.000Z"
-    },
-    {
-      "id": "cxlyyqglyr4jo",
-      "title": "Poker player, pilot and part-time wrestler among new Traitors contestants",
-      "url": "https://www.bbc.com/news/articles/cxlyyqglyr4jo",
-      "source": "BBC News",
-      "topic": "Culture",
-      "publishedAt": "2027-01-01T02:07:11.000Z"
-    },
-    {
-      "id": "c86229g1n7deo",
-      "title": "Lana Del Rey reveals release date for two new albums",
-      "url": "https://www.bbc.com/news/articles/c86229g1n7deo",
-      "source": "BBC News",
-      "topic": "Culture",
-      "publishedAt": "2027-01-01T11:19:42.000Z"
-    },
-    {
-      "id": "cmqll2v049xvo",
-      "title": "The Who to return with first album in nearly eight years in 2027",
-      "url": "https://www.bbc.com/news/articles/cmqll2v049xvo",
-      "source": "BBC News",
-      "topic": "Culture",
-      "publishedAt": "2027-01-01T09:40:46.000Z"
-    },
-    {
-      "id": "cmwyynz2qyvlo",
-      "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
-      "url": "https://www.bbc.com/news/articles/cmwyynz2qyvlo",
-      "source": "BBC News",
-      "topic": "Culture",
-      "publishedAt": "2027-01-01T01:08:55.000Z"
-    },
-    {
-      "id": "cj3vv9nvnk5go",
-      "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
-      "url": "https://www.bbc.com/news/articles/cj3vv9nvnk5go",
-      "source": "BBC News",
-      "topic": "Culture",
-      "publishedAt": "2026-12-31T17:09:13.000Z"
-    },
-    {
-      "id": "cq23jm3lde5vo",
-      "title": "Why your hangover might feel especially bad - and food swaps to try today",
-      "url": "https://www.bbc.com/news/articles/cq23jm3lde5vo",
-      "source": "BBC News",
-      "topic": "Society",
-      "publishedAt": "2027-01-01T01:43:13.000Z"
-    },
-    {
-      "id": "cvy0ee88rwpxo",
-      "title": "Lifelong smoking ban for under-18s starts in UK",
-      "url": "https://www.bbc.com/news/articles/cvy0ee88rwpxo",
-      "source": "BBC News",
-      "topic": "Society",
-      "publishedAt": "2027-01-01T00:03:29.000Z"
-    },
-    {
-      "id": "cqx220kzwj7ro",
-      "title": "New year flu surge possible after Christmas meet-ups, despite fall in cases",
-      "url": "https://www.bbc.com/news/articles/cqx220kzwj7ro",
-      "source": "BBC News",
-      "topic": "Society",
-      "publishedAt": "2026-12-31T10:50:55.000Z"
-    },
-    {
-      "id": "c6kgg9vv94jgo",
-      "title": "Be vigilant for end-of-year heart attack spike, NHS warns",
-      "url": "https://www.bbc.com/news/articles/c6kgg9vv94jgo",
-      "source": "BBC News",
-      "topic": "Society",
-      "publishedAt": "2026-12-29T03:21:17.000Z"
-    },
-    {
-      "id": "cjx2rrpgpxgro",
-      "title": "Surprise sisters to epic journeys - five remarkable stories we heard this year",
-      "url": "https://www.bbc.com/news/articles/cjx2rrpgpxgro",
-      "source": "BBC News",
-      "topic": "Society",
-      "publishedAt": "2026-12-28T10:02:37.000Z"
-    },
-    {
-      "id": "ckgee7gjp3j9o",
-      "title": "Alcohol-related liver disease surges in over-60s in England, requiring more hospital care",
-      "url": "https://www.bbc.com/news/articles/ckgee7gjp3j9o",
-      "source": "BBC News",
-      "topic": "Society",
-      "publishedAt": "2026-12-28T09:09:15.000Z"
-    },
-    {
-      "id": "c94ggked2rzjo",
-      "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
-      "url": "https://www.bbc.com/news/articles/c94ggked2rzjo",
-      "source": "BBC News",
-      "topic": "General",
-      "publishedAt": "2027-01-01T18:18:02.000Z"
-    },
-    {
-      "id": "cmzxx0gyj8k0o",
-      "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
-      "url": "https://www.bbc.com/news/articles/cmzxx0gyj8k0o",
-      "source": "BBC News",
-      "topic": "General",
-      "publishedAt": "2027-01-01T16:22:45.000Z"
-    },
-    {
-      "id": "cmy44k8v3pk1o",
-      "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
-      "url": "https://www.bbc.com/news/articles/cmy44k8v3pk1o",
-      "source": "BBC News",
-      "topic": "General",
-      "publishedAt": "2027-01-01T15:21:46.000Z"
-    },
-    {
-      "id": "cv4gg681zw37o",
-      "title": "Staff temporarily pulled out of UK embassy in Iran, says Foreign Office",
-      "url": "https://www.bbc.com/news/articles/cv4gg681zw37o",
-      "source": "BBC News",
-      "topic": "General",
-      "publishedAt": "2027-01-01T19:10:11.000Z"
-    },
-    {
-      "id": "crgjj845g0ewo",
-      "title": "In pictures: World rings in new year with spectacular celebrations",
-      "url": "https://www.bbc.com/news/articles/crgjj845g0ewo",
-      "source": "BBC News",
-      "topic": "General",
-      "publishedAt": "2027-01-01T11:47:07.000Z"
-    },
-    {
-      "id": "ck3008qlzrg3o",
-      "title": "Truck explosion in New York City injures eight people",
-      "url": "https://www.bbc.com/news/articles/ck3008qlzrg3o",
-      "source": "BBC News",
-      "topic": "General",
-      "publishedAt": "2027-01-01T19:12:43.000Z"
-    }
-  ]
+ "schema": 3,
+ "sourceUrl": "https://www.bbc.com/news",
+ "capturedAt": "2027-01-01T19:32:38.420Z",
+ "scope": "Headline links from several news outlets with different editorial lines. Topic comes from the feed; times come from the feed. Open the original article for context.",
+ "feedReport": {
+  "BBC News / Politics": 4,
+  "BBC News / Economics": 4,
+  "BBC News / Technology": 3,
+  "BBC News / Environment": 3,
+  "BBC News / Culture": 3,
+  "BBC News / Society": 2,
+  "BBC News / General": 4,
+  "The Guardian / Politics": "failed: HTTP 403",
+  "The Guardian / Economics": 3,
+  "The Guardian / Technology": 3,
+  "The Guardian / Environment": 3,
+  "The Guardian / Culture": 3,
+  "The Guardian / Society": 3,
+  "The Guardian / General": 3,
+  "NPR / Politics": 3,
+  "NPR / Economics": 3,
+  "NPR / Technology": 3,
+  "NPR / Culture": 3,
+  "NPR / Society": 3,
+  "NPR / General": 3,
+  "Al Jazeera / General": 3,
+  "Fox News / Politics": 3,
+  "Fox News / Economics": "failed: HTTP 400",
+  "Fox News / Technology": 3,
+  "National Review / Politics": 3,
+  "WIRED / Technology": 3,
+  "Ars Technica / Technology": 3,
+  "WIRED / Environment": 3,
+  "Efsyn / Politics": 3,
+  "Protothema / General": 3,
+  "Kathimerini / General": "failed: HTTP 404"
+ },
+ "stories": [
+  {
+   "id": "c9vgg7l80jjdo",
+   "title": "Storm Eric brings snow and ice warnings for parts of UK",
+   "url": "https://www.bbc.com/news/articles/c9vgg7l80jjdo",
+   "source": "BBC News",
+   "topic": "Environment",
+   "publishedAt": "2027-01-01T19:31:21.000Z"
+  },
+  {
+   "id": "50b610216ab27a39",
+   "title": "Jerusalem Daily: Israeli army vehicle tries to run over journalists",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/jerusalem-daily-israeli-army-vehicle-tries-to-run-over-journalists",
+   "source": "Al Jazeera",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:23:44.000Z"
+  },
+  {
+   "id": "96e555b6fe9f5065",
+   "title": "Σακίλ Ο’ Νιλ: «Έχω ακούσει τις φήμες πως ο Γιόκιτς θα πάει στο Λος Άντζελες»",
+   "url": "https://www.protothema.gr/sports/article/1936120/sakil-o-nil-eho-akousei-tis-fimes-pos-o-giokits-tha-paei-sto-los-adzeles/",
+   "source": "Protothema",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:22:36.000Z"
+  },
+  {
+   "id": "26be0fcdc1d32d60",
+   "title": "Καναδάς: Έκλεισε προσωρινά πιτσαρία μετά από φωτογραφίες εργαζομένου ξυπόλυτου πάνω σε πάγκο κουζίνας",
+   "url": "https://www.protothema.gr/best-of-network/article/1936117/kanadas-ekleise-prosorina-pitsaria-meta-apo-fotografies-ergazomenou-xupolutou-pano-se-pago-kouzinas/",
+   "source": "Protothema",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:18:39.000Z"
+  },
+  {
+   "id": "98cd493442ffd0ea",
+   "title": "Venezuelan opposition leader Machado calls for protests demanding elections",
+   "url": "https://www.aljazeera.com/news/2027/1/1/venezuelan-opposition-leader-machado-calls-for-protests-demanding-elections",
+   "source": "Al Jazeera",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:15:02.000Z"
+  },
+  {
+   "id": "7366bddff59cc076",
+   "title": "Ο βασιλιάς της κρουαζιέρας που θέλει τα μισά χρήματα των διακοπών σας – Η χρυσοφόρα βιομηχανία και το στοίχημα της Royal Caribbean",
+   "url": "https://www.protothema.gr/economy/article/1936116/o-vasilias-tis-krouazieras-pou-thelei-ta-misa-hrimata-ton-diakopon-sas-to-stoihima-tis-royal-caribbean/",
+   "source": "Protothema",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:08:52.000Z"
+  },
+  {
+   "id": "4c25bd996ed5fcc0",
+   "title": "Βενεζουέλα: Η ηγέτιδα της αντιπολίτευσης Ματσάδο καλεί σε διαδηλώσεις με απαίτηση διεξαγωγή εκλογών",
+   "url": "https://www.efsyn.gr/kosmos/1541941/venezoyela-i-igetida-tis-antipoliteysis-matsado-kalei-se-diadiloseis-me-apaitisi-diexagogi-eklogon/",
+   "source": "Efsyn",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T19:07:50.000Z"
+  },
+  {
+   "id": "fad64511b3e03956",
+   "title": "Exotic quantum vortexes can be modeled with soap bubbles",
+   "url": "https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles/",
+   "source": "Ars Technica",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T19:01:50.000Z"
+  },
+  {
+   "id": "496e1396e0cfccb6",
+   "title": "Axios: Συνομιλία Τραμπ και Αϊζενκοτ για το Ιράν – Εξετάζονται νέες επιθέσεις",
+   "url": "https://www.efsyn.gr/kosmos/1541935/axios-synomilia-tramp-kai-aizenkot-gia-to-iran-exetazontai-nees-epitheseis/",
+   "source": "Efsyn",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T18:40:54.000Z"
+  },
+  {
+   "id": "31584e1736ff60f0",
+   "title": "What might happen if the global cost of living crisis continues?",
+   "url": "https://www.aljazeera.com/video/inside-story/2027/1/1/what-might-happen-if-the-global-cost-of-living-crisis-continues",
+   "source": "Al Jazeera",
+   "topic": "General",
+   "publishedAt": "2027-01-01T18:37:02.000Z"
+  },
+  {
+   "id": "cw0778394981o",
+   "title": "Kashmir avalanches kill at least 72 people",
+   "url": "https://www.bbc.com/news/articles/cw0778394981o",
+   "source": "BBC News",
+   "topic": "Environment",
+   "publishedAt": "2027-01-01T18:29:39.000Z"
+  },
+  {
+   "id": "3eedf5574b30452a",
+   "title": "Εκρηξη φορτηγού στη Νέα Υόρκη με πέντε τραυματίες – Οι δύο σε σοβαρή κατάσταση [βίντεο]",
+   "url": "https://www.efsyn.gr/kosmos/1541931/ekrixi-fortigoy-sti-nea-yorki-me-pente-traymaties-oi-dyo-se-sovari-katastasi-vinteo/",
+   "source": "Efsyn",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T18:26:12.000Z"
+  },
+  {
+   "id": "c94ggked2rzjo",
+   "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+   "url": "https://www.bbc.com/news/articles/c94ggked2rzjo",
+   "source": "BBC News",
+   "topic": "General",
+   "publishedAt": "2027-01-01T18:18:02.000Z"
+  },
+  {
+   "id": "cwlyy8dexke3o",
+   "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+   "url": "https://www.bbc.com/news/articles/cwlyy8dexke3o",
+   "source": "BBC News",
+   "topic": "Environment",
+   "publishedAt": "2027-01-01T17:44:05.000Z"
+  },
+  {
+   "id": "cmx22q790zl6o",
+   "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+   "url": "https://www.bbc.com/news/articles/cmx22q790zl6o",
+   "source": "BBC News",
+   "topic": "General",
+   "publishedAt": "2027-01-01T17:37:50.000Z"
+  },
+  {
+   "id": "c963a1607a6f1a90",
+   "title": "Bacterial debris can reset cells' internal clocks",
+   "url": "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks/",
+   "source": "Ars Technica",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T17:01:02.000Z"
+  },
+  {
+   "id": "cmzxx0gyj8k0o",
+   "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+   "url": "https://www.bbc.com/news/articles/cmzxx0gyj8k0o",
+   "source": "BBC News",
+   "topic": "General",
+   "publishedAt": "2027-01-01T16:22:45.000Z"
+  },
+  {
+   "id": "b37f8985f987572a",
+   "title": "Meet the NSA's top secret hidden figures: the Queens of Code",
+   "url": "https://arstechnica.com/science/2027/01/meet-the-nsas-top-secret-hidden-figures-the-queens-of-code/",
+   "source": "Ars Technica",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T16:21:15.000Z"
+  },
+  {
+   "id": "beb9e50742ccf2e3",
+   "title": "Top 5 Capitol Hill immigration blowups of 2026: From Republican infighting to sanctuary city clashes",
+   "url": "https://www.foxnews.com/politics/top-5-capitol-hill-immigration-blowups-2026-republican-infighting-sanctuary-city-clashes",
+   "source": "Fox News",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T16:00:23.000Z"
+  },
+  {
+   "id": "04cdca0372d53a9f",
+   "title": "DR Congo agrees one-month ‘humanitarian’ ceasefire with rebel groups",
+   "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+   "source": "The Guardian",
+   "topic": "General",
+   "publishedAt": "2027-01-01T15:49:49.000Z"
+  },
+  {
+   "id": "cmy44k8v3pk1o",
+   "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
+   "url": "https://www.bbc.com/news/articles/cmy44k8v3pk1o",
+   "source": "BBC News",
+   "topic": "General",
+   "publishedAt": "2027-01-01T15:21:46.000Z"
+  },
+  {
+   "id": "d78118109f334a6e",
+   "title": "How to speak AI: ‘meat proxy’, ‘agentic’ and 38 more terms for surviving our new reality",
+   "url": "https://www.theguardian.com/technology/ng-interactive/2027/jan/01/ai-terms-definition",
+   "source": "The Guardian",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T15:00:23.000Z"
+  },
+  {
+   "id": "a757624a711ab849",
+   "title": "Inside the lobbying war over the US AI laws",
+   "url": "https://www.theguardian.com/technology/2027/jan/01/ai-job-lobbyists",
+   "source": "The Guardian",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T15:00:22.000Z"
+  },
+  {
+   "id": "79ed5fbfd52aa251",
+   "title": "‘Community is fundamental’: how to inspire young black people to give blood",
+   "url": "https://www.theguardian.com/society/2027/jan/01/how-to-inspire-young-black-people-give-blood",
+   "source": "The Guardian",
+   "topic": "Society",
+   "publishedAt": "2027-01-01T15:00:22.000Z"
+  },
+  {
+   "id": "acdf8c2b71eb7d09",
+   "title": "Reporter's Notebook: Looking back at the year that upended the Kennedy Center",
+   "url": "https://www.npr.org/2027/01/01/nx-s1-6098035/reporters-notebook-looking-back-at-the-year-that-upended-the-kennedy-center",
+   "source": "NPR",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T14:44:40.000Z"
+  },
+  {
+   "id": "9b29e9cfd2be5db6",
+   "title": "Black Box: The Chatbots | The Line | Episode 5",
+   "url": "https://www.theguardian.com/technology/video/2027/jan/01/black-box-the-chatbots-the-line-episode-5",
+   "source": "The Guardian",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T14:00:22.000Z"
+  },
+  {
+   "id": "142bad2fb68e11f7",
+   "title": "How to claim your child’s Trump Account and request $1,000",
+   "url": "https://www.foxnews.com/tech/how-to-claim-your-childs-trump-account-and-request-1000",
+   "source": "Fox News",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T13:56:06.000Z"
+  },
+  {
+   "id": "ckpdd4v6xzx8o",
+   "title": "Louie Pérez, co-founder of La Bamba hitmakers Los Lobos, dies at 73",
+   "url": "https://www.bbc.com/news/articles/ckpdd4v6xzx8o",
+   "source": "BBC News",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T13:48:33.000Z"
+  },
+  {
+   "id": "96775485de569fd9",
+   "title": "Could AI crack encryption that protects your money?",
+   "url": "https://www.foxnews.com/tech/could-ai-crack-encryption-protects-your-money",
+   "source": "Fox News",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T13:42:33.000Z"
+  },
+  {
+   "id": "ab3933cd4b6b434d",
+   "title": "ASRA NOMANI: Why anti-American network bans saying 'Cuba' in fundraising efforts",
+   "url": "https://www.foxnews.com/politics/asra-nomani-why-anti-american-network-bans-saying-cuba-fundraising-efforts",
+   "source": "Fox News",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T13:37:55.000Z"
+  },
+  {
+   "id": "0a21b77179b3538e",
+   "title": "Ilhan Omar probe: Everything you need to know about the case against the progressive lawmaker",
+   "url": "https://www.foxnews.com/politics/ilhan-omar-probe-everything-need-know-case-against-progressive-lawmaker",
+   "source": "Fox News",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T13:00:05.000Z"
+  },
+  {
+   "id": "4ad020d510fccbe6",
+   "title": "Trump weighs new attacks on Iran. And, what the world can expect for the year ahead",
+   "url": "https://www.npr.org/2027/01/01/g-s1-162026/up-first-newsletter-trump-iran-east-potomac-park-canada-tariffs-world-changes-2027",
+   "source": "NPR",
+   "topic": "General",
+   "publishedAt": "2027-01-01T12:23:19.000Z"
+  },
+  {
+   "id": "0322ee421f0e0062",
+   "title": "A role in stone: British teenagers carve out futures in medieval building skills",
+   "url": "https://www.theguardian.com/society/2027/jan/01/british-teenagers-carve-out-futures-in-medieval-building-skills-beverley",
+   "source": "The Guardian",
+   "topic": "Society",
+   "publishedAt": "2027-01-01T12:00:19.000Z"
+  },
+  {
+   "id": "c7d4cb26442e8169",
+   "title": "'The Joy of Cooking' enters the public domain — with banter and Prohibition-era cocktails",
+   "url": "https://www.npr.org/2027/01/01/nx-s1-6095403/joy-of-cooking-irma-rombauer-jose-andres",
+   "source": "NPR",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T12:00:00.000Z"
+  },
+  {
+   "id": "680490b11c3d1947",
+   "title": "Hyte Y50 Review: A PC Case With Endless Aura",
+   "url": "https://www.wired.com/review/hyte-y50/",
+   "source": "WIRED",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T12:00:00.000Z"
+  },
+  {
+   "id": "c69a1d531aee4962",
+   "title": "Pope urges peace and salvation for world dominated by 'worship of power'",
+   "url": "https://www.npr.org/2027/01/01/g-s1-162028/pope-new-year-message",
+   "source": "NPR",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T11:50:49.000Z"
+  },
+  {
+   "id": "82430daa52674932",
+   "title": "Best Humidifier for Home, Travel & More (2026)",
+   "url": "https://www.wired.com/story/best-humidifiers/",
+   "source": "WIRED",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T11:34:00.000Z"
+  },
+  {
+   "id": "c86229g1n7deo",
+   "title": "Lana Del Rey reveals release date for two new albums",
+   "url": "https://www.bbc.com/news/articles/c86229g1n7deo",
+   "source": "BBC News",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T11:19:42.000Z"
+  },
+  {
+   "id": "51d75e3a339d021a",
+   "title": "Best Portable Blenders of 2027: Ninja, Nutribullet",
+   "url": "https://www.wired.com/story/best-portable-blenders-2027/",
+   "source": "WIRED",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T11:09:00.000Z"
+  },
+  {
+   "id": "5580f88a790427b4",
+   "title": "California Promotes a Failing School District",
+   "url": "https://www.nationalreview.com/article/california-promotes-a-failing-school-district",
+   "source": "National Review",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T11:00:00.000Z"
+  },
+  {
+   "id": "5e2ce9d97ec28e47",
+   "title": "Forrest McDonald and the Sixth Street Redemption",
+   "url": "https://www.nationalreview.com/article/forrest-mcdonald-and-the-sixth-street-redemption",
+   "source": "National Review",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T11:00:00.000Z"
+  },
+  {
+   "id": "80ff63ab87976f67",
+   "title": "<i>Club Kid</i>: A Broken-Family Movie",
+   "url": "https://www.nationalreview.com/article/club-kid-a-broken-family-movie",
+   "source": "National Review",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T11:00:00.000Z"
+  },
+  {
+   "id": "cmlyy8yv9z7yo",
+   "title": "Energy bills rise for millions as price cap jumps by 26%",
+   "url": "https://www.bbc.com/news/articles/cmlyy8yv9z7yo",
+   "source": "BBC News",
+   "topic": "Economics",
+   "publishedAt": "2027-01-01T10:43:50.000Z"
+  },
+  {
+   "id": "5cd6e3dd33172082",
+   "title": "EPA head to serve as acting U.S. ambassador to the U.N.",
+   "url": "https://www.npr.org/2027/01/01/nx-s1-6098034/epa-head-to-serve-as-acting-u-s-ambassador-to-the-u-n",
+   "source": "NPR",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T09:16:06.000Z"
+  },
+  {
+   "id": "4543d02476714a80",
+   "title": "How is AI adoption impacting jobs?",
+   "url": "https://www.npr.org/2027/01/01/nx-s1-6060149/how-is-ai-adoption-impacting-jobs",
+   "source": "NPR",
+   "topic": "Economics",
+   "publishedAt": "2027-01-01T09:12:44.000Z"
+  },
+  {
+   "id": "043e6959204ed970",
+   "title": "Young men: are you under pressure over your fitness and appearance?",
+   "url": "https://www.theguardian.com/society/2027/jan/01/young-men-pressure-fitness-appearance-diet-looksmaxxing",
+   "source": "The Guardian",
+   "topic": "Society",
+   "publishedAt": "2027-01-01T09:00:16.000Z"
+  },
+  {
+   "id": "b4c96393ef75dc80",
+   "title": "California high court rejects governor's request to commute hundreds of death row sentences",
+   "url": "https://www.npr.org/2027/01/01/nx-s1-6098528/california-high-court-rejects-governors-request-commute-hundreds-death-row-sentences",
+   "source": "NPR",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T05:22:10.000Z"
+  },
+  {
+   "id": "474e49f92a18db55",
+   "title": "The year ahead: What the world can expect in 2027",
+   "url": "https://www.npr.org/2027/01/01/nx-s1-6097248/year-ahead-world-2027",
+   "source": "NPR",
+   "topic": "General",
+   "publishedAt": "2027-01-01T05:00:00.000Z"
+  },
+  {
+   "id": "cxr556j571y1o",
+   "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+   "url": "https://www.bbc.com/news/articles/cxr556j571y1o",
+   "source": "BBC News",
+   "topic": "Economics",
+   "publishedAt": "2027-01-01T04:10:27.000Z"
+  },
+  {
+   "id": "cxlyyqglyr4jo",
+   "title": "Poker player, pilot and part-time wrestler among new Traitors contestants",
+   "url": "https://www.bbc.com/news/articles/cxlyyqglyr4jo",
+   "source": "BBC News",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T02:07:11.000Z"
+  },
+  {
+   "id": "cq23jm3lde5vo",
+   "title": "Why your hangover might feel especially bad - and food swaps to try today",
+   "url": "https://www.bbc.com/news/articles/cq23jm3lde5vo",
+   "source": "BBC News",
+   "topic": "Society",
+   "publishedAt": "2027-01-01T01:43:13.000Z"
+  },
+  {
+   "id": "cvy0ee88rwpxo",
+   "title": "Lifelong smoking ban for under-18s starts in UK",
+   "url": "https://www.bbc.com/news/articles/cvy0ee88rwpxo",
+   "source": "BBC News",
+   "topic": "Society",
+   "publishedAt": "2027-01-01T00:03:29.000Z"
+  },
+  {
+   "id": "8020f86b46e27ef9",
+   "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+   "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+   "source": "The Guardian",
+   "topic": "Economics",
+   "publishedAt": "2026-12-31T23:20:27.000Z"
+  },
+  {
+   "id": "54417d56552d94e9",
+   "title": "Federal panel approves Trump's D.C. golf course plans and advances other pet projects",
+   "url": "https://www.npr.org/2026/12/31/nx-s1-6097400/trump-dc-golf-course-planning-commission-approval",
+   "source": "NPR",
+   "topic": "Politics",
+   "publishedAt": "2026-12-31T23:16:36.000Z"
+  },
+  {
+   "id": "bd5e60df52e33f9e",
+   "title": "The U.S. raises tariffs on vehicles and auto parts from Canada to 35%",
+   "url": "https://www.npr.org/2026/12/31/nx-s1-6069851/us-canada-auto-tariffs-35-percent",
+   "source": "NPR",
+   "topic": "Economics",
+   "publishedAt": "2026-12-31T22:50:49.000Z"
+  },
+  {
+   "id": "647a591401b88a26",
+   "title": "Trump names EPA chief Lee Zeldin as acting US ambassador to UN",
+   "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-lee-zeldin-united-nations",
+   "source": "The Guardian",
+   "topic": "Environment",
+   "publishedAt": "2026-12-31T22:48:10.000Z"
+  },
+  {
+   "id": "5c3caa5743120a78",
+   "title": "A Pennsylvania butcher shop gets creative to deal with high costs",
+   "url": "https://www.npr.org/2026/12/31/nx-s1-6092694/a-pennsylvania-butcher-shop-gets-creative-to-deal-with-high-costs",
+   "source": "NPR",
+   "topic": "Economics",
+   "publishedAt": "2026-12-31T21:22:56.000Z"
+  },
+  {
+   "id": "35fdb2702e99614a",
+   "title": "2026 was the year that AI became impossible to ignore",
+   "url": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
+   "source": "NPR",
+   "topic": "Technology",
+   "publishedAt": "2026-12-31T17:31:03.000Z"
+  },
+  {
+   "id": "8b8cd508a126298b",
+   "title": "In Greece, efforts grow to revive the craft of traditional wooden boat-building",
+   "url": "https://www.npr.org/2026/12/31/g-s1-126659/greece-wooden-boat-building-fishing",
+   "source": "NPR",
+   "topic": "General",
+   "publishedAt": "2026-12-31T17:24:51.000Z"
+  },
+  {
+   "id": "c2b0ad074917bc69",
+   "title": "Oil price jumps after Trump said to be weighing up fresh strikes on Iran",
+   "url": "https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran",
+   "source": "The Guardian",
+   "topic": "Economics",
+   "publishedAt": "2026-12-31T17:05:15.000Z"
+  },
+  {
+   "id": "c6kgxrvmg0m7o",
+   "title": "Why has the US banned Chinese cars?",
+   "url": "https://www.bbc.com/news/articles/c6kgxrvmg0m7o",
+   "source": "BBC News",
+   "topic": "Economics",
+   "publishedAt": "2026-12-31T15:16:36.000Z"
+  },
+  {
+   "id": "cm788e8ppjjxo",
+   "title": "Reform says it would sell Channel 4 to help fund stripped back BBC",
+   "url": "https://www.bbc.com/news/articles/cm788e8ppjjxo",
+   "source": "BBC News",
+   "topic": "Politics",
+   "publishedAt": "2026-12-31T14:57:33.000Z"
+  },
+  {
+   "id": "b4221301dabdf9cf",
+   "title": "Conservationists optimistic Florida flamingos can flourish after long absence",
+   "url": "https://www.theguardian.com/us-news/2026/dec/31/flamingos-florida-breeding",
+   "source": "The Guardian",
+   "topic": "Environment",
+   "publishedAt": "2026-12-31T14:43:00.000Z"
+  },
+  {
+   "id": "f58b2d1309c81be5",
+   "title": "10 worst passwords of 2026 revealed. Is yours on the list?",
+   "url": "https://www.foxnews.com/tech/10-worst-passwords-2026-revealed-yours-list",
+   "source": "Fox News",
+   "topic": "Technology",
+   "publishedAt": "2026-12-31T14:28:54.000Z"
+  },
+  {
+   "id": "cvj66889373do",
+   "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
+   "url": "https://www.bbc.com/news/articles/cvj66889373do",
+   "source": "BBC News",
+   "topic": "Economics",
+   "publishedAt": "2026-12-31T12:06:55.000Z"
+  },
+  {
+   "id": "8a55c6ddf1e8cfcd",
+   "title": "US housing market is in a slump – and next year might not be much better",
+   "url": "https://www.theguardian.com/business/2026/dec/31/us-housing-market-slump",
+   "source": "The Guardian",
+   "topic": "Economics",
+   "publishedAt": "2026-12-31T11:00:48.000Z"
+  },
+  {
+   "id": "cqx220kzwj7ro",
+   "title": "New year flu surge possible after Christmas meet-ups, despite fall in cases",
+   "url": "https://www.bbc.com/news/articles/cqx220kzwj7ro",
+   "source": "BBC News",
+   "topic": "Society",
+   "publishedAt": "2026-12-31T10:50:55.000Z"
+  },
+  {
+   "id": "0ed5fc9d3d29c4eb",
+   "title": "I’m a Nurse. This Is What I Wish Patients Knew About AI Medical Scribes",
+   "url": "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/",
+   "source": "WIRED",
+   "topic": "Environment",
+   "publishedAt": "2026-12-31T10:30:00.000Z"
+  },
+  {
+   "id": "2393ab8b235b6125",
+   "title": "The musicians you need to know in 2027: D’Leesa, the ‘soft sapphic soul’ star breaking out of her bedroom",
+   "url": "https://www.theguardian.com/culture/2026/dec/31/the-musicians-you-need-to-know-in-2027-dleesa",
+   "source": "The Guardian",
+   "topic": "Culture",
+   "publishedAt": "2026-12-31T10:00:47.000Z"
+  },
+  {
+   "id": "9ae6e44c04da25b2",
+   "title": "Books to look out for in 2027 – fiction",
+   "url": "https://www.theguardian.com/books/2026/dec/31/books-to-look-out-for-in-2027-fiction",
+   "source": "The Guardian",
+   "topic": "Culture",
+   "publishedAt": "2026-12-31T09:00:47.000Z"
+  },
+  {
+   "id": "8a804c1fe3251f26",
+   "title": "‘I’ve spent a good portion of my life seeking out the particular ecstasy of Philip Glass’s music’",
+   "url": "https://www.theguardian.com/music/2026/dec/31/ive-spent-a-good-portion-of-my-life-seeking-out-the-particular-ecstasy-of-philip-glasss-music",
+   "source": "The Guardian",
+   "topic": "Culture",
+   "publishedAt": "2026-12-31T08:00:44.000Z"
+  },
+  {
+   "id": "cr622xg3x9z9o",
+   "title": "Trump signs legislation to ban Chinese cars from US market",
+   "url": "https://www.bbc.com/news/articles/cr622xg3x9z9o",
+   "source": "BBC News",
+   "topic": "Technology",
+   "publishedAt": "2026-12-31T07:20:23.000Z"
+  },
+  {
+   "id": "20ed6ef775f00e4e",
+   "title": "After 30 years, is the ANC’s domination of South African politics fading?",
+   "url": "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading",
+   "source": "The Guardian",
+   "topic": "General",
+   "publishedAt": "2026-12-31T06:00:44.000Z"
+  },
+  {
+   "id": "7205cbc5c81fd5f4",
+   "title": "Tens of thousands of minority Arabs flee Niger ahead of mass expulsion order",
+   "url": "https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order",
+   "source": "The Guardian",
+   "topic": "General",
+   "publishedAt": "2026-12-31T05:00:42.000Z"
+  },
+  {
+   "id": "cm933gg8dwl2o",
+   "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+   "url": "https://www.bbc.com/news/articles/cm933gg8dwl2o",
+   "source": "BBC News",
+   "topic": "Technology",
+   "publishedAt": "2026-12-31T01:52:39.000Z"
+  },
+  {
+   "id": "c6qxx0z7x84xo",
+   "title": "Mums who pushed for online safety changes get New Year Honours",
+   "url": "https://www.bbc.com/news/articles/c6qxx0z7x84xo",
+   "source": "BBC News",
+   "topic": "Society",
+   "publishedAt": "2026-12-30T22:32:39.000Z"
+  },
+  {
+   "id": "2128ad3113e1b529",
+   "title": "With few federal or state rules on kratom, counties make their own",
+   "url": "https://www.npr.org/2026/12/30/nx-s1-6062500/with-few-federal-or-state-rules-on-kratom-counties-make-their-own",
+   "source": "NPR",
+   "topic": "Society",
+   "publishedAt": "2026-12-30T22:16:49.000Z"
+  },
+  {
+   "id": "cm2dd4wnnnpko",
+   "title": "Mother of Henry Nowak's killer launches legal challenge ahead of deportation",
+   "url": "https://www.bbc.com/news/articles/cm2dd4wnnnpko",
+   "source": "BBC News",
+   "topic": "Politics",
+   "publishedAt": "2026-12-30T18:35:33.000Z"
+  },
+  {
+   "id": "cwm22x8rrjvgo",
+   "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+   "url": "https://www.bbc.com/news/articles/cwm22x8rrjvgo",
+   "source": "BBC News",
+   "topic": "Technology",
+   "publishedAt": "2026-12-30T18:02:06.000Z"
+  },
+  {
+   "id": "d6c1112b24b63154",
+   "title": "Hundreds of manatees take refuge from cold snap in waters of Florida state park",
+   "url": "https://www.theguardian.com/us-news/2026/dec/30/manatees-florida-cold-snap-state-park",
+   "source": "The Guardian",
+   "topic": "Environment",
+   "publishedAt": "2026-12-30T17:59:14.000Z"
+  },
+  {
+   "id": "a5f19431adc4e47e",
+   "title": "In 2026, filmmaking turned to the artifice of storytelling",
+   "url": "https://www.npr.org/2026/12/30/nx-s1-6095111/2026-in-review-you-can-see-everything-reality-tv-movies-digger",
+   "source": "NPR",
+   "topic": "Technology",
+   "publishedAt": "2026-12-30T12:00:00.000Z"
+  },
+  {
+   "id": "3569eadd151d87e9",
+   "title": "Trump Promised to Release the Alien Files. The Results Have Been ‘Pretty Crappy’",
+   "url": "https://www.wired.com/story/trump-released-alien-files-results-have-been-pretty-crappy/",
+   "source": "WIRED",
+   "topic": "Environment",
+   "publishedAt": "2026-12-30T11:30:00.000Z"
+  },
+  {
+   "id": "dc568e2e3f017ec2",
+   "title": "Smoke shops seem to be popping up everywhere, as cities try to fight back",
+   "url": "https://www.npr.org/2026/12/30/nx-s1-6091343/smoke-shops-vaping-youth-smoking-nicotine-marijuana-kratom-baltimore",
+   "source": "NPR",
+   "topic": "Society",
+   "publishedAt": "2026-12-30T10:00:00.000Z"
+  },
+  {
+   "id": "1d5125fb7e986c2d",
+   "title": "Fish, post offices and DIY fertilizer are part of the solution in 2026",
+   "url": "https://www.npr.org/2026/12/30/g-s1-157064/solutions-fixes-problems-fertilizer-healthcare-glasses",
+   "source": "NPR",
+   "topic": "Society",
+   "publishedAt": "2026-12-30T10:00:00.000Z"
+  },
+  {
+   "id": "e248d3ec58ebd110",
+   "title": "A NASA Climate Change Program Is Thriving Under Trump. It’ll Also Help With Spying",
+   "url": "https://www.wired.com/story/nasa-climate-change-program-thriving-under-trump-help-with-spying/",
+   "source": "WIRED",
+   "topic": "Environment",
+   "publishedAt": "2026-12-30T10:00:00.000Z"
+  },
+  {
+   "id": "cky887z36686o",
+   "title": "New UK-funded French task force to target small boat crossings from remote spots",
+   "url": "https://www.bbc.com/news/articles/cky887z36686o",
+   "source": "BBC News",
+   "topic": "Politics",
+   "publishedAt": "2026-12-30T08:27:38.000Z"
+  },
+  {
+   "id": "cjp33ynd3zd0o",
+   "title": "UK 'can't support' US strikes on Cuba, says Burnham",
+   "url": "https://www.bbc.com/news/articles/cjp33ynd3zd0o",
+   "source": "BBC News",
+   "topic": "Politics",
+   "publishedAt": "2026-12-29T15:51:58.000Z"
+  },
+  {
+   "id": "cee4b7b1aebeaa59",
+   "title": "Why well-timed Polymarket trades on Cuban strikes raise suspicion of insider trading",
+   "url": "https://www.npr.org/2026/12/29/nx-s1-6094138/why-well-timed-polymarket-trades-on-cuban-strikes-raise-suspicion-of-insider-trading",
+   "source": "NPR",
+   "topic": "Technology",
+   "publishedAt": "2026-12-29T10:00:00.000Z"
+  },
+  {
+   "id": "cqn00l7z008zo",
+   "title": "Special educational needs reform rollout 'patchy', minister says",
+   "url": "https://www.bbc.com/news/articles/cqn00l7z008zo",
+   "source": "BBC News",
+   "topic": "Society",
+   "publishedAt": "2026-12-29T03:11:34.000Z"
+  }
+ ]
 }
