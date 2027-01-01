@@ -5,6 +5,6 @@ if(typeof module!=='undefined'&&module.exports){module.exports={steps};return}
 root.PavlosSolution={steps};
 /* always available as a collapsed help panel */
 window.addEventListener('load',()=>{const W=root.PavlosWorld,P=root.PavlosLabels||{labels:{},items:{}};const roomOf=a=>{for(const k in W.rooms)if(W.rooms[k].actions.includes(a))return W.rooms[k].name;return '?'};
-const d=document.createElement('details');d.style.cssText='position:fixed;right:8px;bottom:8px;z-index:9999;max-width:340px;max-height:70vh;overflow:auto;background:#1c1408;color:#ffe9b8;border:1px solid #c98f2a;border-radius:8px;padding:6px 10px;font:13px/1.4 system-ui';
+const d=document.createElement('details');d.style.cssText='position:fixed;right:250px;bottom:8px;z-index:9999;max-width:340px;max-height:70vh;overflow:auto;background:#1c1408;color:#ffe9b8;border:1px solid #c98f2a;border-radius:8px;padding:6px 10px;font:13px/1.4 system-ui';
 d.innerHTML='<summary style="cursor:pointer;font-weight:700">Βοήθεια / Help: all steps (spoilers)</summary><p style="margin:6px 0">Do these in order. Place = where the button is. <i>Use X</i> = select that item first.</p><ol style="padding-left:20px;margin:0">'+steps.map(([a,i],n)=>'<li>'+(P.labels[a]||a)+(i?' <i>(use '+(P.items[i]||i)+')</i>':'')+' <span style="opacity:.6">— '+roomOf(a)+'</span></li>').join('')+'</ol>';
 document.body.appendChild(d)})}(typeof window!=='undefined'?window:globalThis));

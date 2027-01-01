@@ -97,7 +97,7 @@
   noteIndex++;timer=setTimeout(beat,isIntro?Math.max(115,185-step*2):165);
  }
  function stopSound(){active=false;clearTimeout(timer);timer=null;document.body.classList.remove('music-playing');if(context){master.gain.cancelScheduledValues(context.currentTime);master.gain.setValueAtTime(0,context.currentTime);context.suspend().catch(()=>{});}}
- function soundUI(){const button=$('sound');button.setAttribute('aria-pressed',String(wanted));button.textContent=wanted?'♫ Μουσική: ανοιχτή · σίγαση':'♫ Μουσική: κλειστή';}
+ function soundUI(){const button=$('sound');button.setAttribute('aria-pressed',String(wanted));const el=document.documentElement.lang==='el';button.textContent=el?(wanted?'♫ Μουσική: ανοιχτή':'♫ Μουσική: κλειστή'):(wanted?'♫ Music: on':'♫ Music: off');}
  async function playSound(){
   try{
    const Audio=window.AudioContext||window.webkitAudioContext;
@@ -110,7 +110,7 @@
   }catch(e){wanted=false;stopSound();soundUI();$('hintText').textContent='Ο ήχος δεν είναι διαθέσιμος σε αυτόν τον browser. Το παιχνίδι συνεχίζεται κανονικά.';}
  }
  function syncAudio(){soundUI();if(!wanted||document.hidden){stopSound();return;}playSound();}
- $('sound').addEventListener('click',()=>{wanted=!wanted;syncAudio();});
+ $('sound').addEventListener('click',()=>{wanted=!wanted;syncAudio();});$('gameLanguage').addEventListener('change',()=>{setTimeout(soundUI,30);setTimeout(soundUI,400)});
  $('volume').addEventListener('input',()=>{if(context&&active)master.gain.setValueAtTime(Number($('volume').value)/100*.4,context.currentTime);});
  document.addEventListener('visibilitychange',syncAudio);
  document.addEventListener('pavlos:external-video',()=>{wanted=false;stopSound();soundUI();});
