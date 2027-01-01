@@ -28,7 +28,7 @@
   function build() {
     var bar = document.querySelector('.topbar'); if (!bar || document.getElementById('pvMenu')) return;
     var menu = document.createElement('div'); menu.id = 'pvMenu'; menu.hidden = true; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-label', 'Menu');
-    var ids = ['sound', 'volumeLabel', 'stopVoice', 'replayLine', 'openVideos', 'howTo', 'restart'];
+    var ids = ['volumeLabel', 'stopVoice', 'replayLine', 'openVideos', 'howTo', 'restart'];
     ids.forEach(function (id) {
       var el = id === 'volumeLabel' ? (document.getElementById('volume') || {}).parentNode : document.getElementById(id);
       if (el && el !== document.body) menu.appendChild(el);
