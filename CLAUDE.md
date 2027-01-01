@@ -1,3 +1,6 @@
+## Shattered Crowns moved — 1 January 2027
+The game is hosted on Cloudflare R2 and the hub card opens it directly (https://pub-a21bf2b5da6a4be78257bb419ab7ab1a.r2.dev/index.html). Owner decision: no game files or game staging on GitHub. Removed previews/, apps/shattered-crowns/, sc-online-release.json, scripts/stage-sc-online.py and the private-release download step of the publish workflow (which also used to overwrite the card link). Do not restore. Details: Sand-Labs-Applications docs/SHATTERED-CROWNS-HOSTING.md.
+
 ## Standing owner rule — latest version, one button only (28 November2026)
 Every Sand Labs app card has exactly one Play/Open button, with no version number in its label. It launches that app’s latest version; Shattered Crowns now launches0.70 directly. No extra preview/test/old-version/ZIP buttons on the hub. Future experimental builds are delivered to owner as ZIPs only; do not add public testing buttons or unsolicited trials. Keep12projects alphabetical. Preserve historical source in Git, not as visible alternate launches.
 
