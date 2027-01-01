@@ -106,7 +106,7 @@ export async function createView3D(host,onProgress){
 
  const TRC=[0xe8683a,0x3b9ae1],TRH=['#f08a5a','#6ab8f2'],ringG=new THREE.RingGeometry(.5,.68,28).rotateX(-Math.PI/2),beltG=new THREE.TorusGeometry(.25,.045,6,18).rotateX(Math.PI/2);
  function mark(a,c,kind){const t=c.tribe===1?1:0;a.mark=new THREE.Object3D();
-  const belt=new THREE.Mesh(beltG,new THREE.MeshLambertMaterial({color:TRC[t]}));belt.position.y=kind==='child'?.75:1.05;belt.scale.setScalar(kind==='child'?.7:1);a.r.obj.add(belt);
+  
   const cn=document.createElement('canvas');cn.width=256;cn.height=52;const x=cn.getContext('2d');x.font='bold 30px system-ui,sans-serif';x.textAlign='center';{const tw=Math.min(248,x.measureText(c.name).width+22);x.fillStyle='#07120ecc';x.beginPath();x.roundRect?x.roundRect(128-tw/2,4,tw,44,14):x.rect(128-tw/2,4,tw,44);x.fill()}x.lineWidth=6;x.strokeStyle='#000';x.strokeText(c.name,128,36);x.fillStyle=TRH[t];x.fillText(c.name,128,36);
   const tx=new THREE.CanvasTexture(cn);tx.colorSpace=THREE.SRGBColorSpace;a.lab=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true,sizeAttenuation:false}));a.lab.scale.set(.15,.0305,1);a.lab.renderOrder=6;scene.add(a.lab);
   // individual look: subtle skin/hair tone from the person's id
@@ -116,7 +116,7 @@ export async function createView3D(host,onProgress){
   const k=1-Math.exp(-dt*10);a.px=a.x;a.pz=a.z;a.x+=(tx-a.x)*k;a.z+=(tz-a.z)*k;const dx=a.x-a.px,dz=a.z-a.pz,v=Math.hypot(dx,dz)/Math.max(dt,1e-4);a.spd+=(v-a.spd)*(1-Math.exp(-dt*6));
   if(v>.12){const want=Math.atan2(-dz,dx);let df=want-a.yaw;df=Math.atan2(Math.sin(df),Math.cos(df));a.yaw+=df*(1-Math.exp(-dt*8))}
   const y=height(a.x,a.z);a.r.obj.position.set(a.x,y,a.z);a.r.obj.rotation.y=a.yaw;
-  const s=a.spd;if(s<.25)a.r.play('idle',1);else if(s<runFrom)a.r.play('walk',clamp(s/1.35,.5,3));else a.r.play('run',clamp(s/4.2,.8,3));a.r.update(dt)}
+  const s=a.spd;let st=a.as||'idle';const w0=st==='idle'?.35:.15,r0=st==='run'?runFrom*.85:runFrom*1.1,want=s<w0?'idle':(s<r0?'walk':'run');if(want!==st&&(a.ah||0)<=0){st=want;a.as=st;a.ah=.6}a.ah=(a.ah||0)-dt;const tg=st==='idle'?1:st==='walk'?clamp(s/1.35,.6,2):clamp(s/4.2,.8,2.5);a.ts=a.ts==null?tg:a.ts+(tg-a.ts)*(1-Math.exp(-dt*3));a.r.play(st,a.ts);a.r.update(dt)}
  const ageH={};
  function frameWorld(w,dt,night){
   const seenP=new Set();
