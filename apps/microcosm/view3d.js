@@ -140,7 +140,7 @@ export async function createView3D(host,onProgress){
   (ambient.birds||[]).forEach((b,i)=>{b.obj.position.y+=0;});
  }
  // ---- camera: Age-of-Empires / Shattered Crowns style ----
- const st={x:hx,z:hz,yaw:.6,pitch:.55,dist:24};let follow=null;
+ const st={x:hx,z:hz,yaw:.6,pitch:.55,dist:24};let fOn=false;let follow=null;
  function applyCam(){st.pitch=clamp(st.pitch,.2,1.35);st.dist=clamp(st.dist,6,320);const ty=Math.max(0,height(st.x,st.z));cam.position.set(st.x+Math.sin(st.yaw)*Math.cos(st.pitch)*st.dist,ty+Math.sin(st.pitch)*st.dist,st.z+Math.cos(st.yaw)*Math.cos(st.pitch)*st.dist);cam.lookAt(st.x,ty+1,st.z)}
  let drag=null,onPick=null;
  cv.addEventListener('contextmenu',e=>e.preventDefault());
@@ -219,7 +219,7 @@ export async function createView3D(host,onProgress){
    updateFire(now,dt,nightA);
    frameWorld(w,dt,nightA);frameAmbient(dt);
    for(const f of fishes){f.a+=f.sp*dt*f.dir;const x=f.cx+Math.cos(f.a)*f.rad,z=f.cz+Math.sin(f.a)*f.rad,dx=-Math.sin(f.a)*f.dir,dz=Math.cos(f.a)*f.dir;f.m.position.set(x,-.45-(f.len>.7?.35:0)+Math.sin(now*.002+f.ph)*.05,z);f.m.rotation.set(0,Math.atan2(-dz,dx),Math.sin(now*.006+f.ph)*.05)}
-   const sel=info&&info.sel;if(sel&&people.get(sel.id)){const a=people.get(sel.id);ring.visible=true;ring.position.set(a.x,height(a.x,a.z)+.08,a.z);if(info.follow){const fk=Math.min(1,.08*Math.max(1,(info.speed||1)*3));st.x+=(a.x-st.x)*fk;st.z+=(a.z-st.z)*fk;if(st.dist>40)st.dist=28}}else ring.visible=false;
+   const sel=info&&info.sel;if(sel&&people.get(sel.id)){const a=people.get(sel.id);ring.visible=true;ring.position.set(a.x,height(a.x,a.z)+.08,a.z);if(info.follow){const fk=Math.min(1,.08*Math.max(1,(info.speed||1)*3));st.x+=(a.x-st.x)*fk;st.z+=(a.z-st.z)*fk;if(!fOn){fOn=true;if(st.dist>40)st.dist=28}}else fOn=false}else{ring.visible=false;fOn=false}
    applyCam();renderer.render(scene,cam)}};
  return view;
 }
