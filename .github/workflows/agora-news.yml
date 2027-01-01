@@ -1,9 +1,10 @@
 name: Refresh Agora news
-# Owner approved (1 Jan 2027): free plain-program refresh, no AI, every 6 hours.
+# Owner decision 1 Jan 2027: NO automatic schedule for now. The snapshot stays as it is until the owner starts this by hand
+# (GitHub > Actions > Refresh Agora news > Run workflow). To switch on daily/6-hourly refresh later, re-add:
+#   schedule:
+#     - cron: '41 */6 * * *'
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '41 */6 * * *'
 permissions:
   contents: write
 concurrency:
