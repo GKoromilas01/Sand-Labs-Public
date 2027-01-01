@@ -27,7 +27,7 @@ const COUNTRIES=[
  {c:'Kenyan',h:20,f:['Wanjiru','Akinyi','Njeri','Auma','Chebet'],m:['Otieno','Kamau','Kiprono','Mwangi','Odhiambo']},
  {c:'Italian',h:350,f:['Giulia','Chiara','Francesca','Elena','Lucia'],m:['Marco','Luca','Matteo','Paolo','Enzo']},
  {c:'Peruvian',h:170,f:['Killa','Rosa','Yaritza','Nayra','Mayta'],m:['Mateo','Inti','Huayna','Rimac','Tupac']}];
-// The 16 named people who start every world (portraits in media/faces). tribe: 0 Ember, 1 River.
+// The 16 named people who start every world (portraits in media/faces). tribe: 0 Apostles, 1 Evangelists.
 const CAST=[
  {cn:4,sex:'f',age:24,first:'Yuki',last:'Tanaka',tribe:0,ph:'media/faces/jp.jpg',tag:'Watches first, acts second',story:'A ferry mechanic\'s daughter who learned to read weather before words.'},
  {cn:0,sex:'m',age:48,first:'Nikos',last:'Papadakis',tribe:0,ph:'media/faces/gr.jpg',tag:'Stubborn old sea fisherman',story:'A fisherman who lost his boat but kept his stubbornness.'},
@@ -45,7 +45,7 @@ const CAST=[
  {cn:13,sex:'m',age:23,first:'Otieno',last:'Kamau',tribe:0,ph:'media/faces/ke.jpg',tag:'Runner, first up the hill',story:'A long-distance runner, always first up the hill.'},
  {cn:14,sex:'f',age:35,first:'Giulia',last:'Rossi',tribe:0,ph:'media/faces/it.jpg',tag:'Cook who feeds everyone',story:'A cook who feeds everyone first and herself never.'},
  {cn:15,sex:'m',age:31,first:'Mateo',last:'Quispe',tribe:1,ph:'media/faces/pe.jpg',tag:'Mountain guide, loves silence',story:'A mountain guide whose favourite language is silence.'}];
-const TRIBES=['Ember','River'];
+const TRIBES=['Apostles','Evangelists'];
 
 const SYL=['ka','ri','mo','te','lu','na','vo','sha','ben','dra','ie','tor','mi','sa','gor','el','an','ur','la','ke'];
 const KEYS=['sur','tribe','ci','cn','id','name','sex','age','x','y','vx','vy','h','th','wm','sl','so','hp','p','met','preg','lastBirth','mom','dad','kids','gen','hue','act','thought','rep','af','rw','ct','tr','lastFight','hard','asleep','eatAt','bd','bg','custom','kind','nr','rT','sig','busy','nz','rb'];
