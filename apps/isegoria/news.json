@@ -1,7 +1,7 @@
 {
  "schema": 3,
  "sourceUrl": "https://www.bbc.com/news",
- "capturedAt": "2027-01-01T19:32:38.420Z",
+ "capturedAt": "2027-01-01T19:34:39.825Z",
  "scope": "Headline links from several news outlets with different editorial lines. Topic comes from the feed; times come from the feed. Open the original article for context.",
  "feedReport": {
   "BBC News / Politics": 4,
@@ -11,7 +11,7 @@
   "BBC News / Culture": 3,
   "BBC News / Society": 2,
   "BBC News / General": 4,
-  "The Guardian / Politics": "failed: HTTP 403",
+  "The Guardian / Politics": 3,
   "The Guardian / Economics": 3,
   "The Guardian / Technology": 3,
   "The Guardian / Environment": 3,
@@ -26,7 +26,7 @@
   "NPR / General": 3,
   "Al Jazeera / General": 3,
   "Fox News / Politics": 3,
-  "Fox News / Economics": "failed: HTTP 400",
+  "Fox News / General": 3,
   "Fox News / Technology": 3,
   "National Review / Politics": 3,
   "WIRED / Technology": 3,
@@ -34,9 +34,50 @@
   "WIRED / Environment": 3,
   "Efsyn / Politics": 3,
   "Protothema / General": 3,
-  "Kathimerini / General": "failed: HTTP 404"
+  "Kathimerini / General": "failed: HTTP 404",
+  "New York Times / Politics": 3,
+  "New York Times / Economics": 3,
+  "New York Times / Technology": 3,
+  "New York Times / Environment": 3,
+  "New York Times / Culture": 3,
+  "New York Times / Society": 3,
+  "New York Times / General": 3,
+  "Washington Post / Politics": 3,
+  "Washington Post / General": 3,
+  "Wall Street Journal / Economics": 3,
+  "Wall Street Journal / General": 3,
+  "Politico / Politics": 3,
+  "The Hill / Politics": 3,
+  "The Atlantic / General": 0,
+  "Reason / Politics": 3,
+  "The Intercept / Politics": 3,
+  "Jacobin / Politics": 0,
+  "Washington Examiner / Politics": 3,
+  "New York Post / General": 3,
+  "The Economist / Economics": 3,
+  "VICE / Culture": 3,
+  "VICE / Society": "failed: HTTP 404",
+  "The Verge / Technology": 0,
+  "TechCrunch / Technology": 3,
+  "LiFO / Culture": 3,
+  "LiFO / Society": "failed: HTTP 404",
+  "The Press Project / Politics": 3,
+  "Inside Story / Politics": "failed: HTTP 403",
+  "Documento / Politics": "failed: HTTP 403",
+  "Athens Voice / Culture": "failed: HTTP 404",
+  "iefimerida / General": 3,
+  "Ta Nea / General": 3,
+  "Naftemporiki / Economics": 0
  },
  "stories": [
+  {
+   "id": "0305930a3b102f51",
+   "title": "Eight sent to hospital after reported vehicle explosion in NYC: FDNY",
+   "url": "https://www.washingtonexaminer.com/news/4849787/eight-hospitalized-vehicle-explosion-new-york-city/",
+   "source": "Washington Examiner",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T19:32:49.000Z"
+  },
   {
    "id": "c9vgg7l80jjdo",
    "title": "Storm Eric brings snow and ice warnings for parts of UK",
@@ -46,12 +87,52 @@
    "publishedAt": "2027-01-01T19:31:21.000Z"
   },
   {
-   "id": "50b610216ab27a39",
-   "title": "Jerusalem Daily: Israeli army vehicle tries to run over journalists",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/jerusalem-daily-israeli-army-vehicle-tries-to-run-over-journalists",
-   "source": "Al Jazeera",
+   "id": "5c990d767dc8e897",
+   "title": "Netflix: Όλες οι νέες σειρές και ταινίες που έρχονται τον Ιανουάριο του 2027 -Οι μεγάλες επιστροφές και οι πρεμιέρες που ξεχωρίζουν",
+   "url": "https://www.iefimerida.gr/zoi/netflix-seires-tainies-ianoyarios-2027",
+   "source": "iefimerida",
    "topic": "General",
-   "publishedAt": "2027-01-01T19:23:44.000Z"
+   "publishedAt": "2027-01-01T19:28:36.000Z"
+  },
+  {
+   "id": "fdb161e231c14df1",
+   "title": "Rose Bowl game postponed due to Southern California storm",
+   "url": "https://thehill.com/policy/sports-gaming/6311921-rose-bowl-game-postponed-due-to-southern-california-storm/",
+   "source": "The Hill",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T19:27:25.000Z"
+  },
+  {
+   "id": "e203c4b4848742f4",
+   "title": "Η Αργυρώ Μπαρμπαρίγου για το 2026: «Ήταν μια δύσκολη χρονιά για μένα -Γενικά συνέβησαν πολλά πράγματα και μπερδέματα»",
+   "url": "https://www.iefimerida.gr/zoi/argyro-mparmparigoy-2026-dyskoli-hronia-mperdemata",
+   "source": "iefimerida",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:26:56.000Z"
+  },
+  {
+   "id": "b305b5ead8871e30",
+   "title": "‘Clear and vibrant’: Amazon shoppers love this 55-inch 4K TV that’s now half off",
+   "url": "https://nypost.com/2027/01/01/shopping/insignia-tv-deal-50-off-on-amazon/",
+   "source": "New York Post",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:26:07.000Z"
+  },
+  {
+   "id": "7bd0e5374d46f16c",
+   "title": "Τραγωδία στη Λάρισα: Απανθρακωμένη εντοπίστηκε ηλικιωμένη γυναίκα μετά από πυρκαγιά σε σπίτι",
+   "url": "https://www.tanea.gr/2027/01/01/greece/tragodia-sti-larisa-apanthrakomeni-entopistike-ilikiomeni-gynaika-meta-apo-pyrkagia-se-spiti/",
+   "source": "Ta Nea",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:24:37.000Z"
+  },
+  {
+   "id": "2e8faa355d17425e",
+   "title": "Μητσοτάκης στο τουρκικό A Haber: «Για την τουρκοελληνική φιλία πρέπει πάντα να είμαστε αισιόδοξοι»",
+   "url": "https://www.lifo.gr/now/politics/mitsotakis-sto-toyrkiko-haber-gia-tin-toyrkoelliniki-filia-prepei-panta-na-eimaste",
+   "source": "LiFO",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T19:24:03.000Z"
   },
   {
    "id": "96e555b6fe9f5065",
@@ -62,6 +143,30 @@
    "publishedAt": "2027-01-01T19:22:36.000Z"
   },
   {
+   "id": "06b2f71512a187fa",
+   "title": "Helmet-stomping Baylor player opens up on shocking Texas Bowl scene",
+   "url": "https://nypost.com/2027/01/01/sports/helmet-stomping-baylor-player-micah-gifford-opens-up-on-shocking-texas-bowl-scene/",
+   "source": "New York Post",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:22:22.000Z"
+  },
+  {
+   "id": "08f6914a5403d22f",
+   "title": "Nostradamus predicts war over Turkey, ‘celestial fires’ and a bloody search for a ‘hidden treasure’ in 2027",
+   "url": "https://nypost.com/2027/01/01/lifestyle/nostradamus-predictions-2027-wildfires-cconomic-collapse-and-world-war/",
+   "source": "New York Post",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:22:15.000Z"
+  },
+  {
+   "id": "6d40bcae4e72151e",
+   "title": "Ινδία: Στους 72 οι νεκροί από τις χιονοστιβάδες στο Κασμίρ -Μάχη με τον χρόνο για τους αγνοούμενους [βίντεο]",
+   "url": "https://www.iefimerida.gr/kosmos/india-stoys-72-oi-nekroi-apo-tis-hionostibades",
+   "source": "iefimerida",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:19:57.000Z"
+  },
+  {
    "id": "26be0fcdc1d32d60",
    "title": "Καναδάς: Έκλεισε προσωρινά πιτσαρία μετά από φωτογραφίες εργαζομένου ξυπόλυτου πάνω σε πάγκο κουζίνας",
    "url": "https://www.protothema.gr/best-of-network/article/1936117/kanadas-ekleise-prosorina-pitsaria-meta-apo-fotografies-ergazomenou-xupolutou-pano-se-pago-kouzinas/",
@@ -70,12 +175,28 @@
    "publishedAt": "2027-01-01T19:18:39.000Z"
   },
   {
-   "id": "98cd493442ffd0ea",
-   "title": "Venezuelan opposition leader Machado calls for protests demanding elections",
-   "url": "https://www.aljazeera.com/news/2027/1/1/venezuelan-opposition-leader-machado-calls-for-protests-demanding-elections",
-   "source": "Al Jazeera",
+   "id": "f48ba1102f7039c6",
+   "title": "UK pulls embassy staff from Iran amid tensions",
+   "url": "https://thehill.com/policy/international/6311920-uk-pulls-embassy-staff-iran/",
+   "source": "The Hill",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T19:17:50.000Z"
+  },
+  {
+   "id": "74304360ffbcea25",
+   "title": "Τι συζήτησαν για το Ιράν ο Τραμπ με τον Άιζενκοτ",
+   "url": "https://www.tanea.gr/2027/01/01/world/ti-syzitisan-gia-to-iran-o-tramp-me-ton-aizenkot/",
+   "source": "Ta Nea",
    "topic": "General",
-   "publishedAt": "2027-01-01T19:15:02.000Z"
+   "publishedAt": "2027-01-01T19:15:29.000Z"
+  },
+  {
+   "id": "a58d6757570caa9c",
+   "title": "Cuba Has Been Increasing Drone Development, U.S. Spy Agencies Assert",
+   "url": "https://www.nytimes.com/2027/01/01/us/politics/cuba-drones.html",
+   "source": "New York Times",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T19:12:21.000Z"
   },
   {
    "id": "7366bddff59cc076",
@@ -86,12 +207,60 @@
    "publishedAt": "2027-01-01T19:08:52.000Z"
   },
   {
+   "id": "9411c302ff308f0d",
+   "title": "Want to save America in 2027? Run for school board",
+   "url": "https://www.washingtonexaminer.com/in_focus/4849778/want-to-save-america-in-2027-run-school-board/",
+   "source": "Washington Examiner",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T19:08:36.000Z"
+  },
+  {
+   "id": "e7ba54471e88499f",
+   "title": "Rose Bowl Game postponed for first time in history as storms and flooding hit Pasadena",
+   "url": "https://www.foxnews.com/outkick-sports/rose-bowl-game-postponed-first-time-history-storms-flooding-hit-pasadena",
+   "source": "Fox News",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:08:32.000Z"
+  },
+  {
    "id": "4c25bd996ed5fcc0",
    "title": "Βενεζουέλα: Η ηγέτιδα της αντιπολίτευσης Ματσάδο καλεί σε διαδηλώσεις με απαίτηση διεξαγωγή εκλογών",
    "url": "https://www.efsyn.gr/kosmos/1541941/venezoyela-i-igetida-tis-antipoliteysis-matsado-kalei-se-diadiloseis-me-apaitisi-diexagogi-eklogon/",
    "source": "Efsyn",
    "topic": "Politics",
    "publishedAt": "2027-01-01T19:07:50.000Z"
+  },
+  {
+   "id": "ce24285ed36d31fe",
+   "title": "Δασμοί, Ιράν και Κούβα: Το σχέδιο των Δημοκρατικών για τις πρώτες 100 ώρες στο Κογκρέσο",
+   "url": "https://www.lifo.gr/now/world/dasmoi-iran-kai-koyba-shedio-ton-dimokratikon-gia-tis-protes-100-ores-sto-kogkreso",
+   "source": "LiFO",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T19:07:03.000Z"
+  },
+  {
+   "id": "f9edb1451803b0be",
+   "title": "Αγαπημένε Άγιε Βασίλη… ARIS Edition",
+   "url": "https://www.tanea.gr/2027/01/01/sports/agapimene-agie-vasili-aris-edition/",
+   "source": "Ta Nea",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:06:00.000Z"
+  },
+  {
+   "id": "cb608ee2a22d56af",
+   "title": "Jemele Hill brings up Fox News in a 17-minute video asking if Caitlin Clark is a 'coach killer'",
+   "url": "https://www.foxnews.com/outkick-sports/jemele-hill-fox-news-17-minute-video-asking-caitlin-clark-coach-killer",
+   "source": "Fox News",
+   "topic": "General",
+   "publishedAt": "2027-01-01T19:03:18.000Z"
+  },
+  {
+   "id": "056f968d4f509f10",
+   "title": "Ukraine and Russia accuse each other of violating fragile New Year’s truce",
+   "url": "https://www.washingtonexaminer.com/news/world/4849769/ukraine-russia-accuse-violating-fragile-new-years-truce/",
+   "source": "Washington Examiner",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T19:03:09.000Z"
   },
   {
    "id": "fad64511b3e03956",
@@ -102,12 +271,60 @@
    "publishedAt": "2027-01-01T19:01:50.000Z"
   },
   {
+   "id": "beb868d75919646d",
+   "title": "3 Rappers Who Made Headlines for Everything Except Their Music in 2026",
+   "url": "https://www.vice.com/en/article/3-rappers-who-made-headlines-for-everything-except-their-music-in-2026/",
+   "source": "VICE",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T19:00:00.000Z"
+  },
+  {
+   "id": "9c75c363eb03f8df",
+   "title": "Multiple people hurt after vehicle explodes in New York City: FDNY",
+   "url": "https://thehill.com/homenews/state-watch/6311905-multiple-people-hurt-after-vehicle-explodes-in-new-york-city-fdny/",
+   "source": "The Hill",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T18:59:03.000Z"
+  },
+  {
+   "id": "b7515712a15f1f3b",
+   "title": "Clint Eastwood's ex-wife post first and last photos with the actor in moving Instagram tribute after his death",
+   "url": "https://www.foxnews.com/entertainment/clint-eastwood-ex-wife-post-first-last-photos-actor-moving-instagram-tribute-after-death",
+   "source": "Fox News",
+   "topic": "General",
+   "publishedAt": "2027-01-01T18:54:18.000Z"
+  },
+  {
+   "id": "8b0f3ce9f941128d",
+   "title": "Γαλλία: Σαρώνει η κακοκαιρία Έρικ - 400.000 νοικοκυριά χωρίς ρεύμα και προβλήματα στις μετακινήσεις",
+   "url": "https://www.lifo.gr/now/world/gallia-saronei-i-kakokairia-erik-400000-noikokyria-horis-reyma-kai-problimata-stis",
+   "source": "LiFO",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T18:50:03.000Z"
+  },
+  {
+   "id": "9bc3f06c7fafbfa2",
+   "title": "Lebanon Says 24 Security Officers Hurt in Hezbollah Protests",
+   "url": "https://www.nytimes.com/2027/01/01/world/middleeast/lebanon-new-years-eve-protests.html",
+   "source": "New York Times",
+   "topic": "General",
+   "publishedAt": "2027-01-01T18:40:55.000Z"
+  },
+  {
    "id": "496e1396e0cfccb6",
    "title": "Axios: Συνομιλία Τραμπ και Αϊζενκοτ για το Ιράν – Εξετάζονται νέες επιθέσεις",
    "url": "https://www.efsyn.gr/kosmos/1541935/axios-synomilia-tramp-kai-aizenkot-gia-to-iran-exetazontai-nees-epitheseis/",
    "source": "Efsyn",
    "topic": "Politics",
    "publishedAt": "2027-01-01T18:40:54.000Z"
+  },
+  {
+   "id": "4e2f5247ce6ba349",
+   "title": "Before Deadly Kashmir Avalanche, Villagers Warned of Danger Above Them",
+   "url": "https://www.nytimes.com/2027/01/01/world/asia/kashmir-avalanche-india-rescue.html",
+   "source": "New York Times",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T18:37:27.000Z"
   },
   {
    "id": "31584e1736ff60f0",
@@ -134,12 +351,52 @@
    "publishedAt": "2027-01-01T18:26:12.000Z"
   },
   {
+   "id": "3b3cb7ea973769ec",
+   "title": "Government accuses Houthis of shelling mosque in Yemen’s Taiz",
+   "url": "https://www.aljazeera.com/news/2027/1/1/government-accuses-houthis-of-shelling-mosque-in-yemens-taiz",
+   "source": "Al Jazeera",
+   "topic": "General",
+   "publishedAt": "2027-01-01T18:19:04.000Z"
+  },
+  {
+   "id": "f16339c045b2105f",
+   "title": "The Role of Trump’s Trustees in the Kennedy Center Chaos",
+   "url": "https://www.nytimes.com/2027/01/01/us/politics/kennedy-center-trump.html",
+   "source": "New York Times",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T18:18:52.000Z"
+  },
+  {
    "id": "c94ggked2rzjo",
    "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
    "url": "https://www.bbc.com/news/articles/c94ggked2rzjo",
    "source": "BBC News",
    "topic": "General",
    "publishedAt": "2027-01-01T18:18:02.000Z"
+  },
+  {
+   "id": "12d2b7271aa72537",
+   "title": "Israeli Strikes Kill 18 People in Gaza, Health Officials Say",
+   "url": "https://www.nytimes.com/2027/01/01/world/middleeast/gaza-israel-strikes.html",
+   "source": "New York Times",
+   "topic": "General",
+   "publishedAt": "2027-01-01T18:04:27.000Z"
+  },
+  {
+   "id": "d3023eb8dda04994",
+   "title": "The New Year’s Car Accident That Cost a Famous Rock Drummer His Arm",
+   "url": "https://www.vice.com/en/article/the-new-years-car-accident-that-cost-a-famous-rock-drummer-his-arm/",
+   "source": "VICE",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T18:00:00.000Z"
+  },
+  {
+   "id": "141e9de572861701",
+   "title": "How to regain control of your feed if you’re sticking with social media",
+   "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+   "source": "TechCrunch",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T18:00:00.000Z"
   },
   {
    "id": "cwlyy8dexke3o",
@@ -150,6 +407,22 @@
    "publishedAt": "2027-01-01T17:44:05.000Z"
   },
   {
+   "id": "d4c02e81fa25e91d",
+   "title": "Cuba relying on China to develop drones, US intel assessment claims",
+   "url": "https://www.aljazeera.com/news/2027/1/1/cuba-relying-on-china-to-develop-drones-us-intel-assessment-claims-report",
+   "source": "Al Jazeera",
+   "topic": "General",
+   "publishedAt": "2027-01-01T17:42:13.000Z"
+  },
+  {
+   "id": "59680f29ef359257",
+   "title": "Chappell Roan Teases Long-Awaited Album After ‘Worst Year of My Life’",
+   "url": "https://www.vice.com/en/article/chappell-roan-teases-long-awaited-album-after-worst-year-of-my-life/",
+   "source": "VICE",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T17:40:21.000Z"
+  },
+  {
    "id": "cmx22q790zl6o",
    "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
    "url": "https://www.bbc.com/news/articles/cmx22q790zl6o",
@@ -158,12 +431,52 @@
    "publishedAt": "2027-01-01T17:37:50.000Z"
   },
   {
+   "id": "5c69ee910cbd0b88",
+   "title": "Trump Aims McCarthy-Era Law at America’s Political Left",
+   "url": "https://theintercept.com/2027/01/01/trump-communist-control-act-left-dsa-nspm7/",
+   "source": "The Intercept",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T17:18:42.000Z"
+  },
+  {
+   "id": "d9a056c4e24f4bfe",
+   "title": "Reform UK rapidly increases online ads and goes on hiring spree after £72m donation",
+   "url": "https://www.theguardian.com/politics/2027/jan/01/reform-uk-rapidly-increases-online-ads-and-goes-on-hiring-spree-after-72m-donation",
+   "source": "The Guardian",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T17:06:05.000Z"
+  },
+  {
    "id": "c963a1607a6f1a90",
    "title": "Bacterial debris can reset cells' internal clocks",
    "url": "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks/",
    "source": "Ars Technica",
    "topic": "Technology",
    "publishedAt": "2027-01-01T17:01:02.000Z"
+  },
+  {
+   "id": "5090f6b18d178f66",
+   "title": "SPACs are back, and robot makers are lining up to use them",
+   "url": "https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/",
+   "source": "TechCrunch",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T17:00:00.000Z"
+  },
+  {
+   "id": "036cbc52a8fcb01e",
+   "title": "Nigel Farage marries partner Laure Ferrari with Reform ally George Cottrell as best man",
+   "url": "https://www.theguardian.com/politics/2027/jan/01/nigel-farage-marries-laure-ferrari-george-cottrell-best-man",
+   "source": "The Guardian",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T16:54:55.000Z"
+  },
+  {
+   "id": "8cf8209783358869",
+   "title": "Ανδρουλάκης: «Το 2027 όλοι μαζί μπορούμε να κάνουμε πράξη την πολιτική αλλαγή»",
+   "url": "https://thepressproject.gr/androulakis-to-2027-oloi-mazi-boroume-na-kanoume-praxi-tin-politiki-allagi/",
+   "source": "The Press Project",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T16:43:56.000Z"
   },
   {
    "id": "cmzxx0gyj8k0o",
@@ -182,12 +495,36 @@
    "publishedAt": "2027-01-01T16:21:15.000Z"
   },
   {
+   "id": "0304626231f1e3b2",
+   "title": "Το Ισραήλ σκότωσε 18 Παλαιστίνιους στη Γάζα ανήμερα Πρωτοχρονιάς",
+   "url": "https://thepressproject.gr/to-israil-skotose-18-palaistinious-sti-gaza-animera-protochronias/",
+   "source": "The Press Project",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T16:17:35.000Z"
+  },
+  {
+   "id": "ad5603928d63241f",
+   "title": "Review: Puccini’s ‘Fanciulla,’ Newly Staged at the Met Opera",
+   "url": "https://www.nytimes.com/2027/01/01/arts/music/la-fanciulla-del-west-puccini-met-opera-review.html",
+   "source": "New York Times",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T16:03:29.000Z"
+  },
+  {
    "id": "beb9e50742ccf2e3",
    "title": "Top 5 Capitol Hill immigration blowups of 2026: From Republican infighting to sanctuary city clashes",
    "url": "https://www.foxnews.com/politics/top-5-capitol-hill-immigration-blowups-2026-republican-infighting-sanctuary-city-clashes",
    "source": "Fox News",
    "topic": "Politics",
    "publishedAt": "2027-01-01T16:00:23.000Z"
+  },
+  {
+   "id": "ec862c2b9df1e4f3",
+   "title": "Geese on the Grammys, Psyop Accusations and the Perils of Being Cool",
+   "url": "https://www.nytimes.com/2027/01/01/arts/music/geese-popcast-interview-cameron-winter-grammys.html",
+   "source": "New York Times",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T15:53:06.000Z"
   },
   {
    "id": "04cdca0372d53a9f",
@@ -198,12 +535,36 @@
    "publishedAt": "2027-01-01T15:49:49.000Z"
   },
   {
+   "id": "6d60b2f7b6982730",
+   "title": "Argentina’s Milei leans on Trump friendship in push to win Falklands from U.K.",
+   "url": "https://www.washingtonpost.com/world/2027/01/01/argentinas-milei-leans-trump-friendship-push-win-falklands-uk/",
+   "source": "Washington Post",
+   "topic": "General",
+   "publishedAt": "2027-01-01T15:37:39.000Z"
+  },
+  {
+   "id": "17ab4ead1943e89a",
+   "title": "See how the world celebrated to welcome in 2027",
+   "url": "https://www.washingtonpost.com/world/2027/01/01/see-how-world-celebrated-welcome-2027/",
+   "source": "Washington Post",
+   "topic": "General",
+   "publishedAt": "2027-01-01T15:28:59.000Z"
+  },
+  {
    "id": "cmy44k8v3pk1o",
    "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
    "url": "https://www.bbc.com/news/articles/cmy44k8v3pk1o",
    "source": "BBC News",
    "topic": "General",
    "publishedAt": "2027-01-01T15:21:46.000Z"
+  },
+  {
+   "id": "7754b445f6150677",
+   "title": "Διάψευση από το Ιράν για στρατιωτική βοήθεια στην Κούβα: «Πρόκειται για ένα κατάφωρο ψέμα»",
+   "url": "https://thepressproject.gr/diapsefsi-apo-to-iran-gia-stratiotiki-voitheia-stin-kouva-prokeitai-gia-ena-kataforo-psema/",
+   "source": "The Press Project",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T15:17:30.000Z"
   },
   {
    "id": "d78118109f334a6e",
@@ -238,12 +599,28 @@
    "publishedAt": "2027-01-01T14:44:40.000Z"
   },
   {
+   "id": "43472f95bd9ba213",
+   "title": "From Manicures to Munitions: Ukraine’s Drone Makers Find a Hidden Weapon",
+   "url": "https://www.nytimes.com/2027/01/01/world/europe/ukraine-drones-russia-war.html",
+   "source": "New York Times",
+   "topic": "General",
+   "publishedAt": "2027-01-01T14:22:17.000Z"
+  },
+  {
    "id": "9b29e9cfd2be5db6",
    "title": "Black Box: The Chatbots | The Line | Episode 5",
    "url": "https://www.theguardian.com/technology/video/2027/jan/01/black-box-the-chatbots-the-line-episode-5",
    "source": "The Guardian",
    "topic": "Technology",
    "publishedAt": "2027-01-01T14:00:22.000Z"
+  },
+  {
+   "id": "4a9d88715a60deaf",
+   "title": "Want a Federal Tax Credit? You Can Donate to a New Scholarship Group.",
+   "url": "https://www.nytimes.com/2027/01/01/your-money/want-a-federal-tax-credit-you-can-donate-to-a-new-scholarship-group.html",
+   "source": "New York Times",
+   "topic": "Economics",
+   "publishedAt": "2027-01-01T14:00:05.000Z"
   },
   {
    "id": "142bad2fb68e11f7",
@@ -278,6 +655,22 @@
    "publishedAt": "2027-01-01T13:37:55.000Z"
   },
   {
+   "id": "434338d2f7106af7",
+   "title": "Happy Prime New Year!",
+   "url": "https://reason.com/volokh/2027/01/01/happy-prime-new-year/",
+   "source": "Reason",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T13:01:05.000Z"
+  },
+  {
+   "id": "15398b2c13903dc4",
+   "title": "Nuclear plant could be built in south Wales without UK government signoff",
+   "url": "https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff",
+   "source": "The Guardian",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T13:00:20.000Z"
+  },
+  {
    "id": "0a21b77179b3538e",
    "title": "Ilhan Omar probe: Everything you need to know about the case against the progressive lawmaker",
    "url": "https://www.foxnews.com/politics/ilhan-omar-probe-everything-need-know-case-against-progressive-lawmaker",
@@ -286,12 +679,28 @@
    "publishedAt": "2027-01-01T13:00:05.000Z"
   },
   {
+   "id": "85215383674dd877",
+   "title": "Gavin Newsom's Legacy: Lots of Talk, Not Much Action",
+   "url": "https://reason.com/2027/01/01/gavin-newsoms-legacy-lots-of-talk-not-much-action/",
+   "source": "Reason",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T12:30:10.000Z"
+  },
+  {
    "id": "4ad020d510fccbe6",
    "title": "Trump weighs new attacks on Iran. And, what the world can expect for the year ahead",
    "url": "https://www.npr.org/2027/01/01/g-s1-162026/up-first-newsletter-trump-iran-east-potomac-park-canada-tariffs-world-changes-2027",
    "source": "NPR",
    "topic": "General",
    "publishedAt": "2027-01-01T12:23:19.000Z"
+  },
+  {
+   "id": "b4eebad193b6ef9f",
+   "title": "Our Copyright Laws Are Too Complex. Just Ask Dick Tracy.",
+   "url": "https://reason.com/2027/01/01/our-copyright-laws-are-too-complex-just-ask-dick-tracy/",
+   "source": "Reason",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T12:00:49.000Z"
   },
   {
    "id": "0322ee421f0e0062",
@@ -374,12 +783,84 @@
    "publishedAt": "2027-01-01T11:00:00.000Z"
   },
   {
+   "id": "896db9ae3a843b57",
+   "title": "Ranking All the Democrats Definitely, Probably, Maybe Not Running for President",
+   "url": "https://theintercept.com/2027/01/01/ranking-democrats-running-president-2028/",
+   "source": "The Intercept",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T11:00:00.000Z"
+  },
+  {
    "id": "cmlyy8yv9z7yo",
    "title": "Energy bills rise for millions as price cap jumps by 26%",
    "url": "https://www.bbc.com/news/articles/cmlyy8yv9z7yo",
    "source": "BBC News",
    "topic": "Economics",
    "publishedAt": "2027-01-01T10:43:50.000Z"
+  },
+  {
+   "id": "51ff0d7ea3167109",
+   "title": "Trump’s Ban on Payments to Somalia May Backfire",
+   "url": "https://www.nytimes.com/2027/01/01/business/economy/somalia-trump-remittances-ban.html",
+   "source": "New York Times",
+   "topic": "Economics",
+   "publishedAt": "2027-01-01T10:02:02.000Z"
+  },
+  {
+   "id": "0b2626ee2b5e9ece",
+   "title": "Movie Ticket Sales Hit a 7-Year High. But the Celebration May Be Brief.",
+   "url": "https://www.nytimes.com/2027/01/01/business/media/movie-ticket-sales-surge-2026.html",
+   "source": "New York Times",
+   "topic": "Economics",
+   "publishedAt": "2027-01-01T10:01:46.000Z"
+  },
+  {
+   "id": "a35fad9995aa4f79",
+   "title": "8 Things Our Critics Are Looking Forward to in 2027",
+   "url": "https://www.nytimes.com/2027/01/01/arts/tv-movie-art-picks-2027.html",
+   "source": "New York Times",
+   "topic": "Culture",
+   "publishedAt": "2027-01-01T10:00:50.000Z"
+  },
+  {
+   "id": "82f87965208ff2ad",
+   "title": "Democrats have a strategy to make the most of investigating Trump",
+   "url": "https://www.washingtonpost.com/politics/2027/01/01/how-democrats-are-strategizing-make-most-investigating-trump/",
+   "source": "Washington Post",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T10:00:00.000Z"
+  },
+  {
+   "id": "8937471ef253a369",
+   "title": "House lawmakers aiming for child-friendly rule changes in next Congress",
+   "url": "https://www.washingtonpost.com/politics/2026/11/29/house-lawmakers-aiming-child-friendly-changes-next-congress/",
+   "source": "Washington Post",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T10:00:00.000Z"
+  },
+  {
+   "id": "48622e955f0216a4",
+   "title": "How the new GOP minority leaders plan to navigate the Democratic majority",
+   "url": "https://www.washingtonpost.com/politics/2027/01/01/how-new-gop-minority-leaders-plan-navigate-new-democratic-majority/",
+   "source": "Washington Post",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T10:00:00.000Z"
+  },
+  {
+   "id": "474ae44e58b48dd7",
+   "title": "The nation’s cartoonists on the week in politics",
+   "url": "https://www.politico.com/gallery/2027/01/01/the-nations-cartoonists-on-the-week-in-politics-01231920",
+   "source": "Politico",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T10:00:00.000Z"
+  },
+  {
+   "id": "8bcbf07c7a1c3ec7",
+   "title": "A Treaty to Ban Nuclear Weapons Takes on the Threat of Artificial Intelligence",
+   "url": "https://theintercept.com/2027/01/01/nuclear-weapons-ban-treaty-ican/",
+   "source": "The Intercept",
+   "topic": "Politics",
+   "publishedAt": "2027-01-01T10:00:00.000Z"
   },
   {
    "id": "5cd6e3dd33172082",
@@ -430,6 +911,14 @@
    "publishedAt": "2027-01-01T04:10:27.000Z"
   },
   {
+   "id": "5bb19c09f26571a0",
+   "title": "Trump Chooses E.P.A. Administrator Lee Zeldin as Acting Ambassador to the U.N.",
+   "url": "https://www.nytimes.com/2026/12/31/us/politics/epa-lee-zeldin-acting-un-ambassador.html",
+   "source": "New York Times",
+   "topic": "Environment",
+   "publishedAt": "2027-01-01T03:51:21.000Z"
+  },
+  {
    "id": "cxlyyqglyr4jo",
    "title": "Poker player, pilot and part-time wrestler among new Traitors contestants",
    "url": "https://www.bbc.com/news/articles/cxlyyqglyr4jo",
@@ -444,6 +933,30 @@
    "source": "BBC News",
    "topic": "Society",
    "publishedAt": "2027-01-01T01:43:13.000Z"
+  },
+  {
+   "id": "2f489e71c9138c7b",
+   "title": "N.Y. Hospital Made Lucrative Deals to Give U.S. Organs to Overseas Patients",
+   "url": "https://www.nytimes.com/2026/12/31/us/organ-transplants-tourism-foreign.html",
+   "source": "New York Times",
+   "topic": "Society",
+   "publishedAt": "2027-01-01T01:05:19.000Z"
+  },
+  {
+   "id": "212a22a69440637c",
+   "title": "The government squeezes in one more startup stake before 2027",
+   "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+   "source": "TechCrunch",
+   "topic": "Technology",
+   "publishedAt": "2027-01-01T00:27:13.000Z"
+  },
+  {
+   "id": "126ba6b5cd52af50",
+   "title": "Trump to raise tariffs on Canadian cars and auto parts to 35 percent",
+   "url": "https://www.washingtonpost.com/business/2026/12/31/trump-raise-tariffs-canadian-cars-auto-parts-35-percent/",
+   "source": "Washington Post",
+   "topic": "General",
+   "publishedAt": "2027-01-01T00:19:31.000Z"
   },
   {
    "id": "cvy0ee88rwpxo",
@@ -484,6 +997,14 @@
    "source": "The Guardian",
    "topic": "Environment",
    "publishedAt": "2026-12-31T22:48:10.000Z"
+  },
+  {
+   "id": "e117c9aacddc15ce",
+   "title": "El Niño’s Havoc in California Is ‘Just the Beginning,’ Scientists Say",
+   "url": "https://www.nytimes.com/2026/12/31/climate/el-nino-atmospheric-river-extreme-weather.html",
+   "source": "New York Times",
+   "topic": "Environment",
+   "publishedAt": "2026-12-31T21:26:24.000Z"
   },
   {
    "id": "5c3caa5743120a78",
@@ -548,6 +1069,14 @@
    "source": "Fox News",
    "topic": "Technology",
    "publishedAt": "2026-12-31T14:28:54.000Z"
+  },
+  {
+   "id": "5875eaefd6db47a6",
+   "title": "Poll: Democratic voters have a long list of deal-breakers. Republicans don’t.",
+   "url": "https://www.politico.com/news/2026/12/30/poll-democratic-voters-have-a-long-list-of-dealbreakers-republicans-dont-01231176",
+   "source": "Politico",
+   "topic": "Politics",
+   "publishedAt": "2026-12-31T14:00:09.000Z"
   },
   {
    "id": "cvj66889373do",
@@ -630,6 +1159,22 @@
    "publishedAt": "2026-12-31T05:00:42.000Z"
   },
   {
+   "id": "77d0ec7832324a81",
+   "title": "A Spy Warning, Trump’s Silence and the Undoing of Nvidia CEO Jensen Huang",
+   "url": "https://www.nytimes.com/2026/12/30/technology/nvidia-jensen-huang-megaspeed-spy-trump.html",
+   "source": "New York Times",
+   "topic": "Technology",
+   "publishedAt": "2026-12-31T02:43:03.000Z"
+  },
+  {
+   "id": "4f6f89df230a52b1",
+   "title": "26 Wuerker cartoons that defined 2026",
+   "url": "https://www.politico.com/cartoons/2026/12/30/matt-wuerker-cartoons-year-in-review-2026-01224260",
+   "source": "Politico",
+   "topic": "Politics",
+   "publishedAt": "2026-12-31T02:03:23.000Z"
+  },
+  {
    "id": "cm933gg8dwl2o",
    "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
    "url": "https://www.bbc.com/news/articles/cm933gg8dwl2o",
@@ -654,12 +1199,36 @@
    "publishedAt": "2026-12-30T22:16:49.000Z"
   },
   {
+   "id": "d1bd898e0a939066",
+   "title": "Trump Administration Reinstates Mining Leases Near Boundary Waters Canoe Area",
+   "url": "https://www.nytimes.com/2026/12/30/climate/mining-leases-minnesota-boundary-waters.html",
+   "source": "New York Times",
+   "topic": "Environment",
+   "publishedAt": "2026-12-30T21:18:40.000Z"
+  },
+  {
+   "id": "0f852ffb24e9dfdf",
+   "title": "A $263 Million E.R. Bill Was a Typo. Medical Arbitrators Approved It Anyway.",
+   "url": "https://www.nytimes.com/2026/12/30/upshot/doctors-billing-disputes-errors.html",
+   "source": "New York Times",
+   "topic": "Society",
+   "publishedAt": "2026-12-30T21:04:13.000Z"
+  },
+  {
    "id": "cm2dd4wnnnpko",
    "title": "Mother of Henry Nowak's killer launches legal challenge ahead of deportation",
    "url": "https://www.bbc.com/news/articles/cm2dd4wnnnpko",
    "source": "BBC News",
    "topic": "Politics",
    "publishedAt": "2026-12-30T18:35:33.000Z"
+  },
+  {
+   "id": "e8489d1ec8dbeebb",
+   "title": "How Elon Musk Copied Anthropic’s A.I. and Got Caught",
+   "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+   "source": "New York Times",
+   "topic": "Technology",
+   "publishedAt": "2026-12-30T18:35:09.000Z"
   },
   {
    "id": "cwm22x8rrjvgo",
@@ -678,6 +1247,14 @@
    "publishedAt": "2026-12-30T17:59:14.000Z"
   },
   {
+   "id": "e486daaf3ced8601",
+   "title": "Searching for Meaning in a ‘Biological Age Test’",
+   "url": "https://www.nytimes.com/2026/12/30/science/biological-age-test-sisters.html",
+   "source": "New York Times",
+   "topic": "Society",
+   "publishedAt": "2026-12-30T15:00:06.000Z"
+  },
+  {
    "id": "a5f19431adc4e47e",
    "title": "In 2026, filmmaking turned to the artifice of storytelling",
    "url": "https://www.npr.org/2026/12/30/nx-s1-6095111/2026-in-review-you-can-see-everything-reality-tv-movies-digger",
@@ -692,6 +1269,38 @@
    "source": "WIRED",
    "topic": "Environment",
    "publishedAt": "2026-12-30T11:30:00.000Z"
+  },
+  {
+   "id": "e4ce4bc0da1c712d",
+   "title": "In praise of pessimistic newspapers",
+   "url": "https://www.economist.com/finance-and-economics/2026/12/30/in-praise-of-pessimistic-newspapers",
+   "source": "The Economist",
+   "topic": "Economics",
+   "publishedAt": "2026-12-30T11:23:28.000Z"
+  },
+  {
+   "id": "28bb832ea21294db",
+   "title": "Which stock markets did best in 2026?",
+   "url": "https://www.economist.com/finance-and-economics/2026/12/30/which-stock-markets-did-best-in-2026",
+   "source": "The Economist",
+   "topic": "Economics",
+   "publishedAt": "2026-12-30T11:20:53.000Z"
+  },
+  {
+   "id": "6f7e66a1062a6ac4",
+   "title": "China’s modest tax reform reveals a worrying lack of fiscal courage",
+   "url": "https://www.economist.com/finance-and-economics/2026/12/30/chinas-modest-tax-reform-reveals-a-worrying-lack-of-fiscal-courage",
+   "source": "The Economist",
+   "topic": "Economics",
+   "publishedAt": "2026-12-30T11:17:39.000Z"
+  },
+  {
+   "id": "3cfa6b357997deb7",
+   "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
+   "url": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
+   "source": "New York Times",
+   "topic": "Technology",
+   "publishedAt": "2026-12-30T10:17:27.000Z"
   },
   {
    "id": "dc568e2e3f017ec2",
@@ -748,6 +1357,54 @@
    "source": "BBC News",
    "topic": "Society",
    "publishedAt": "2026-12-29T03:11:34.000Z"
+  },
+  {
+   "id": "743c8a0594f0b289",
+   "title": "Palestinians Stream Back to Northern Gaza on Foot",
+   "url": "https://www.wsj.com/articles/palestinians-flock-back-to-northern-gaza-on-foot-after-hostage-release-breakthrough-3f60e2db",
+   "source": "Wall Street Journal",
+   "topic": "General",
+   "publishedAt": "2025-01-27T19:23:00.000Z"
+  },
+  {
+   "id": "982cbde164191715",
+   "title": "Leading China Property Developer Reports Huge loss, in Sign of Widening Real-Estate Woes",
+   "url": "https://www.wsj.com/articles/even-chinas-property-stalwart-isnt-immune-from-the-crisis-19799863",
+   "source": "Wall Street Journal",
+   "topic": "General",
+   "publishedAt": "2025-01-27T17:32:00.000Z"
+  },
+  {
+   "id": "09563148c4dbb30c",
+   "title": "Freed Israeli Hostages Still Had Shrapnel in Their Bodies From Oct. 7 Attack",
+   "url": "https://www.wsj.com/articles/freed-israeli-hostages-still-had-shrapnel-in-their-bodies-from-oct-7-attack-3de8cd1e",
+   "source": "Wall Street Journal",
+   "topic": "General",
+   "publishedAt": "2025-01-27T17:12:00.000Z"
+  },
+  {
+   "id": "645c5eed5e29b78c",
+   "title": "Wall Street Banks Prepare to Sell Billions of Dollars of X Loans",
+   "url": "https://www.wsj.com/articles/wall-street-banks-prepare-to-sell-billions-of-dollars-of-x-loans-c609beb1",
+   "source": "Wall Street Journal",
+   "topic": "Economics",
+   "publishedAt": "2025-01-24T20:37:00.000Z"
+  },
+  {
+   "id": "06b214cd5d69fc7b",
+   "title": "Canada to Provide $720 Million to Canada Post to Avoid Insolvency at Mail Service",
+   "url": "https://www.wsj.com/articles/canada-to-provide-720-million-to-canada-post-to-avoid-insolvency-at-mail-service-fc09a6b9",
+   "source": "Wall Street Journal",
+   "topic": "Economics",
+   "publishedAt": "2025-01-24T20:13:00.000Z"
+  },
+  {
+   "id": "f86115571aba35eb",
+   "title": "Amazon Willing to Discuss Quebec Shutdown With Canadian Officials",
+   "url": "https://www.wsj.com/articles/amazon-willing-to-discuss-quebec-shutdown-with-canadian-officials-610e5f59",
+   "source": "Wall Street Journal",
+   "topic": "Economics",
+   "publishedAt": "2025-01-24T19:15:00.000Z"
   }
  ]
 }
