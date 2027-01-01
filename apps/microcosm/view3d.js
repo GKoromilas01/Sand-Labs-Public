@@ -151,7 +151,7 @@ export async function createView3D(host,onProgress){
  cv.addEventListener('wheel',e=>{e.preventDefault();st.dist*=e.deltaY>0?1.1:.91},{passive:false});
  function resize(){const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
  addEventListener('resize',resize);
- const sky={day:new THREE.Color(0xbcd3dc),night:new THREE.Color(0x1d2c47)};scene.background=new THREE.Color(0xbcd3dc);scene.fog=new THREE.Fog(0xbcd3dc,120,420);
+ const sky={day:new THREE.Color(0xbcd3dc),night:new THREE.Color(0x4a6290)};scene.background=new THREE.Color(0xbcd3dc);scene.fog=new THREE.Fog(0xbcd3dc,120,420);
  let nightA=0,lastNow=0,t0=0;
  // ---- atmosphere (0.42): sun and moon cross the sky, warm dawn and dusk, stars, clouds, rain, snow, fireflies ----
  const skyG=new THREE.Group();scene.add(skyG);
@@ -183,9 +183,9 @@ export async function createView3D(host,onProgress){
   // sky colour: day -> warm at dawn/dusk -> night, greyer in bad weather
   scene.background.copy(sky.day).lerp(WARM,warm*.45).lerp(sky.night,nightA).lerp(GREY,wxI*.55*(1-nightA*.6));scene.fog.color.copy(scene.background);
   scene.fog.near=120-70*wxI;scene.fog.far=420-230*wxI;
-  hemi.intensity=(.9-.36*nightA)*(1-.3*wxI);
+  hemi.intensity=(.9-.12*nightA)*(1-.3*wxI);
   tmp.copy(SUNH).lerp(SUNW,warm).lerp(MOONC,nightA);sun.color.copy(tmp);
-  sun.intensity=((1.5*Math.min(1,.35+elev*1.3))*(1-nightA)+.3*nightA)*(1-.55*wxI);
+  sun.intensity=((1.5*Math.min(1,.35+elev*1.3))*(1-nightA)+.75*nightA)*(1-.55*wxI);
   sun.position.set(st.x+dirx/L*90,ey/L*90,st.z+dirz/L*90);sun.target.position.set(st.x,0,st.z);
   // sky objects follow the camera target
   skyG.position.set(st.x,0,st.z);
