@@ -1,3 +1,5 @@
+> **AI READ FIRST:** the verified quick map (latest versions, where every file lives, owner rules) is `docs/MASTER-HANDOFF.md` section 0 in the PRIVATE repo GKoromilas01/Sand-Labs-Applications. It overrides older notes in this file. Shattered Crowns is on Cloudflare R2 only. Never ask the owner for files listed there.
+
 ## Shattered Crowns moved — 1 January 2027
 The game is hosted on Cloudflare R2 and the hub card opens it directly (https://pub-a21bf2b5da6a4be78257bb419ab7ab1a.r2.dev/index.html). Owner decision: no game files or game staging on GitHub. Removed previews/, apps/shattered-crowns/, sc-online-release.json, scripts/stage-sc-online.py and the private-release download step of the publish workflow (which also used to overwrite the card link). Do not restore. Details: Sand-Labs-Applications docs/SHATTERED-CROWNS-HOSTING.md.
 
