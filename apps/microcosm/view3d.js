@@ -208,7 +208,7 @@ export async function createView3D(host,onProgress){
  const view={on:false,renderer,st,weather(){return wxName},
   show(v){view.on=v;cv.style.display=v?'block':'none';if(v)resize()},
   setPick(fn){onPick=fn},
-  focus(c){const a=people.get(c.id);st.x=X3(c.x);st.z=Z3(c.y);if(st.dist>60)st.dist=30},
+  focus(c,d){const a=people.get(c.id);st.x=X3(c.x);st.z=Z3(c.y);if(d)st.dist=d;else if(st.dist>60)st.dist=30},
   follow(c){follow=c},
   pickAt(px,py,w){const r=cv.getBoundingClientRect();let best=null,bd=34;const v=new THREE.Vector3();for(const [id,a] of people){v.set(a.x,height(a.x,a.z)+(a.kind==='child'?.7:1),a.z).project(cam);if(v.z>1)continue;const sx=(v.x*.5+.5)*r.width+r.left,sy=(-v.y*.5+.5)*r.height+r.top,d=Math.hypot(sx-px,sy-py);if(d<bd){bd=d;best=a.c}}return best},
   frame(w,now,info){
