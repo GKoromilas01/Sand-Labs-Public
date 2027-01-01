@@ -633,16 +633,6 @@
       "bytes": 3256
     },
     {
-      "path": "apps/shattered-crowns/index.html",
-      "sha256": "8b70be33fda858d8a6ec5e847e4eb4e83e47b3121a969551becc8d9d8682c479",
-      "bytes": 1617
-    },
-    {
-      "path": "apps/shattered-crowns/presentation-ui.js",
-      "sha256": "8734f95144c7503af948127a3c3a8fde34aeb27ffeb4c6ed18f468c043b16ff1",
-      "bytes": 3448
-    },
-    {
       "path": "apps/softone-advisor/guide.js",
       "sha256": "d0c2804ae3b501b2fb2e64c6c28cc916396cc783f09d36e9677fe45827bd16c6",
       "bytes": 3360
@@ -743,54 +733,9 @@
       "bytes": 1058
     },
     {
-      "path": "downloads/shattered-crowns-0.70-play.zip",
-      "sha256": "6c4e8f2cd4e3df6445efa40071bf30e22aa6d34bbaf217a05fa66fa19739f915",
-      "bytes": 54590100
-    },
-    {
       "path": "index.html",
       "sha256": "7b6791181ec76692a41bcc7ed37f1b9eef95a48d3cd0c79930027f6353a67274",
       "bytes": 23047
-    },
-    {
-      "path": "previews/shattered-crowns-0.68/index.html",
-      "sha256": "521ba8cfbbfb2c109ce670c74d1876fe44b882ae0c15f13321770f3ca101d5e2",
-      "bytes": 51185610
-    },
-    {
-      "path": "previews/shattered-crowns-0.68/provenance.json",
-      "sha256": "9acfa08b7b3e49e9f0b4ab27f8d63538b1bdb51ed6defde8e554d1cda0c64e2f",
-      "bytes": 286
-    },
-    {
-      "path": "previews/shattered-crowns-0.69/index.html",
-      "sha256": "d60aa3e689451d7fb1bfd43a92a1a1a1cfa9288d3a22d816dbb08731fe9906da",
-      "bytes": 51193077
-    },
-    {
-      "path": "previews/shattered-crowns-0.69/release-manifest.json",
-      "sha256": "f78bb28670733fabc25f00fca11a8675fc13ed2dd93418eb865a9f2dcf8c01ea",
-      "bytes": 319
-    },
-    {
-      "path": "previews/shattered-crowns-0.69/release.json",
-      "sha256": "35be6d90cd6d1007826247643599529fad9e75d43cfc2286dd35ffe4ee5e87a2",
-      "bytes": 152
-    },
-    {
-      "path": "previews/shattered-crowns-0.70/index.html",
-      "sha256": "84dfab651138a33e9c3d87b8682fd1422bb5b9e635b2a284d6b7c99cf4a362ca",
-      "bytes": 71456921
-    },
-    {
-      "path": "previews/shattered-crowns-0.70/release-manifest.json",
-      "sha256": "a145368fc1f7eee9a11ce8f241bb8b9f1294de9f9be5fb84b6d36645c654c20d",
-      "bytes": 319
-    },
-    {
-      "path": "previews/shattered-crowns-0.70/release.json",
-      "sha256": "e6403a98793bb8b90218b81e1e3d4a2172b78bdbfa797a7eb755623f4edff9f5",
-      "bytes": 157
     },
     {
       "path": "projects.json",
