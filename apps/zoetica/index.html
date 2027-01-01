@@ -3,7 +3,7 @@
 <head><script src="../shared/sand-music.js?v=3"></script><script src="../shared/profile-core.js?v=1"></script><script src="../shared/profile-config.js?v=2"></script><script src="../shared/profile-bootstrap.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Zoetica — v0.18</title>
+<title>Zoetica — v0.19</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#03121c;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#dff6ff;user-select:none;-webkit-user-select:none}
@@ -243,7 +243,7 @@ canvas#c{display:block;cursor:crosshair;touch-action:none}
 <div id="actions" class="hidden"><button id="filmsBtn">Films (F)</button><button id="journeyBtn">Journey (J)</button><button id="dashBtn">Dash (Space)</button><button id="evoBtn">Evolve (E)</button><button id="leaveBtn" class="hidden ready">Leave the water</button></div>
 <div id="hint" class="hidden">Move: mouse, touch or WASD · Dash: Space · Evolve: E · Tree: T · Films: F · Call kin: C · Carry stones to your nest (on land)</div>
 <button type="button" id="zoeticaAccountEntry" style="position:fixed;right:12px;bottom:32px;z-index:9">My account / Save</button><div id="saveDesk" style="position:fixed;bottom:100px;left:12px;z-index:25;max-width:calc(100vw - 24px);background:#102836;padding:8px;border-radius:10px;font-size:12px"><button id="saveBtn">Save now</button> <button id="backupBtn">Download backup</button> <button id="restoreBtn">Restore file</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><div id="saveStatus" role="status">Autosaves every 8 seconds while playing. Backups use save format 1.</div><div id="restoreConfirm" hidden><span id="restoreName"></span> replaces your current life. <button id="restoreApply">Replace with backup</button> <button id="restoreCancel">Cancel</button></div></div>
-<div id="ver">Zoetica v0.18</div>
+<div id="ver">Zoetica v0.19</div>
 
 <div id="title" class="overlay">
   <div class="card">
@@ -1575,6 +1575,7 @@ const JOURNEY=[
  {id:'teach',title:'Kin that copy you',goal:'After the night, bring a stone to your nest, then press C within 8 seconds to show your kin. Do it 3 times.',done:()=>stage==='land'&&!!lp&&(lp.taught||0)>=3},
  {id:'wear',title:'Tools that wear out',goal:'A stone cracks every 30 seconds. Keep 3 stones in your nest for 40 seconds in total.',done:()=>stage==='land'&&!!lp&&(lp.kept||0)>=40},
  {id:'share',title:'Share the catch',goal:'Near your nest, with 2 stones in stock, press C to share with your kin. Do it 3 times.',done:()=>stage==='land'&&!!lp&&(lp.shared||0)>=3},
+ {id:'gifts',title:'Gifts of the wild',goal:'On land, pick up 3 special items: glowing crystals, green repair drops or current seeds.',done:()=>stage==='land'&&((itemStats.mineral||0)+(itemStats.repair||0)+(itemStats.current||0))>=3},
  {id:'finale',title:'Master of the land',goal:'Grow your land creature to its maximum size.',done:()=>stage==='land'&&!!lp&&lp.g.size>=5&&(lp.calls||0)>=5&&(lp.camp||0)>=60&&(lp.vigil||0)>=45&&(lp.taught||0)>=3&&(lp.kept||0)>=40&&(lp.shared||0)>=3}
 ];
 const JOURNEY_END={eyebrow:'THE END \u00b7 FOR NOW',title:'Your genes made it.',lines:['From a single cell in a warm sea to a creature that rules the land: every step was paid for in DNA.','Richard Dawkins described living things as survival machines built by their genes. Your creature is one more link in a chain that has kept copying itself for almost four billion years.','You can keep playing, or start a new life and take a different path.']};

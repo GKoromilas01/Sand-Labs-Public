@@ -20,6 +20,7 @@ const CHAPTERS=[
  {id:'inspector',title:{el:'Ο επιθεωρητής',en:'The inspector'},goal:{el:'Ο επιθεωρητής κατέβηκε στο λιμάνι. Δείξε του ότι το νησί ζει.',en:'The inspector has landed at the harbour. Show him that the island is alive.'},done:s=>s.inspectorMet},
  {id:'room',title:{el:'Το δωμάτιο με θέα',en:'The room with a view'},goal:{el:'Παράρτημα Β (κληρονομιά): διάβασε τη διαθήκη στην αίθουσα, μάζεψε μερίδιο, κλειδί και θέα από τρεις συγγενείς, και άνοιξε το δωμάτιο.',en:'Annex B (inheritance): read the will in the hall, collect a share, a key and a view from three relatives, and open the room.'},done:s=>s.roomWon},
  {id:'festival',title:{el:'Το πανηγύρι',en:'The festival'},goal:{el:'Άρθρο 9 (δημόσια ζωή): φέρε τα εφόδια και ξεκίνα το πανηγύρι.',en:'Article 9 (public life): deliver the supplies and start the festival.'},done:s=>s.festivalWon},
+ {id:'guestbook',title:{el:'Το βιβλίο επισκεπτών',en:'The guest book'},goal:{el:'Μετά το πανηγύρι, υπόγραψε το βιβλίο επισκεπτών στην αίθουσα.',en:'After the festival, sign the guest book in the hall.'},done:s=>s.guestbookSigned},
  {id:'finale',title:{el:'Η κρίση',en:'The verdict'},goal:{el:'Άρθρο 10 (κρίση): ο επιθεωρητής περιμένει στην αίθουσα. Ζήτα την κρίση.',en:'Article 10 (verdict): the inspector waits in the hall. Ask for the verdict.'},done:s=>s.verdictWon}
 ];
 const FINALE={
