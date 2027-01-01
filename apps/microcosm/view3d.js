@@ -19,10 +19,11 @@ export async function createView3D(host,onProgress){
  // ---- terrain: gentle hills, flat near the hearth, dips where the simulation has water ----
  let water=[],hx=WM/2,hz=HM/2,built=null;
  let wgrid=null;
+ function smoothRiver(a){const o=[],N=5;for(let i=0;i<a.length;i++){const p=a[i],q=a[i+1];o.push(p);if(p.rv&&q&&q.rv){const p0=a[i-1]&&a[i-1].rv?a[i-1]:p,p3=a[i+2]&&a[i+2].rv?a[i+2]:q;for(let k=1;k<N;k++){const t=k/N,t2=t*t,t3=t2*t,c=(u,v,w,x)=>.5*((2*v)+(-u+w)*t+(2*u-5*v+4*w-x)*t2+(-u+3*v-3*w+x)*t3);o.push({x:c(p0.x,p.x,q.x,p3.x),z:c(p0.z,p.z,q.z,p3.z),r:p.r,rv:1,sea:p.sea})}}}return o}
  function buildWaterGrid(){wgrid={};for(const p of water){const r=p.r*PXM,R=r*(p.rv||p.sea?1.6:2.1);for(let gx=Math.floor((p.x-R)/20);gx<=Math.floor((p.x+R)/20);gx++)for(let gz=Math.floor((p.z-R)/20);gz<=Math.floor((p.z+R)/20);gz++)(wgrid[gx+','+gz]||(wgrid[gx+','+gz]=[])).push(p)}}
  function height(x,z){let h=1.4+(noise(x*.012,z*.012)-.5)*1.4+(noise(x*.05,z*.05)-.5)*.3;const dh=Math.hypot(x-hx,z-hz);if(dh<28)h=1.4+(h-1.4)*Math.max(0,(dh-8)/20);
   const L=wgrid&&wgrid[Math.floor(x/20)+','+Math.floor(z/20)];if(L)for(const p of L){let d=Math.hypot(x-p.x,z-p.z);const r=p.r*PXM;if(!p.rv&&!p.sea){const th=Math.atan2(z-p.z,x-p.x),ph=p.x*.173+p.z*.291;d/=.93+.07*Math.sin(2*th+ph)+.055*Math.sin(3*th+ph*1.7)+.035*Math.sin(5*th+ph*2.3)+.02*Math.sin(7*th+ph*.9)+(noise(x*.15,z*.15)-.5)*.08}if(d<r*1.5){const t=clamp(1-(d-r*.6)/(r*.9),0,1);h-=(p.rv?1.9:p.sea?3.4:2.4)*t*t*(3-2*t)}}return h}
- const SEG=220,G=new THREE.PlaneGeometry(WM+160,HM+160,SEG,Math.round(SEG*HM/WM));G.rotateX(-Math.PI/2);
+ const SEG=480,G=new THREE.PlaneGeometry(WM+160,HM+160,SEG,Math.round(SEG*HM/WM));G.rotateX(-Math.PI/2);
  const ground=new THREE.Mesh(G,new THREE.MeshLambertMaterial({vertexColors:true}));ground.receiveShadow=true;scene.add(ground);
  const wat=new THREE.Mesh(new THREE.PlaneGeometry(WM+400,HM+400).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({color:0x3f7fa8,transparent:true,opacity:.62}));wat.position.y=0;scene.add(wat);
  const SEAC={Spring:[.43,.6,.29],Summer:[.37,.56,.24],Autumn:[.6,.54,.27],Winter:[.9,.93,.95]};
@@ -213,7 +214,7 @@ export async function createView3D(host,onProgress){
   pickAt(px,py,w){const r=cv.getBoundingClientRect();let best=null,bd=34;const v=new THREE.Vector3();for(const [id,a] of people){v.set(a.x,height(a.x,a.z)+(a.kind==='child'?.7:1),a.z).project(cam);if(v.z>1)continue;const sx=(v.x*.5+.5)*r.width+r.left,sy=(-v.y*.5+.5)*r.height+r.top,d=Math.hypot(sx-px,sy-py);if(d<bd){bd=d;best=a.c}}return best},
   frame(w,now,info){
    if(!w)return;const dt=Math.min(.1,(now-(lastNow||now))/1000);lastNow=now;
-   if(built!==w.seed+'|'+w.water.length+'|'+(w.trees||[]).length+'|'+w.hearth.x){built=w.seed+'|'+w.water.length+'|'+(w.trees||[]).length+'|'+w.hearth.x;hx=X3(w.hearth.x);hz=Z3(w.hearth.y);water=w.water.map(p=>({x:X3(p.x),z:Z3(p.y),r:p.r,rv:p.rv,sea:p.sea}));rebuildTerrain();buildScenery(w);st.x=hx;st.z=hz;for(const m of [people,deer,wolves,fauna])for(const a of m.values()){scene.remove(a.r.obj);if(a.mark)scene.remove(a.mark);if(a.lab)scene.remove(a.lab)}people.clear();deer.clear();wolves.clear()}
+   if(built!==w.seed+'|'+w.water.length+'|'+(w.trees||[]).length+'|'+w.hearth.x){built=w.seed+'|'+w.water.length+'|'+(w.trees||[]).length+'|'+w.hearth.x;hx=X3(w.hearth.x);hz=Z3(w.hearth.y);water=smoothRiver(w.water.map(p=>({x:X3(p.x),z:Z3(p.y),r:p.r,rv:p.rv,sea:p.sea})));rebuildTerrain();buildScenery(w);st.x=hx;st.z=hz;for(const m of [people,deer,wolves,fauna])for(const a of m.values()){scene.remove(a.r.obj);if(a.mark)scene.remove(a.mark);if(a.lab)scene.remove(a.lab)}people.clear();deer.clear();wolves.clear()}
    paint(w.season());const night=w.isNight()?1:0;nightA+=(night-nightA)*Math.min(1,dt*1.5);
    atmosphere(w,dt,now);
    updateFire(now,dt,nightA);
