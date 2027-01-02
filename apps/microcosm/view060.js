@@ -10,7 +10,9 @@ const TREE_KINDS=[['birch','oak'],['pine','conifer']];
 const KINDS=['man','woman','child','deer','wolf','hare','bison','bear','lion','raven','eagle','birch','oak','pine','conifer','rock','bushg','bushb','camp'];
 export async function createView3D(host,onProgress){
  await loadAll(KINDS,'m3d/',onProgress);
- const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ const renderer=new THREE.WebGLRenderer({antialias:true});
+ const gl=renderer.getContext(),dbg=gl.getExtension('WEBGL_debug_renderer_info');
+ const cpu=dbg&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL));renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=!cpu;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  const cv=renderer.domElement;cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:none';host.insertBefore(cv,host.firstChild);
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.3,900);
  const hemi=new THREE.HemisphereLight(0xdfeeff,0x4a5a3a,.9),sun=new THREE.DirectionalLight(0xfff0d0,1.5);scene.add(hemi,sun,sun.target);
@@ -32,10 +34,22 @@ export async function createView3D(host,onProgress){
   for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=p.getY(i),n=.85+noise(x*.2,z*.2)*.3;let r=b[0]*n,g=b[1]*n,bl=b[2]*n;if(y<.05&&sea!=='Winter'){r=.45;g=.4;bl=.3}col.setXYZ(i,r,g,bl)}G.setAttribute('color',col);col.needsUpdate=true}
  function rebuildTerrain(){buildWaterGrid();const p=G.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,height(p.getX(i),p.getZ(i)));p.needsUpdate=true;G.computeVertexNormals();curSeason=''}
  // ---- instanced scenery: trees (from the simulation's tree list), rocks, bushes ----
+ const fr=new THREE.Frustum(),vp=new THREE.Matrix4(),sphere=new THREE.Sphere();
+ function inView(x,y,z,r){sphere.center.set(x,y,z);sphere.radius=r;return fr.intersectsSphere(sphere)}
+ function cull(){
+  cam.updateMatrixWorld();fr.setFromProjectionMatrix(vp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+  for(const im of group.children){const batch=im.userData.batch;if(!batch)continue;
+   let n=0;for(let i=0;i<batch.list.length;i++){const p=batch.list[i];if(inView(p.x,p.y,p.z,batch.radius)){
+    im.instanceMatrix.array.set(batch.all.subarray(i*16,i*16+16),n*16);n++}}
+   im.count=n;im.instanceMatrix.needsUpdate=true;
+  }
+  for(const animals of [people,deer,wolves,fauna])for(const a of animals.values())a.r.obj.visible=inView(a.x,a.r.obj.position.y,a.z,4);
+  for(const a of ambient)a.r.obj.visible=inView(a.x,a.r.obj.position.y,a.z,4);
+ }
  const group=new THREE.Group();scene.add(group);let built_key='';
  function instKind(kind,list,jit){const m=loadedRoot(kind);const metas=[];m.updateMatrixWorld(true);m.traverse(o=>{if(o.isMesh)metas.push(o)});const out=[];
   for(const me of metas){const im=new THREE.InstancedMesh(me.geometry,me.material,Math.max(1,list.length));im.castShadow=true;im.receiveShadow=true;const d=new THREE.Object3D();
-   list.forEach((t,i)=>{d.position.set(t.x,t.y,t.z);d.rotation.set(0,t.r,0);d.scale.setScalar(t.s);d.updateMatrix();im.setMatrixAt(i,new THREE.Matrix4().multiplyMatrices(d.matrix,me.matrixWorld))});im.count=list.length;im.instanceMatrix.needsUpdate=true;out.push(im)}return out}
+   list.forEach((t,i)=>{d.position.set(t.x,t.y,t.z);d.rotation.set(0,t.r,0);d.scale.setScalar(t.s);d.updateMatrix();im.setMatrixAt(i,new THREE.Matrix4().multiplyMatrices(d.matrix,me.matrixWorld))});im.count=list.length;im.instanceMatrix.needsUpdate=true;im.frustumCulled=false;im.userData.batch={list,all:im.instanceMatrix.array.slice(),radius:kind.startsWith("bush")?2:kind==="rock"?4:12};out.push(im)}return out}
  const roots={};function loadedRoot(k){if(!roots[k])roots[k]=spawn(k).obj;return roots[k]}
  let rng=1;const rnd=()=>{rng|=0;rng=rng+0x6D2B79F5|0;let t=Math.imul(rng^rng>>>15,1|rng);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 
@@ -244,6 +258,6 @@ export async function createView3D(host,onProgress){
    frameWorld(w,dt,nightA);frameAmbient(dt);
    for(const f of fishes){f.a+=f.sp*dt*f.dir;const x=f.cx+Math.cos(f.a)*f.rad,z=f.cz+Math.sin(f.a)*f.rad,dx=-Math.sin(f.a)*f.dir,dz=Math.cos(f.a)*f.dir;f.m.position.set(x,-.45-(f.len>.7?.35:0)+Math.sin(now*.002+f.ph)*.05,z);f.m.rotation.set(0,Math.atan2(-dz,dx),Math.sin(now*.006+f.ph)*.05)}
    const sel=info&&info.sel;if(sel&&people.get(sel.id)){const a=people.get(sel.id);ring.visible=true;ring.position.set(a.x,height(a.x,a.z)+.08,a.z);if(info.follow){const fk=Math.min(1,.08*Math.max(1,(info.speed||1)*3));st.x+=(a.x-st.x)*fk;st.z+=(a.z-st.z)*fk;if(!fOn){fOn=true;if(st.dist>40)st.dist=28}}else fOn=false}else{ring.visible=false;fOn=false}
-   applyCam();renderer.render(scene,cam)}};
+   applyCam();cull();renderer.render(scene,cam)}};
  return view;
 }
